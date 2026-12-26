@@ -1,0 +1,274 @@
+'use client'
+// Sembilan bab sebagai HTML biasa. Poster dan kanvas hanya latar di belakangnya.
+import dynamic from 'next/dynamic'
+import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
+import { CLUSTERS, VILLAGES, type PublicContent, type Village } from '@/lib/content/public.ts'
+import { usePanelAddress } from '@/lib/riwayat.ts'
+import type { ChapterId } from '@/lib/story/chapters.ts'
+import { journey } from '@/lib/story/journey.ts'
+import { useJourney } from '@/lib/story/useJourney.ts'
+import { useRenderer } from '@/lib/story/useRenderer.ts'
+import { programHref } from '@/lib/teks.ts'
+import { Album } from './Album'
+import { Gallery } from './Gallery'
+import { MapCredit, MapInfo } from './MapInfo'
+import { PanelHost } from './Panel'
+import { Partners } from './Partners'
+import { Poster } from './Poster'
+import { StatusTag } from './Status'
+import { TeamPortraits } from './TeamPortraits'
+
+const GeoScene = dynamic(() => import('./GeoScene'), { ssr: false })
+
+/** Jaringan atau GPU gagal: kembali ke jalur ringan, isi tidak terganggu. */
+class Safe extends Component<{ onError: () => void; children: ReactNode }> {
+  state = { failed: false }
+  static getDerivedStateFromError = () => ({ failed: true })
+  componentDidCatch() {
+    this.props.onError()
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+const Title = ({ id, children, top }: { id: string; children: ReactNode; top?: boolean }) => {
+  const Tag = top ? 'h1' : 'h2'
+  return (
+    <Tag id={`judul-${id}`} tabIndex={-1}>
+      {children}
+    </Tag>
+  )
+}
+/** `langit` dan `laut`: teks berdiri di atas adegan. `layar`: teks di atas kain layar yang tidak tembus. */
+const Chapter = ({ id, on, children }: { id: ChapterId; on: 'langit' | 'laut' | 'layar'; children: ReactNode }) => (
+  <section id={id} className="bab" data-latar={on} aria-labelledby={`judul-${id}`}>
+    <Poster id={id} />
+    <div className="isi">{children}</div>
+  </section>
+)
+const count = (n: number, noun: string) => `${n.toLocaleString('id-ID')} ${noun}`
+
+function VillageChapter({ village, question, content }: { village: Village; question: string; content: PublicContent }) {
+  const other = VILLAGES.find((v) => v !== village)!
+  const highlights = content.highlights[village].flatMap((id) => content.programs.find((p) => p.id === id) ?? [])
+  const low = village.toLowerCase() as Lowercase<Village>
+  return (
+    <Chapter id={low} on="laut">
+      <Title id={low}>{village}</Title>
+      <p className="kalimat">{question}</p>
+      {highlights.length > 0 && (
+        <ul className="sorotan">
+          {highlights.map((p) => (
+            <li key={p.id}>
+              <h3>{p.name}</h3>
+              <StatusTag status={p.implementations.find((i) => i.village === village)!.status} />
+              <p>{p.brief}</p>
+              <a id={`sorotan-${p.id}-${low}`} href={programHref(p.id, village)} data-panel aria-label={`Baca rencana ${p.name}`}>
+                Baca rencana
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="aksi">
+        <a className="tombol" href={`/program?desa=${low}`}>
+          Semua program {village}
+        </a>
+      </p>
+      <nav className="antar-desa" aria-label={`Pindah dari ${village}`}>
+        <a href="/#peta">Kembali ke peta</a>
+        <a href={`/#${low}`} aria-current="true">
+          {village}
+        </a>
+        <a href={`/#${other.toLowerCase()}`}>{other}</a>
+      </nav>
+    </Chapter>
+  )
+}
+
+export function Story({ content }: { content: PublicContent }) {
+  const root = useRef<HTMLDivElement>(null)
+  const { renderer, quality, message, ready, fail, slow } = useRenderer()
+  const light = renderer === 'ringan'
+  const { chapter, covered, goTo } = useJourney(root, !light)
+  const panelOpen = usePanelAddress() !== ''
+  const [hidden, setHidden] = useState(false)
+  const [run, setRun] = useState(0)
+  useEffect(() => {
+    const check = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', check)
+    return () => document.removeEventListener('visibilitychange', check)
+  }, [])
+
+  const { members, programs, media } = content
+  const together = media.find((m) => m.kind === 'foto' && m.category === 'bersama')
+  const inVillage = (v: Village) => programs.filter((p) => p.implementations.some((i) => i.village === v)).length
+  const replay = () => {
+    setRun((n) => n + 1) // memasang ulang tim dan galeri: filter sementara kembali kosong
+    goTo('beranda')
+  }
+
+  return (
+    <div className="cerita" ref={root} data-renderer={renderer}>
+      <div className="panggung" aria-hidden>
+        {(renderer === 'memuat' || renderer === 'interaktif') && (
+          <div className="kanvas" data-siap={renderer === 'interaktif' || undefined}>
+            <Safe onError={fail}>
+              <GeoScene chapter={chapter} quality={quality} paused={panelOpen || hidden || covered} onReady={ready} onSlow={slow} onLost={fail} />
+            </Safe>
+          </div>
+        )}
+        <div className="penanda" hidden={renderer !== 'interaktif'}>
+          {VILLAGES.map((v) => (
+            <a key={v} ref={(el) => void (journey.marks[v] = el)} href={`/#${v.toLowerCase()}`} tabIndex={-1}>
+              {v}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <main id="isi">
+        <Chapter id="beranda" on="langit">
+          <div>
+            <Title id="beranda" top>
+              {content.brand}
+            </Title>
+            <p className="anak-judul">Dua desa, satu perjalanan.</p>
+            <p className="lokasi">
+              {content.period} bersama warga Tapandullu dan Sumare, Kecamatan Simboro, Kabupaten Mamuju, Sulawesi Barat.
+            </p>
+          </div>
+          <p className="aksi">
+            <a className="tombol" href="/#tentang" data-halus>
+              Mulai pelayaran
+            </a>
+            <a className="tombol tombol--gelap" href="/program">
+              Lihat program
+            </a>
+          </p>
+        </Chapter>
+
+        <Chapter id="tentang" on="layar">
+          <Title id="tentang">Dua Desa, Satu Perjalanan</Title>
+          <p className="kalimat">Bersama warga Tapandullu dan Sumare, kami merancang kegiatan untuk memperkuat ekonomi lokal, kualitas hidup, dan kesiapsiagaan pesisir.</p>
+          <p className="tema">Bahari Terjaga, Masyarakat Berdaya, Pesisir Sejahtera</p>
+          <ul className="klaster">
+            {CLUSTERS.map((c) => (
+              <li key={c}>
+                <strong>{c}</strong>
+                {members.length > 0 && <span>{count(members.filter((m) => m.cluster === c).length, 'anggota')}</span>}
+                {programs.length > 0 && <span>{count(programs.filter((p) => p.clusters.includes(c)).length, 'program')}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="aksi">
+            <a className="tombol" href="/#peta" data-halus>
+              Lanjut ke peta
+            </a>
+            <a className="tautan" href="/#tim">
+              Kenali tim
+            </a>
+          </p>
+        </Chapter>
+
+        <Chapter id="peta" on="laut">
+          <Title id="peta">Satu pesisir, dua desa</Title>
+          <p className="kalimat">Pilih satu desa, atau terus menggulir menyusuri pantai dari Tapandullu ke Sumare.</p>
+          <ul className="pilihan-desa">
+            {VILLAGES.map((v) => (
+              <li key={v}>
+                <a href={`/#${v.toLowerCase()}`}>
+                  <strong>{v}</strong>
+                  {programs.length > 0 && <span>{count(inVillage(v), 'program')}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <MapInfo open={light} />
+          <MapCredit />
+        </Chapter>
+
+        <VillageChapter village="Tapandullu" question="Dari sumber air hingga tepian pantai, apa yang ingin dijaga bersama warga Tapandullu?" content={content} />
+        <VillageChapter village="Sumare" question="Bagaimana warga dapat mengenali risiko di sekitar lereng dan laut, serta menjaga perjalanan sehari-hari?" content={content} />
+
+        <div className="kertas">
+          <section id="tim" className="bab-kertas bab-tim" aria-labelledby="judul-tim">
+            <Poster id="tim" />
+            <div className="jendela" aria-hidden>
+              <span>Kapal pertama, tim Tapandullu</span>
+              <span>Kapal kedua, tim Sumare</span>
+            </div>
+            <div className="layar-kain" data-menutup>
+              <div className="lebar">
+                <Title id="tim">{members.length > 0 ? `Dua subunit, ${count(members.length, 'anggota')}` : 'Dua subunit'}</Title>
+                <p className="kalimat">Ketuk wajah atau nama untuk mengenal anggota yang akan berkegiatan bersama warga.</p>
+                <TeamPortraits key={run} members={members} animated={renderer === 'interaktif'} />
+              </div>
+            </div>
+          </section>
+
+          <section id="dokumentasi" className="bab-kertas" aria-labelledby="judul-dokumentasi">
+            <div className="lebar dokumentasi">
+              <Album together={together} animated={renderer === 'interaktif'} />
+              <div>
+                <Title id="dokumentasi">Catatan perjalanan</Title>
+                <p className="kalimat">
+                  {media.length > 0 ? 'Foto dan video dari persiapan dan kegiatan, dengan tanggal dan kreditnya.' : 'Dokumentasi akan ditambahkan setelah kegiatan berlangsung.'}
+                </p>
+                <p className="aksi">
+                  <a className={media.length > 0 ? 'tautan' : 'tombol'} href="/program">
+                    Lihat rencana program
+                  </a>
+                </p>
+              </div>
+              <Gallery key={run} content={content} />
+            </div>
+          </section>
+        </div>
+
+        <Chapter id="mitra" on="layar">
+          <Title id="mitra">{content.releasePhase === 'pasca' ? 'Terima kasih kepada semua pihak yang bekerja sama.' : 'Mari bekerja sama dengan warga pesisir Mamuju.'}</Title>
+          <p className="kalimat">Mitra bisa mengikuti rencana, jadwal dan hasil setiap kegiatan per desa di situs ini.</p>
+          <Partners content={content} />
+        </Chapter>
+
+        <Chapter id="senja" on="laut">
+          <Title id="senja">Terima kasih sudah ikut menelusuri Tapandullu dan Sumare.</Title>
+          <p className="aksi">
+            <button type="button" className="tombol" onClick={replay}>
+              Ulangi perjalanan
+            </button>
+          </p>
+        </Chapter>
+      </main>
+
+      <footer className="kaki">
+        <div className="lebar">
+          <p className="kaki-merek">{content.brand}</p>
+          <dl>
+            <div>
+              <dt>Pemetaan</dt>
+              <dd>
+                <MapCredit />
+              </dd>
+            </div>
+            <div>
+              <dt>Media</dt>
+              <dd>Ilustrasi, kapal dan adegan 3D dibuat untuk situs ini. Foto dan video tetap milik pembuatnya dan tampil dengan izin.</dd>
+            </div>
+            <div>
+              <dt>Kontak</dt>
+              <dd>{content.contactUrl ? <a href={content.contactUrl}>Hubungi tim</a> : 'Kontak resmi ditampilkan setelah disahkan.'}</dd>
+            </div>
+          </dl>
+        </div>
+      </footer>
+
+      <p role="status" className="kabar">
+        {message}
+      </p>
+      <PanelHost content={content} />
+    </div>
+  )
+}

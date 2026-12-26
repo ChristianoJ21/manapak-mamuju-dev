@@ -1,0 +1,35 @@
+{
+  "diunduh": "2026-12-26",
+  "dem": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_E118_00_DEM/Copernicus_DSM_COG_10_S03_00_E118_00_DEM.tif",
+    "width": 473,
+    "height": 509,
+    "lon0": 118.73416666666667,
+    "lat0": -2.6044444444444443,
+    "dLon": 0.0002777777777777778,
+    "dLat": -0.0002777777777777778
+  },
+  "tutupan": {
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S03E117_Map.tif",
+    "width": 1565,
+    "height": 1684,
+    "lon0": 118.73475,
+    "lat0": -2.604833333333333,
+    "dLon": 0.00008333333333333333,
+    "dLat": -0.00008333333333333333
+  },
+  "osm": {
+    "url": "https://overpass-api.de",
+    "timestamp": "2026-12-26T06:15:12Z",
+    "roads": 1034,
+    "buildings": 7541
+  },
+  "horizon": {
+    "width": 675,
+    "height": 900,
+    "lon0": 118.6,
+    "lat0": -2,
+    "dLon": 0.0011111111111111111,
+    "dLat": -0.0011111111111111111
+  }
+}

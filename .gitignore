@@ -1,0 +1,24 @@
+# Dokumen dan data internal. Repositori ini publik: jangan pernah di-commit.
+/*Manapak*.json
+/*Manapak*.md
+/*Manapak*.pdf
+/content/private/
+/public/media/
+/public/dokumen/
+/docs/internal/
+/.claude/
+
+# Hasil build dan uji
+node_modules/
+.next*/
+/dist/
+/test-results/
+/playwright-report/
+/next-env.d.ts
+*.tsbuildinfo
+
+# Lingkungan lokal
+.env
+.env.*
+!.env.example
+.DS_Store

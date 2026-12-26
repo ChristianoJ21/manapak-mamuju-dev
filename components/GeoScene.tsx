@@ -1,0 +1,148 @@
+'use client'
+// Kanvas persisten di belakang HTML: medan, laut, langit, dua kapal. Dimuat dinamis di klien.
+import { Canvas, useLoader, useThree } from '@react-three/fiber'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
+import * as THREE from 'three'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import type { Village } from '@/lib/content/public.ts'
+import { air, noiseTexture } from '@/lib/scene/air.ts'
+import { createSea, createSky } from '@/lib/scene/sea.ts'
+import { createMaterials, disposeAll, dressLayer, dressShip, person, type Materials, type Quality, type Stage } from '@/lib/scene/stage.ts'
+import { CHAPTERS } from '@/lib/story/chapters.ts'
+import { LAYERS, type Vec3 } from '@/lib/story/path.ts'
+import manifest from '@/public/geo/manifest.json'
+import { SceneDirector } from './SceneDirector'
+
+const meshopt = (loader: GLTFLoader) => void loader.setMeshoptDecoder(MeshoptDecoder)
+const fileOf = (id: string) => manifest.lapisan.find((l) => l.id === id)?.file
+const centres = Object.fromEntries(Object.entries(manifest.desa).map(([k, d]) => [k, [d.pusat[0], 40, d.pusat[1]]])) as Record<Village, Vec3>
+const SHIP = '/aset/pinisi.glb'
+const COVER = ['/geo/pantai.webp', '/geo/tutupan.webp']
+const CREW = ['/aset/orang-peta.webp', '/aset/orang-kamera.webp']
+const ON_DECK: Vec3[] = [[2.9, 2.3, -1.5], [4.3, 2.46, -2.2]]
+
+/** Zona bab ini dan bab berikutnya. Yang tidak tercatat di manifest tidak dimuat. */
+const needed = (chapter: number) =>
+  Object.entries(LAYERS)
+    .filter(([id, [from, to]]) => fileOf(id) && from < (CHAPTERS[chapter + 2]?.from ?? 1) && to > CHAPTERS[chapter].from)
+    .map(([id]) => id)
+
+function Layer({ id, stage, materials, quality }: { id: string; stage: Stage; materials: Materials; quality: Quality }) {
+  const { scene } = useLoader(GLTFLoader, fileOf(id)!, meshopt)
+  const object = useMemo(() => dressLayer(id, scene.clone(), materials, quality), [id, scene, materials, quality])
+  useEffect(() => {
+    stage.layers.set(id, object)
+    return () => void stage.layers.delete(id)
+  }, [id, object, stage])
+  return <primitive object={object} />
+}
+
+function Ships({ stage }: { stage: Stage }) {
+  const { scene } = useLoader(GLTFLoader, SHIP, meshopt)
+  const people = useLoader(THREE.TextureLoader, CREW)
+  const [pair, crew] = useMemo(() => {
+    const first = dressShip(scene.clone())
+    const second = first.clone()
+    const list = people.map((t, i) => person(t, ON_DECK[i]))
+    first.add(...list)
+    return [[first, second], list]
+  }, [scene, people])
+  useEffect(() => {
+    stage.ships = pair
+    stage.crew = crew
+    pair[1].getObjectByName('meja')?.traverse((o) => void (o.visible = false))
+  }, [pair, crew, stage])
+  return pair.map((o, i) => <primitive key={i} object={o} />)
+}
+
+type WorldProps = { chapter: number; quality: Quality; onReady: () => void; onSlow: () => void }
+function World({ chapter, quality, onReady, onSlow }: WorldProps) {
+  const [coast, landCover] = useLoader(THREE.TextureLoader, COVER)
+  const stage = useMemo<Stage>(() => ({ layers: new Map(), ships: [], crew: [] }), [])
+  const sky = useMemo(createSky, [])
+  const materials = useMemo(() => {
+    landCover.colorSpace = THREE.SRGBColorSpace
+    landCover.anisotropy = 8
+    air.uDerau.value = noiseTexture()
+    return createMaterials(landCover)
+  }, [landCover])
+  const sea = useMemo(() => (quality === 'tinggi' ? createSea(190, 220, coast) : createSea(120, 120, coast)), [coast, quality])
+  const lights = useMemo(() => {
+    const sun = new THREE.DirectionalLight()
+    sun.castShadow = quality === 'tinggi'
+    sun.shadow.mapSize.set(2048, 2048)
+    return { sun, hemi: new THREE.HemisphereLight() }
+  }, [quality])
+  // Kualitas berganti: ombak dan lampu lama dilepas dari GPU.
+  useEffect(() => () => (sea.mesh.geometry.dispose(), (sea.mesh.material as THREE.Material).dispose()), [sea])
+  useEffect(() => () => lights.sun.dispose(), [lights])
+  const first = useRef(needed(chapter)).current
+  const loaded = useRef(new Set(first))
+  for (const id of needed(chapter)) loaded.current.add(id)
+
+  return (
+    <>
+      <primitive object={sky} />
+      <primitive object={sea.mesh} />
+      <primitive object={lights.hemi} />
+      <primitive object={lights.sun} />
+      <primitive object={lights.sun.target} />
+      <Ships stage={stage} />
+      {/* Zona pertama ikut ditunggu sebelum poster larut. Zona berikutnya menyusul tanpa menahan adegan. */}
+      {[...loaded.current].map((id) => {
+        const layer = <Layer key={id} id={id} stage={stage} materials={materials} quality={quality} />
+        return first.includes(id) ? layer : <Suspense key={id} fallback={null}>{layer}</Suspense>
+      })}
+      <SceneDirector stage={stage} sea={sea} {...lights} centres={centres} quality={quality} onSlow={onSlow} />
+      <Ready onReady={onReady} />
+    </>
+  )
+}
+
+/** Menunggu shader siap, supaya bingkai pertama tidak tersendat saat poster larut. */
+function Ready({ onReady }: { onReady: () => void }) {
+  const { gl, scene, camera } = useThree()
+  useEffect(() => {
+    let alive = true
+    gl.compileAsync(scene, camera).then(() => requestAnimationFrame(() => requestAnimationFrame(() => alive && onReady())))
+    return () => void (alive = false)
+  }, [gl, scene, camera, onReady])
+  return null
+}
+
+function Cleanup({ onLost }: { onLost: () => void }) {
+  const { gl, scene } = useThree()
+  useEffect(() => {
+    const lost = (e: Event) => {
+      e.preventDefault()
+      onLost()
+    }
+    gl.domElement.addEventListener('webglcontextlost', lost)
+    return () => {
+      gl.domElement.removeEventListener('webglcontextlost', lost)
+      disposeAll(scene)
+      useLoader.clear(GLTFLoader, [SHIP, ...manifest.lapisan.map((l) => l.file)])
+      for (const urls of [COVER, CREW]) useLoader.clear(THREE.TextureLoader, urls)
+    }
+  }, [gl, scene, onLost])
+  return null
+}
+
+export default function GeoScene({ paused, onLost, ...world }: WorldProps & { paused: boolean; onLost: () => void }) {
+  return (
+    <Canvas
+      aria-hidden
+      frameloop={paused ? 'never' : 'always'}
+      dpr={world.quality === 'tinggi' ? [1, 1.75] : 1}
+      shadows={{ type: THREE.PCFShadowMap, autoUpdate: false }}
+      gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping }}
+      camera={{ manual: true } as never}
+    >
+      <Cleanup onLost={onLost} />
+      <Suspense fallback={null}>
+        <World {...world} />
+      </Suspense>
+    </Canvas>
+  )
+}

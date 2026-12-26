@@ -1,0 +1,1145 @@
+{
+  "brand": "Manapak Mamuju",
+  "period": "KKN-PPM UGM Periode II 2027",
+  "members": [
+    {
+      "id": "M01",
+      "name": "Anggota 01",
+      "field": "Bidang 01",
+      "cluster": "Agro",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M02",
+      "name": "Anggota 02",
+      "field": "Bidang 02",
+      "cluster": "Saintek",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M03",
+      "name": "Anggota 03",
+      "field": "Bidang 03",
+      "cluster": "Medika",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M04",
+      "name": "Anggota 04",
+      "field": "Bidang 04",
+      "cluster": "Soshum",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M05",
+      "name": "Anggota 05",
+      "field": "Bidang 05",
+      "cluster": "Agro",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M06",
+      "name": "Anggota 06",
+      "field": "Bidang 06",
+      "cluster": "Saintek",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M07",
+      "name": "Anggota 07",
+      "field": "Bidang 07",
+      "cluster": "Medika",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M08",
+      "name": "Anggota 08",
+      "field": "Bidang 08",
+      "cluster": "Soshum",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M09",
+      "name": "Anggota 09",
+      "field": "Bidang 09",
+      "cluster": "Agro",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M10",
+      "name": "Anggota 10",
+      "field": "Bidang 01",
+      "cluster": "Saintek",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M11",
+      "name": "Anggota 11",
+      "field": "Bidang 02",
+      "cluster": "Medika",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M12",
+      "name": "Anggota 12",
+      "field": "Bidang 03",
+      "cluster": "Soshum",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M13",
+      "name": "Anggota 13",
+      "field": "Bidang 04",
+      "cluster": "Agro",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M14",
+      "name": "Anggota 14",
+      "field": "Bidang 05",
+      "cluster": "Saintek",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M15",
+      "name": "Anggota 15",
+      "field": "Bidang 06",
+      "cluster": "Medika",
+      "village": "Tapandullu",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M16",
+      "name": "Anggota 16",
+      "field": "Bidang 07",
+      "cluster": "Soshum",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M17",
+      "name": "Anggota 17",
+      "field": "Bidang 08",
+      "cluster": "Agro",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M18",
+      "name": "Anggota 18",
+      "field": "Bidang 09",
+      "cluster": "Saintek",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M19",
+      "name": "Anggota 19",
+      "field": "Bidang 01",
+      "cluster": "Medika",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M20",
+      "name": "Anggota 20",
+      "field": "Bidang 02",
+      "cluster": "Soshum",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M21",
+      "name": "Anggota 21",
+      "field": "Bidang 03",
+      "cluster": "Agro",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M22",
+      "name": "Anggota 22",
+      "field": "Bidang 04",
+      "cluster": "Saintek",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M23",
+      "name": "Anggota 23",
+      "field": "Bidang 05",
+      "cluster": "Medika",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M24",
+      "name": "Anggota 24",
+      "field": "Bidang 06",
+      "cluster": "Soshum",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M25",
+      "name": "Anggota 25",
+      "field": "Bidang 07",
+      "cluster": "Agro",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M26",
+      "name": "Anggota 26",
+      "field": "Bidang 08",
+      "cluster": "Saintek",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M27",
+      "name": "Anggota 27",
+      "field": "Bidang 09",
+      "cluster": "Medika",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M28",
+      "name": "Anggota 28",
+      "field": "Bidang 01",
+      "cluster": "Soshum",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    },
+    {
+      "id": "M29",
+      "name": "Anggota 29",
+      "field": "Bidang 02",
+      "cluster": "Agro",
+      "village": "Sumare",
+      "portrait": null,
+      "role": null,
+      "approved": false
+    }
+  ],
+  "programs": [
+    {
+      "id": "P01",
+      "name": "Program Contoh 01",
+      "topic": "Infrastruktur",
+      "clusters": [
+        "Agro"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P02",
+      "name": "Program Contoh 02",
+      "topic": "Infrastruktur",
+      "clusters": [
+        "Saintek"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P03",
+      "name": "Program Contoh 03",
+      "topic": "Infrastruktur",
+      "clusters": [
+        "Medika"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P04",
+      "name": "Program Contoh 04",
+      "topic": "Infrastruktur",
+      "clusters": [
+        "Soshum"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P05",
+      "name": "Program Contoh 05",
+      "topic": "Lingkungan",
+      "clusters": [
+        "Agro",
+        "Saintek"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P06",
+      "name": "Program Contoh 06",
+      "topic": "Lingkungan",
+      "clusters": [
+        "Saintek"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P07",
+      "name": "Program Contoh 07",
+      "topic": "Lingkungan",
+      "clusters": [
+        "Medika"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P08",
+      "name": "Program Contoh 08",
+      "topic": "Lingkungan",
+      "clusters": [
+        "Soshum"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P09",
+      "name": "Program Contoh 09",
+      "topic": "Kesehatan",
+      "clusters": [
+        "Agro"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P10",
+      "name": "Program Contoh 10",
+      "topic": "Kesehatan",
+      "clusters": [
+        "Saintek",
+        "Medika"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P11",
+      "name": "Program Contoh 11",
+      "topic": "Kesehatan",
+      "clusters": [
+        "Medika"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P12",
+      "name": "Program Contoh 12",
+      "topic": "Kesehatan",
+      "clusters": [
+        "Soshum"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P13",
+      "name": "Program Contoh 13",
+      "topic": "Pendidikan",
+      "clusters": [
+        "Agro"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P14",
+      "name": "Program Contoh 14",
+      "topic": "Pendidikan",
+      "clusters": [
+        "Saintek"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P15",
+      "name": "Program Contoh 15",
+      "topic": "Pendidikan",
+      "clusters": [
+        "Medika",
+        "Soshum"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P16",
+      "name": "Program Contoh 16",
+      "topic": "Pendidikan",
+      "clusters": [
+        "Soshum"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P17",
+      "name": "Program Contoh 17",
+      "topic": "Pendidikan",
+      "clusters": [
+        "Agro"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P18",
+      "name": "Program Contoh 18",
+      "topic": "Ekowisata Budaya",
+      "clusters": [
+        "Saintek"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P19",
+      "name": "Program Contoh 19",
+      "topic": "Ekowisata Budaya",
+      "clusters": [
+        "Medika"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": true,
+      "approved": false
+    },
+    {
+      "id": "P20",
+      "name": "Program Contoh 20",
+      "topic": "Ekowisata Budaya",
+      "clusters": [
+        "Soshum",
+        "Agro"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P21",
+      "name": "Program Contoh 21",
+      "topic": "Ekowisata Budaya",
+      "clusters": [
+        "Agro"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P22",
+      "name": "Program Contoh 22",
+      "topic": "Pertanian Hewani",
+      "clusters": [
+        "Saintek"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P23",
+      "name": "Program Contoh 23",
+      "topic": "Pertanian Hewani",
+      "clusters": [
+        "Medika"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    },
+    {
+      "id": "P24",
+      "name": "Program Contoh 24",
+      "topic": "Pertanian Hewani",
+      "clusters": [
+        "Soshum"
+      ],
+      "brief": "Ringkasan contoh untuk menguji tampilan. Bukan program sebenarnya.",
+      "deckPage": null,
+      "needsReview": false,
+      "approved": false
+    }
+  ],
+  "implementations": [
+    {
+      "programId": "P01",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P02",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P02",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P03",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P03",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P04",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P04",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P05",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P05",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P06",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P06",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P07",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P07",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P08",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P08",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P09",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P09",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P10",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P10",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P11",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P11",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P12",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P12",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P13",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P13",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P14",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P14",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P15",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P15",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P16",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P16",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P17",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P17",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P18",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P18",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P19",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P19",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P20",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P20",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P21",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P21",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P22",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P22",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P23",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P23",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P24",
+      "village": "Tapandullu",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    },
+    {
+      "programId": "P24",
+      "village": "Sumare",
+      "status": "usulan",
+      "point": null,
+      "target": null,
+      "result": null,
+      "mediaIds": [],
+      "memberIds": [],
+      "approved": false
+    }
+  ],
+  "media": [],
+  "partners": [],
+  "proposalUrl": null,
+  "contactUrl": null,
+  "releasePhase": "pra",
+  "publicAssetIds": [],
+  "supports": [
+    {
+      "id": "D1",
+      "name": "Keahlian dan pendampingan",
+      "brief": "Narasumber, pelatih atau tenaga pendamping untuk kegiatan bersama warga.",
+      "approved": false
+    },
+    {
+      "id": "D2",
+      "name": "Alat dan bahan",
+      "brief": "Perlengkapan yang dibutuhkan kegiatan, sesuai hasil survei di tiap desa.",
+      "approved": false
+    },
+    {
+      "id": "D3",
+      "name": "Logistik dan akses",
+      "brief": "Tempat, angkutan atau perizinan yang memudahkan kegiatan berjalan.",
+      "approved": false
+    }
+  ],
+  "highlights": {
+    "Tapandullu": [
+      "P03",
+      "P07"
+    ],
+    "Sumare": [
+      "P01",
+      "P04"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+import type { PublicContent } from '@/lib/content/public.ts'
+import { CloseMenu, RendererToggle } from './Kendali'
+
+const LINKS = [
+  ['tentang', '/#tentang', 'Tentang'],
+  ['peta', '/#peta', 'Peta desa'],
+  ['tapandullu', '/#tapandullu', 'Tapandullu'],
+  ['sumare', '/#sumare', 'Sumare'],
+  ['program', '/program', 'Program'],
+  ['tim', '/#tim', 'Tim'],
+  ['dokumentasi', '/#dokumentasi', 'Dokumentasi'],
+  ['mitra', '/#mitra', 'Mitra'],
+] as const
+
+export function Header({ content }: { content: PublicContent }) {
+  return (
+    <header className="kepala">
+      <a className="merek" href="/" data-nav="beranda">
+        {content.brand}
+      </a>
+      {content.mode === 'pratinjau' && <p className="pratinjau">Pratinjau • usulan</p>}
+      <button type="button" className="tombol-menu" popoverTarget="menu">
+        Menu
+      </button>
+      <CloseMenu>
+        <ul>
+          {LINKS.map(([id, href, label]) => (
+            <li key={id}>
+              <a href={href} data-nav={id}>
+                {label}
+              </a>
+            </li>
+          ))}
+          {content.documentUrl && (
+            <li>
+              <a href={content.documentUrl}>{content.releasePhase === 'pasca' ? 'Laporan' : 'Proposal'}</a>
+            </li>
+          )}
+        </ul>
+        <RendererToggle />
+      </CloseMenu>
+    </header>
+  )
+}

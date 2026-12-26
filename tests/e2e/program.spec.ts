@@ -1,0 +1,110 @@
+import { expect, test } from '@playwright/test'
+import { url } from '../bahan.ts'
+import { ready, scrollY, tabKey } from './alat.ts'
+
+const count = '.hasil-saring [role="status"]'
+
+test('AT02 24 judul dan 47 pasangan, P01 kosong di Tapandullu, reset lalu satu di Sumare', async ({ page }) => {
+  await page.goto(url('lengkap', '/program'))
+  await expect(page.locator(count)).toHaveText('24 program')
+  await expect(page.locator('.baris-program')).toHaveCount(24)
+  await expect(page.locator('.baris-desa li')).toHaveCount(47)
+  await page.locator('#cari-program').fill('  program CONTOH 01 ')
+  await page.locator('#filter-desa').selectOption('tapandullu')
+  await expect(page.locator(count)).toHaveText('0 program di Tapandullu')
+  await expect(page.locator('.kosong')).toBeVisible()
+  await page.getByRole('button', { name: 'Hapus filter' }).click()
+  await expect(page.locator(count)).toHaveText('24 program')
+  await expect(page.locator('#cari-program')).toBeFocused()
+  await page.locator('#cari-program').fill('Program Contoh 01')
+  await page.locator('#filter-desa').selectOption('sumare')
+  await expect(page.locator('.baris-program')).toHaveCount(1)
+  await expect(page.locator('#buka-P01-Sumare')).toBeVisible()
+  await expect(page).toHaveURL(url('lengkap', '/program?desa=sumare'))
+})
+
+test('filter di URL: yang sah dipakai, yang asing dihapus dengan pemberitahuan, Kembali mundur satu filter', async ({ page }) => {
+  await page.goto(url('lengkap', '/program?desa=sumare&klaster=saintek&status=hilang'))
+  await expect(page.locator(count)).toContainText('Filter tidak dikenal dihapus: status=hilang.')
+  await expect(page).toHaveURL(url('lengkap', '/program?desa=sumare&klaster=saintek'))
+  await expect(page.locator('#filter-klaster')).toHaveValue('saintek')
+  await page.locator('#filter-tema').selectOption({ index: 1 })
+  await expect(page).toHaveURL(/tema=/)
+  await page.goBack()
+  await expect(page).toHaveURL(url('lengkap', '/program?desa=sumare&klaster=saintek'))
+  await expect(page.locator('#filter-tema')).toHaveValue('')
+  await page.reload()
+  await expect(page.locator('#filter-desa')).toHaveValue('sumare')
+})
+
+test('AT03 hasil dan album P03 hanya di Tapandullu; tutup dan Kembali memulihkan posisi, filter dan fokus', async ({ page }) => {
+  await page.goto(url('lengkap', '/program?desa=tapandullu'))
+  const trigger = page.locator('#buka-P03-Tapandullu')
+  const panel = page.locator('dialog.panel')
+  for (const close of ['Escape', 'Kembali', 'Tutup']) {
+    await trigger.scrollIntoViewIfNeeded()
+    await page.evaluate(() => window.scrollBy(0, 60))
+    const place = await scrollY(page)
+    const left = await page.locator('main').evaluate((el) => el.getBoundingClientRect().left)
+    await trigger.click()
+    await expect(panel).toBeVisible()
+    await expect(page.locator('#judul-panel')).toBeFocused()
+    await expect(page).toHaveURL(url('lengkap', '/program/P03?desa=tapandullu'))
+    expect(await page.locator('main').evaluate((el) => el.getBoundingClientRect().left)).toBe(left)
+    await expect(panel).toContainText('Hasil uji Tapandullu.')
+    await expect(panel).toContainText('Target uji Tapandullu.')
+    await expect(panel.locator('.album-kecil img')).toHaveCount(2)
+    await panel.locator('#desa-sumare').click()
+    await expect(page).toHaveURL(url('lengkap', '/program/P03?desa=sumare'))
+    await expect(panel).toContainText('Target uji Sumare.')
+    await expect(panel).not.toContainText('Tapandullu.')
+    await expect(panel.getByText('Hasil', { exact: true })).toHaveCount(0)
+    await expect(panel.locator('.album-kecil img')).toHaveAttribute('src', '/media/foto-F03.webp')
+    if (close === 'Escape') await page.keyboard.press('Escape')
+    else if (close === 'Kembali') await page.goBack()
+    else await panel.getByRole('button', { name: 'Tutup' }).click()
+    await expect(panel).toBeHidden()
+    await expect(page).toHaveURL(url('lengkap', '/program?desa=tapandullu'))
+    await expect(trigger).toBeFocused()
+    expect(Math.abs((await scrollY(page)) - place)).toBeLessThan(3)
+    await expect(page.locator('#filter-desa')).toHaveValue('tapandullu')
+  }
+})
+
+test('usulan tanpa hasil: tidak ada bagian kosong, angka nol atau kata null', async ({ page }) => {
+  await page.goto(url('lengkap', '/program/P07?desa=sumare'))
+  const record = page.locator('.catatan-desa')
+  await expect(record.locator('dt')).toHaveText(['Status', 'Klaster', 'Lokasi'])
+  await expect(record).toContainText('Usulan')
+  await expect(record).not.toContainText(/null|undefined|\b0\b/)
+})
+
+test('irisan pertama: dari bab Sumare buka program, buka anggota, lalu mundur satu per satu', async ({ page }) => {
+  await page.goto(url('lengkap', '/#tapandullu'))
+  await ready(page)
+  const place = await scrollY(page)
+  const panel = page.locator('dialog.panel')
+  await page.locator('#sorotan-P03-tapandullu').click()
+  await expect(panel).toContainText('Program Contoh 03')
+  await panel.locator('#pj-M15').click()
+  await expect(panel).toContainText('Anggota 15')
+  await expect(page).toHaveURL(url('lengkap', '/tim/M15'))
+  await page.goBack()
+  await expect(panel).toContainText('Program Contoh 03')
+  await page.goBack()
+  await expect(panel).toBeHidden()
+  await expect(page.locator('#sorotan-P03-tapandullu')).toBeFocused()
+  expect(Math.abs((await scrollY(page)) - place)).toBeLessThan(3)
+})
+
+test('Tab dan Shift+Tab tetap di dalam panel', async ({ page }) => {
+  await page.goto(url('lengkap', '/program'))
+  await page.locator('#buka-P03-Tapandullu').click()
+  await expect(page.locator('dialog.panel')).toBeVisible()
+  for (const key of [tabKey(page), `Shift+${tabKey(page)}`])
+    for (let i = 0; i < 14; i++) {
+      await page.keyboard.press(key)
+      const outside = await page.evaluate(() => document.activeElement !== document.body && !document.activeElement!.closest('dialog.panel'))
+      expect(outside).toBe(false)
+    }
+})

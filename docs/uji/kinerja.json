@@ -1,0 +1,140 @@
+{
+  "tanggal": "2026-12-26T10:34:40.501Z",
+  "situs": "dist/contoh",
+  "versi_build": "76yZfpCNXgNcaqL_LO4hv",
+  "perangkat": "Apple M3, 8 GB, Darwin 25.6.0 arm64",
+  "peramban": "Chromium 149.0.7827.55 tanpa jendela, GPU aktif",
+  "jaringan": {
+    "nama": "Slow 4G",
+    "unduh_kbps": 1474.56,
+    "unggah_kbps": 675,
+    "latensi_ms": 562.5,
+    "perlambatan_cpu": 4
+  },
+  "batas": {
+    "transfer_kb": 1536,
+    "lcp_ms": 2500,
+    "cls": 0.1,
+    "median_fps": 30
+  },
+  "muat": [
+    {
+      "halaman": "/",
+      "median": {
+        "transfer_kb": 671,
+        "lcp_ms": 1656,
+        "cls": 0
+      },
+      "percobaan": [
+        {
+          "transfer_kb": 671,
+          "berkas": 18,
+          "lcp_ms": 1660,
+          "unsur_lcp": "p#",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 671,
+          "berkas": 18,
+          "lcp_ms": 1656,
+          "unsur_lcp": "p#",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 671,
+          "berkas": 18,
+          "lcp_ms": 1644,
+          "unsur_lcp": "p#",
+          "cls": 0
+        }
+      ]
+    },
+    {
+      "halaman": "/program/P01",
+      "median": {
+        "transfer_kb": 228,
+        "lcp_ms": 1504,
+        "cls": 0
+      },
+      "percobaan": [
+        {
+          "transfer_kb": 228,
+          "berkas": 11,
+          "lcp_ms": 1488,
+          "unsur_lcp": "dd#",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 228,
+          "berkas": 11,
+          "lcp_ms": 1504,
+          "unsur_lcp": "dd#",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 228,
+          "berkas": 11,
+          "lcp_ms": 1504,
+          "unsur_lcp": "dd#",
+          "cls": 0
+        }
+      ]
+    },
+    {
+      "halaman": "/tim/M01",
+      "median": {
+        "transfer_kb": 224,
+        "lcp_ms": 1464,
+        "cls": 0
+      },
+      "percobaan": [
+        {
+          "transfer_kb": 224,
+          "berkas": 11,
+          "lcp_ms": 1464,
+          "unsur_lcp": "h1#judul",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 224,
+          "berkas": 11,
+          "lcp_ms": 1464,
+          "unsur_lcp": "h1#judul",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 224,
+          "berkas": 11,
+          "lcp_ms": 1464,
+          "unsur_lcp": "h1#judul",
+          "cls": 0
+        }
+      ]
+    }
+  ],
+  "gerak": {
+    "lintasan_detik": 20,
+    "percobaan": [
+      {
+        "nama": "390×844 @3",
+        "perlambatan_cpu": 4,
+        "median_fps": 120.5,
+        "persen_5_terlambat_fps": 108.7,
+        "bingkai": 2394,
+        "lebih_dari_50_ms": 0,
+        "akhir": "interaktif",
+        "kepadatan_piksel": 1.75
+      },
+      {
+        "nama": "1440×900 @2",
+        "perlambatan_cpu": 1,
+        "median_fps": 120.5,
+        "persen_5_terlambat_fps": 109.9,
+        "bingkai": 2398,
+        "lebih_dari_50_ms": 0,
+        "akhir": "interaktif",
+        "kepadatan_piksel": 1.75
+      }
+    ]
+  }
+}
