@@ -120,15 +120,15 @@ Titik lokasi hanya tampil bila `verified: true` dan `visibility: "exact"`. Janga
 
 ## Menerbitkan, memulihkan dan menarik izin
 
-Situs ini belum diterbitkan di mana pun. Tidak ada penerbitan otomatis di repositori ini.
+Versi publik ada di <https://manapak-mamuju.pages.dev> (Cloudflare Pages). Tidak ada penerbitan otomatis di repositori ini.
 
 **Menerbitkan**
 
 1. Perbarui data, lalu jalankan `npm run build:pratinjau` dan minta perwakilan kedua subunit memeriksanya.
 2. Catat persetujuan di `register.json`.
 3. Jalankan uji yang belum dikerjakan di [docs/uji/hasil.md](docs/uji/hasil.md). Bila peta atau kinerja di ponsel gagal, tahan 3D dengan mengisi `NEXT_PUBLIC_TAHAN_3D=1` di `.env`. Pengunjung mendapat poster dan peta datar, isinya tetap lengkap.
-4. Jalankan `SITUS_URL=https://alamat-situs npm run build`. Build ditolak bila ada data internal yang ikut.
-5. Unggah isi `dist/publik/` ke hosting statis. Pastikan hosting memakai `404.html` dan membuka `/program` dari `program.html`.
+4. Jalankan `SITUS_URL=https://manapak-mamuju.pages.dev npm run build`. Build ditolak bila ada data internal yang ikut.
+5. Unggah hanya `dist/publik/`: `npx wrangler@4.177.0 pages deploy dist/publik --project-name manapak-mamuju --branch main`. Jangan pernah mengunggah `dist/pratinjau`.
 6. Catat tanggal, commit dan pemeriksa di catatan revisi internal.
 
 **Memulihkan versi sebelumnya**
