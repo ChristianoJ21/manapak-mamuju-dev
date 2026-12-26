@@ -7,6 +7,16 @@ export function Partners({ content }: { content: PublicContent }) {
   const done = releasePhase === 'pasca'
   return (
     <>
+      {partners.length > 0 ? (
+        <ul className="mitra-daftar" aria-label="Mitra terkonfirmasi">
+          {partners.map((p) => {
+            const face = p.logo ? <Photo src={p.logo} alt={p.name} /> : p.name
+            return <li key={p.id}>{p.url ? <a href={p.url}>{face}</a> : face}</li>
+          })}
+        </ul>
+      ) : (
+        !done && <p className="keterangan">Logo mitra tampil di sini setelah kerja sama dikonfirmasi.</p>
+      )}
       <p className="aksi">
         {documentUrl && (
           <a className="tombol" href={documentUrl} download={documentUrl.startsWith('/') || undefined}>
@@ -33,14 +43,6 @@ export function Partners({ content }: { content: PublicContent }) {
               <p>{s.brief}</p>
             </li>
           ))}
-        </ul>
-      )}
-      {partners.length > 0 && (
-        <ul className="mitra-daftar" aria-label="Mitra terkonfirmasi">
-          {partners.map((p) => {
-            const face = p.logo ? <Photo src={p.logo} alt={p.name} /> : p.name
-            return <li key={p.id}>{p.url ? <a href={p.url}>{face}</a> : face}</li>
-          })}
         </ul>
       )}
     </>

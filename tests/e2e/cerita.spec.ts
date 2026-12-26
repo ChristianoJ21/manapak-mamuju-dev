@@ -19,8 +19,19 @@ test('AT01 tanpa WebGL: beranda → peta → Sumare hanya dengan papan ketik', a
   await page.keyboard.press('Enter')
   await expect(page.locator('#judul-sumare')).toBeFocused()
   await expect(page.locator('#judul-sumare')).toBeInViewport()
-  await expect(page.locator('#sumare')).toContainText('Program Contoh 01')
+  await expect(page.locator('#sumare .profil-desa dt')).toHaveText(['Letak', 'Luas dan warga', 'Yang menarik'])
   await expect(page.getByRole('link', { name: 'Semua program Sumare' })).toBeVisible()
+})
+
+test('bab desa berisi letak, deskripsi dan sumbernya, bukan daftar program', async ({ page }) => {
+  await page.goto(url('lengkap', '/#tapandullu'))
+  await ready(page)
+  for (const [id, near] of [['tapandullu', 'Sumare'], ['sumare', 'Tapandullu']]) {
+    const chapter = page.locator(`#${id}`)
+    await expect(chapter.locator('.profil-desa')).toContainText(near)
+    await expect(chapter.getByRole('link', { name: /Monografi/ })).toHaveAttribute('href', /^https:\/\/repository\.ipb\.ac\.id\//)
+    await expect(chapter).not.toContainText('Program Contoh')
+  }
 })
 
 test('AT01 peta datar: titik desa dan daftar menuju bab yang sama, sumber dan ketelitian terbaca', async ({ page }) => {
@@ -67,6 +78,7 @@ test('AT06 calon mitra dan proposal kosong tidak tertaut', async ({ page }) => {
   await expect(page.locator('body')).not.toContainText('Calon Mitra Uji')
   await expect(page.getByRole('link', { name: /Unduh|Hubungi|Proposal/ })).toHaveCount(0)
   await expect(page.locator('#mitra .tombol')).toHaveAttribute('href', '/program')
+  await expect(page.locator('#mitra')).toContainText('Logo mitra tampil di sini setelah kerja sama dikonfirmasi.')
   expect(await page.locator('a[href=""], a:not([href]), a[href="#"], a[href*="null"]').count()).toBe(0)
 })
 
@@ -75,6 +87,9 @@ test('AT06 setelah disetujui: logo, proposal dan kontak tertaut dan benar-benar 
   await ready(page)
   await expect(page.locator('.mitra-daftar a')).toHaveAttribute('href', 'https://mitra.example/')
   await expect(page.locator('.mitra-daftar img')).toHaveAttribute('alt', 'Mitra Terkonfirmasi')
+  await expect(page.locator('#mitra')).not.toContainText('Logo mitra tampil di sini')
+  const [logo, button] = await Promise.all(['.mitra-daftar', '#mitra .tombol'].map((q) => page.locator(q).first().boundingBox()))
+  expect(logo!.y + logo!.height, 'logo adalah isi utama bab ini').toBeLessThanOrEqual(button!.y)
   await expect(page.locator('#mitra').getByRole('link', { name: 'Hubungi tim' })).toHaveAttribute('href', 'https://kontak.example/tim')
   await expect(page.locator('#mitra').getByRole('link', { name: 'Unduh proposal kerja sama' })).toHaveAttribute('href', '/dokumen/proposal-uji.pdf')
   expect((await request.get(url('terbit', '/dokumen/proposal-uji.pdf'))).status()).toBe(200)

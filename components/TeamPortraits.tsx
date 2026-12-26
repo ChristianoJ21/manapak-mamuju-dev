@@ -167,29 +167,6 @@ export function TeamPortraits({ members, animated }: { members: Member[]; animat
         ))}
       </div>
       {shown.length > 0 && <p className="keterangan">Bingkai bersama ini ilustrasi. Kedua subunit berkegiatan di desa masing-masing.</p>}
-
-      {groups.length > 0 && (
-        <div className="daftar-nama">
-          {groups.map((g) => (
-            <section key={g.village} aria-labelledby={`daftar-${g.village}`}>
-              <h3 id={`daftar-${g.village}`}>
-                {g.village} <span>{g.people.length} anggota</span>
-              </h3>
-              <ul>
-                {g.people.map((m) => (
-                  <li key={m.id}>
-                    <a id={`nama-${m.id}`} href={`/tim/${m.id}`} data-panel>
-                      {m.name}
-                    </a>
-                    <span>{m.field}</span>
-                    <span>{m.cluster}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      )}
     </div>
   )
 }

@@ -161,12 +161,3 @@ test('filter desa dan status diperiksa pada catatan yang sama', () => {
   expect(filterPrograms(programs, { ...none, status: 'terjadwal', desa: 'Tapandullu' }).map((p) => p.id)).toEqual(['P03'])
   expect(filterPrograms(programs, { ...none, status: 'terjadwal', desa: 'Sumare' })).toEqual([])
 })
-
-test('sorotan desa hanya memuat program yang tayang di desa itu', () => {
-  const f = load('content/contoh')
-  f.data.highlights = { Tapandullu: ['P03', 'P07'], Sumare: ['P01'] }
-  expect(publish(f, 'pratinjau').highlights).toEqual({ Tapandullu: ['P03', 'P07'], Sumare: ['P01'] })
-  expect(publish(f, 'publik').highlights).toEqual({ Tapandullu: [], Sumare: [] })
-  f.data.highlights.Tapandullu = ['P01']
-  expect(errorsOf(f)).toContain('highlights/Tapandullu: P01/Tapandullu')
-})

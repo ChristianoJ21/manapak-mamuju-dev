@@ -8,14 +8,12 @@ import type { ChapterId } from '@/lib/story/chapters.ts'
 import { journey } from '@/lib/story/journey.ts'
 import { useJourney } from '@/lib/story/useJourney.ts'
 import { useRenderer } from '@/lib/story/useRenderer.ts'
-import { programHref } from '@/lib/teks.ts'
 import { Album } from './Album'
 import { Gallery } from './Gallery'
 import { MapCredit, MapInfo } from './MapInfo'
 import { PanelHost } from './Panel'
 import { Partners } from './Partners'
 import { Poster } from './Poster'
-import { StatusTag } from './Status'
 import { TeamPortraits } from './TeamPortraits'
 
 const GeoScene = dynamic(() => import('./GeoScene'), { ssr: false })
@@ -49,28 +47,43 @@ const Chapter = ({ id, on, children }: { id: ChapterId; on: 'langit' | 'laut' | 
 )
 const count = (n: number, noun: string) => `${n.toLocaleString('id-ID')} ${noun}`
 
-function VillageChapter({ village, question, content }: { village: Village; question: string; content: PublicContent }) {
+/** Angka dan batas dari monografi Data Desa Presisi IPB, pendataan 2022. Letak Pantai Tapandullu tidak ditulis: sumbernya berselisih desa. */
+const PROFILE: Record<Village, { about: string; place: string; size: string; facts: string; source: string }> = {
+  Tapandullu: {
+    about: 'Desa pesisir yang langsung menanjak ke perbukitan. Rumah warga menyebar di antara kebun campuran, kelapa dan jati.',
+    place: 'Kecamatan Simboro, Kabupaten Mamuju. Selat Makassar di barat, Sumare di utara dan timur, Tappalang Barat di selatan.',
+    size: '654 hektar, 4 dusun, 213 keluarga, 731 jiwa.',
+    facts: 'Hutan menutupi sekitar 65% desa, dengan lereng curam hingga 450 meter. Di pesisirnya tumbuh hampir 9 hektar mangrove.',
+    source: 'https://repository.ipb.ac.id/handle/123456789/117041',
+  },
+  Sumare: {
+    about: 'Desa pesisir yang menghadap Selat Makassar, bertetangga dengan Tapandullu dan lebih dari dua kali luasnya.',
+    place: 'Kecamatan Simboro, Kabupaten Mamuju. Tapandullu dan Selat Makassar di barat, Rangas di timur.',
+    size: '1.492 hektar, 12 dusun, 692 keluarga, 2.498 jiwa.',
+    facts: 'Nelayan adalah pekerjaan utama terbanyak. Warganya berasal dari 11 etnis, dan yang terbesar Mandar.',
+    source: 'https://repository.ipb.ac.id/handle/123456789/116995',
+  },
+}
+
+function VillageChapter({ village }: { village: Village }) {
   const other = VILLAGES.find((v) => v !== village)!
-  const highlights = content.highlights[village].flatMap((id) => content.programs.find((p) => p.id === id) ?? [])
   const low = village.toLowerCase() as Lowercase<Village>
+  const { about, place, size, facts, source } = PROFILE[village]
   return (
     <Chapter id={low} on="laut">
       <Title id={low}>{village}</Title>
-      <p className="kalimat">{question}</p>
-      {highlights.length > 0 && (
-        <ul className="sorotan">
-          {highlights.map((p) => (
-            <li key={p.id}>
-              <h3>{p.name}</h3>
-              <StatusTag status={p.implementations.find((i) => i.village === village)!.status} />
-              <p>{p.brief}</p>
-              <a id={`sorotan-${p.id}-${low}`} href={programHref(p.id, village)} data-panel aria-label={`Baca rencana ${p.name}`}>
-                Baca rencana
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <p className="kalimat">{about}</p>
+      <dl className="profil-desa">
+        <dt>Letak</dt>
+        <dd>{place}</dd>
+        <dt>Luas dan warga</dt>
+        <dd>{size}</dd>
+        <dt>Yang menarik</dt>
+        <dd>{facts}</dd>
+      </dl>
+      <p className="sumber-desa">
+        Sumber: <a href={source}>Monografi Desa {village}, IPB 2022</a>
+      </p>
       <p className="aksi">
         <a className="tombol" href={`/program?desa=${low}`}>
           Semua program {village}
@@ -189,8 +202,8 @@ export function Story({ content }: { content: PublicContent }) {
           <MapCredit />
         </Chapter>
 
-        <VillageChapter village="Tapandullu" question="Dari sumber air hingga tepian pantai, apa yang ingin dijaga bersama warga Tapandullu?" content={content} />
-        <VillageChapter village="Sumare" question="Bagaimana warga dapat mengenali risiko di sekitar lereng dan laut, serta menjaga perjalanan sehari-hari?" content={content} />
+        <VillageChapter village="Tapandullu" />
+        <VillageChapter village="Sumare" />
 
         <div className="kertas">
           <section id="tim" className="bab-kertas bab-tim" aria-labelledby="judul-tim">

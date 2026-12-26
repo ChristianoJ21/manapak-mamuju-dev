@@ -53,7 +53,6 @@ export type PublicContent = {
   contactUrl: string | null
   documentUrl: string | null
   members: Member[]
-  highlights: Record<Village, string[]>
   programs: Program[]
   media: Media[]
   partners: Partner[]

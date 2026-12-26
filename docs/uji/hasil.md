@@ -13,7 +13,7 @@ Semua uji dijalankan pengembang di satu laptop: Apple M3 8 GB, macOS 26.6.2, Nod
 
 | Kasus | Hasil | Yang terbukti | Dijalankan di | Bukti |
 | --- | --- | --- | --- | --- |
-| AT01 | Lulus | Tanpa WebGL, Sumare bisa dibuka dari peta hanya dengan papan ketik. Judul dan daftar program tetap ada. Bila berkas 3D diblokir, kedua tombol utama tetap bekerja. | 3 peramban, 3D | [cerita](../../tests/e2e/cerita.spec.ts), [3d](../../tests/e2e/3d.spec.ts) |
+| AT01 | Lulus | Tanpa WebGL, Sumare bisa dibuka dari peta hanya dengan papan ketik. Judul dan profil desa tetap ada. Bila berkas 3D diblokir, kedua tombol utama tetap bekerja. | 3 peramban, 3D | [cerita](../../tests/e2e/cerita.spec.ts), [3d](../../tests/e2e/3d.spec.ts) |
 | AT02 | Lulus | 24 judul, 47 pasangan, 23 di Tapandullu, 24 di Sumare. P01 kosong di Tapandullu, lalu satu di Sumare setelah filter dihapus. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [program](../../tests/e2e/program.spec.ts) |
 | AT03 | Lulus | Hasil dan album fiktif P03 hanya muncul di Tapandullu. Panel dibuka dan ditutup tiga kali berturut-turut lewat Escape, Kembali dan tombol. Posisi, filter dan fokus kembali. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [program](../../tests/e2e/program.spec.ts) |
 | AT04 | Lulus | Pencarian menemukan M15. Jumlah anggota berubah 29 → 30 → 29 dan formasi mengikuti. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [tim-galeri](../../tests/e2e/tim-galeri.spec.ts) |

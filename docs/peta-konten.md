@@ -9,8 +9,8 @@ Persentase adalah letak bab di lintasan cerita. Teks tetap berada di `components
 | Beranda | `/` | 0–12% | Siapa kami dan di mana | Mulai pelayaran, Lihat program | `brand`, `period` |
 | Tentang | `/#tentang` | 12–23% | Dua Desa, Satu Perjalanan | Lanjut ke peta | Jumlah anggota dan program per klaster |
 | Peta | `/#peta` | 23–34% | Satu pesisir, dua desa | Pilih desa | Jumlah program per desa, `manifest.json` |
-| Tapandullu | `/#tapandullu` | 34–48% | Apa yang ingin dijaga bersama warga | Semua program Tapandullu | `highlights.Tapandullu` |
-| Sumare | `/#sumare` | 48–62% | Mengenali risiko lereng dan laut | Semua program Sumare | `highlights.Sumare` |
+| Tapandullu | `/#tapandullu` | 34–48% | Letak, gambaran dan hal menarik desa | Semua program Tapandullu | `PROFILE` di `components/Story.tsx`, bersumber monografi IPB 2022 |
+| Sumare | `/#sumare` | 48–62% | Letak, gambaran dan hal menarik desa | Semua program Sumare | `PROFILE` di `components/Story.tsx`, bersumber monografi IPB 2022 |
 | Tim | `/#tim` | 62–78% | Dua subunit | Buka anggota | `members` |
 | Dokumentasi | `/#dokumentasi` | 78–89% | Catatan perjalanan | Buka foto, atau lihat rencana program | `media` |
 | Mitra | `/#mitra` | 89–96% | Mari bekerja sama | Unduh proposal, atau baca deskripsi program | `supports`, `partners`, `proposalUrl`, `contactUrl` |
@@ -29,8 +29,8 @@ Halaman mandiri: `/program`, `/program/P03?desa=sumare`, `/tim/M15` dan 404.
 | Penanggung jawab program | Tidak ditampilkan | Penetapan tim dan izin orangnya |
 | Proposal kerja sama | Tautan ke deskripsi program | PDF versi publik tanpa anggaran dan data pribadi |
 | Kontak resmi | “Kontak resmi ditampilkan setelah disahkan” | Satu alamat resmi yang disahkan tim |
-| Mitra dan logo | Disembunyikan | Konfirmasi kemitraan dan izin memakai logo |
-| Bentuk dukungan | Tiga usulan, hanya di pratinjau | Persetujuan atau perbaikan tim untuk D1–D3 |
+| Mitra dan logo | Satu kalimat penjelas | Konfirmasi kemitraan dan izin memakai logo |
+| Bentuk dukungan (opsional) | Disembunyikan | Diisi bila tim ingin menawarkannya |
 | Narasi P19 | Ditahan dari versi publik | Konfirmasi tim, lalu `needsReview: false` |
 | Titik kendali lapangan | Penanda tingkat wilayah | Sedikitnya tiga titik GPS tersebar per desa |
 | Pustaka rumah | Atap dan warna ilustratif | Foto lapangan bentuk atap, bahan dan warna |
@@ -40,7 +40,7 @@ Halaman mandiri: `/program`, `/program/P03?desa=sumare`, `/tim/M15` dan 404.
 
 ## Keputusan yang menunggu tim
 
-1. Program sorotan tiap desa. Sekarang memakai contoh dari dokumen perencanaan.
-2. Isi D1–D3 di bab Mitra.
+1. Isi profil desa. Perlu dibaca perangkat desa, terutama letak Pantai Tapandullu: media menempatkannya di desa yang berbeda, jadi belum ditulis.
+2. Daftar mitra yang sudah dikonfirmasi dan izin memakai logonya.
 3. Alamat situs dan tempat hosting.
 4. Siapa yang memeriksa izin untuk tiap subunit sebelum rilis.

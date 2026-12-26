@@ -128,10 +128,10 @@ main { position: relative; z-index: 1; }
 .pilihan-desa a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
 .kredit-peta { margin-top: 1rem; font-size: 1rem; }
 
-.sorotan { margin-top: 1.5rem; }
-.sorotan li { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: baseline; padding: 0.9rem 0 0.35rem; border-top: 1px solid currentColor; }
-.sorotan li p { flex-basis: 100%; }
-.sorotan li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.profil-desa { max-width: 32rem; margin-top: 1.25rem; }
+.profil-desa dt { padding-top: 0.6rem; border-top: 1px solid currentColor; font-weight: 700; }
+.profil-desa dd { padding-bottom: 0.6rem; }
+.sumber-desa { font-size: 1rem; }
 .antar-desa { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; }
 .antar-desa a { display: inline-flex; align-items: center; min-height: 44px; }
 .antar-desa a[aria-current] { font-weight: 700; text-decoration: none; }
@@ -178,8 +178,8 @@ main { position: relative; z-index: 1; }
   background: linear-gradient(var(--tinta), var(--tinta)) 0 0 / var(--sudut) 3px, linear-gradient(var(--tinta), var(--tinta)) 0 0 / 3px var(--sudut), linear-gradient(var(--tinta), var(--tinta)) 100% 0 / var(--sudut) 3px, linear-gradient(var(--tinta), var(--tinta)) 100% 0 / 3px var(--sudut),
     linear-gradient(var(--tinta), var(--tinta)) 0 100% / var(--sudut) 3px, linear-gradient(var(--tinta), var(--tinta)) 0 100% / 3px var(--sudut), linear-gradient(var(--tinta), var(--tinta)) 100% 100% / var(--sudut) 3px, linear-gradient(var(--tinta), var(--tinta)) 100% 100% / 3px var(--sudut);
   background-repeat: no-repeat; }
-.rombongan h3, .daftar-nama h3 { text-align: center; }
-.rombongan h3 span, .daftar-nama h3 span { font: 400 1rem / 1.4 var(--sans), sans-serif; letter-spacing: 0; }
+.rombongan h3 { text-align: center; }
+.rombongan h3 span { font: 400 1rem / 1.4 var(--sans), sans-serif; letter-spacing: 0; }
 .rombongan ul { display: flex; flex-wrap: wrap; justify-content: center; padding-top: 3.25rem; }
 .tokoh-tempat { width: calc(100% / 3); max-width: 8.25rem; margin-top: max(-2.6rem, -11.5vw); }
 .tokoh { --kulit: #a8704a; --celana: #0f4456; --baju: #087f89; --rompi: #065c66; position: relative; display: block; width: 100%; padding: 0; background: none; border: 0; }
@@ -201,11 +201,6 @@ main { position: relative; z-index: 1; }
 }
 @keyframes lambai { 0% { visibility: visible; rotate: 0deg; } 1.7%, 5.1% { rotate: 16deg; } 3.4%, 6.8% { rotate: -6deg; } 8.5% { visibility: visible; rotate: 0deg; } 8.6%, 100% { visibility: hidden; } }
 @keyframes turun { 0%, 8.5% { visibility: hidden; } 8.6%, 100% { visibility: visible; } }
-
-.daftar-nama { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); margin-top: 3rem; }
-.daftar-nama h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; padding-bottom: 0.5rem; text-align: left; }
-.daftar-nama li { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 0 0.75rem; align-items: center; border-top: 1px solid var(--garis); }
-.daftar-nama a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* Dokumentasi */
 .dokumentasi > * { min-width: 0; }
@@ -244,8 +239,12 @@ main { position: relative; z-index: 1; }
 /* Mitra, senja, kaki */
 .dukungan { margin-top: 1.5rem; }
 .dukungan li { padding: 0.8rem 0; border-top: 1px solid currentColor; }
-.mitra-daftar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.5rem; padding: 1rem; background: var(--kertas); color: var(--tinta); }
-.mitra-daftar img { max-height: 56px; width: auto; }
+.mitra-daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
+.mitra-daftar li, .mitra-daftar a { display: grid; place-items: center; min-height: 6rem; }
+.mitra-daftar li { background: #fff; color: var(--tinta); border: 1px solid var(--garis); text-align: center; font-weight: 600; }
+.mitra-daftar a { width: 100%; }
+.mitra-daftar a, .mitra-daftar li:not(:has(a)) { padding: 0.75rem; }
+.mitra-daftar img { width: 100%; height: 4.5rem; object-fit: contain; }
 .kaki { position: relative; z-index: 1; background: #052833; color: var(--kertas); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .kaki-merek { font: 500 1.75rem / 1.1 var(--serif), serif; }
 .kaki dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem 3rem; margin-top: 1.5rem; }
@@ -309,7 +308,6 @@ dialog::backdrop { background: rgb(5 40 51 / 0.42); }
 
 @media (min-width: 47.5rem) {
   .tokoh-tempat { width: clamp(6rem, 20%, 8.25rem); }
-  .daftar-nama { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
   .dokumentasi { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3rem clamp(2rem, 6vw, 6rem); }
 }
 @media (min-width: 56.25rem) {
@@ -345,7 +343,7 @@ dialog::backdrop { background: rgb(5 40 51 / 0.42); }
 }
 @media (min-width: 56.25rem) and (min-aspect-ratio: 6/5) and (max-height: 44rem) {
   .bab .isi { padding-block: 0.5rem; }
-  .bab :is(.aksi, .sorotan) { margin-top: 1rem; }
+  .bab :is(.aksi, .profil-desa) { margin-top: 1rem; }
 }
 /* Ponsel mendatar terlalu pendek untuk menaruh semua teks di langit, jadi kabut pagi menipiskan bukit di belakangnya. */
 @media (max-height: 30rem) and (orientation: landscape) {

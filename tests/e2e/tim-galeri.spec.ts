@@ -2,28 +2,26 @@ import { expect, test } from '@playwright/test'
 import { url } from '../bahan.ts'
 import { ready } from './alat.ts'
 
-test('AT04 cari anggota, saring subunit dan klaster, wajah dan nama membuka profil yang sama', async ({ page }) => {
+test('AT04 cari anggota, saring subunit dan klaster, wajah membuka profil', async ({ page }) => {
   await page.goto(url('lengkap', '/#tim'))
   await ready(page)
   await expect(page.locator('.tokoh')).toHaveCount(29)
-  await expect(page.locator('.daftar-nama a')).toHaveCount(29)
+  await expect(page.locator('#tim a[href^="/tim/"]')).toHaveCount(0) // tanpa tabel nama di bawah formasi
   await page.locator('#cari-anggota').fill('  ANGGOTA 15 ')
   await page.locator('#tim-desa').selectOption('Tapandullu')
   await expect(page.locator('.tokoh')).toHaveCount(1)
   const cluster = await page.locator('#wajah-M15').getAttribute('data-klaster')
   await page.locator('#tim-klaster').selectOption(cluster!)
   await expect(page.locator('.tokoh')).toHaveCount(1)
-  for (const id of ['wajah-M15', 'nama-M15']) {
-    await page.locator(`#${id}`).focus()
-    await page.keyboard.press('Enter')
-    const panel = page.locator('dialog.panel')
-    await expect(panel).toContainText('Anggota 15')
-    await expect(panel.locator('dt')).toHaveText(['Bidang', 'Klaster', 'Subunit', 'Program'])
-    await expect(page).toHaveURL(url('lengkap', '/tim/M15'))
-    await page.keyboard.press('Escape')
-    await expect(page.locator(`#${id}`)).toBeFocused()
-    await expect(page.locator('#cari-anggota')).toHaveValue('  ANGGOTA 15 ')
-  }
+  await page.locator('#wajah-M15').focus()
+  await page.keyboard.press('Enter')
+  const panel = page.locator('dialog.panel')
+  await expect(panel).toContainText('Anggota 15')
+  await expect(panel.locator('dt')).toHaveText(['Bidang', 'Klaster', 'Subunit', 'Program'])
+  await expect(page).toHaveURL(url('lengkap', '/tim/M15'))
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#wajah-M15')).toBeFocused()
+  await expect(page.locator('#cari-anggota')).toHaveValue('  ANGGOTA 15 ')
   await page.locator('#tim-desa').selectOption('Sumare')
   await expect(page.getByText('Tidak ada anggota yang cocok')).toBeVisible()
   await page.locator('#tim').getByRole('button', { name: 'Hapus filter' }).click()

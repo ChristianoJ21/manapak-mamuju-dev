@@ -1,7 +1,7 @@
 // Membaca data privat, menolak yang rusak, lalu menyusun keluaran kolom demi kolom.
 // Hanya dijalankan saat build. Jangan diimpor dari komponen klien.
 import { z } from 'zod'
-import { CATEGORIES, CLUSTERS, STATUSES, TOPICS, VILLAGES, type Mode, type PublicContent, type Status, type Village } from './public.ts'
+import { CATEGORIES, CLUSTERS, STATUSES, TOPICS, VILLAGES, type Mode, type PublicContent, type Status } from './public.ts'
 
 z.config(z.locales.id())
 
@@ -86,7 +86,6 @@ const contentSchema = z.strictObject({
   ),
   partners: z.array(z.strictObject({ id, name: text, logo: asset, url: optional, confirmed: z.boolean(), approved })),
   supports: z.array(z.strictObject({ id, name: text, brief: text, approved })).default([]),
-  highlights: z.strictObject({ Tapandullu: z.array(id).max(3), Sumare: z.array(id).max(3) }).default({ Tapandullu: [], Sumare: [] }),
 })
 
 const registerSchema = z.strictObject({
@@ -155,8 +154,6 @@ export function validateContent(raw: unknown, rawRegister: unknown): { data: Con
     checkApproval(`programs/${p.id}`, p)
     if (p.needsReview) held.push(`programs/${p.id}: ditahan sampai narasinya dikonfirmasi`)
   }
-  for (const village of VILLAGES)
-    for (const p of data.highlights[village]) if (!pairs.has(`${p}/${village}`)) errors.push(`highlights/${village}: ${p}/${village} tidak ditemukan`)
   for (const s of data.supports) checkApproval(`supports/${s.id}`, s)
   for (const p of data.partners) {
     checkApproval(`partners/${p.id}`, p)
@@ -221,7 +218,6 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
   const implementations = visible(data.implementations)
   const shown = new Set(implementations.map((i) => `${i.programId}/${i.village}`))
   const programs = visible(data.programs).filter((p) => (preview || !p.needsReview) && VILLAGES.some((v) => shown.has(`${p.id}/${v}`)))
-  const highlights = (v: Village) => data.highlights[v].filter((id) => shown.has(`${id}/${v}`) && programs.some((p) => p.id === id))
 
   return {
     mode,
@@ -240,7 +236,6 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
       portrait: m.portrait?.approved ? `/media/anggota-${m.id}.webp` : null,
       role: m.role,
     })),
-    highlights: { Tapandullu: highlights('Tapandullu'), Sumare: highlights('Sumare') },
     programs: programs.map((p) => ({
         id: p.id,
         name: p.name,

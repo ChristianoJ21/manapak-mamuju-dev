@@ -151,7 +151,9 @@ Bangun ulang commit lama dengan **data terbaru**. Jangan mengunggah ulang folder
 | Dua anggota di dek | Ubah `aset/orang.ts`, lalu `npm run aset:orang`. |
 | Poster tiap bab | Jalankan `npm run dev`, lalu di terminal lain `npm run aset:poster`. Lakukan setiap kali kapal, kamera atau peta berubah. |
 | Medan, jalan, rumah, pohon | Lihat [docs/geodata.md](docs/geodata.md). |
-| Merek, periode, sorotan desa | Kolom `brand`, `period` dan `highlights` di `data.json`. |
+| Logo mitra | Simpan logo di `content/private/media/`, tambahkan mitra ke `partners` dengan `confirmed: true`, lalu setujui `partners/X1` dan `partners/X1/logo`. |
+| Merek, periode | Kolom `brand` dan `period` di `data.json`. |
+| Profil desa | `PROFILE` di `components/Story.tsx`. Sertakan sumber untuk setiap angka. |
 
 Daftar aset yang masih kurang ada di [docs/peta-konten.md](docs/peta-konten.md).
 
@@ -167,7 +169,6 @@ Uji memakai data contoh. Bila `content/private/` tersedia, jumlah anggota, progr
 - **Peta adalah ilustrasi wilayah.** Medan memakai Copernicus DEM ±30 m, bukan DEMNAS. Belum ada titik kendali lapangan, jadi penanda desa menunjukkan wilayah dan tidak ada batas desa yang digambar.
 - **Bentuk rumah belum mengikuti survei.** Letak dan ukuran tapak dari OpenStreetMap; atap, tinggi dan warnanya ilustratif.
 - **Belum ada foto, logo, proposal dan kontak resmi.** Bagian terkait menampilkan pengganti yang jelas atau disembunyikan.
-- **Tiga bentuk dukungan di bab Mitra (D1–D3) adalah usulan penulis situs** dan belum disetujui tim.
 - **Pembaca layar belum diuji langsung.** Pemeriksaan otomatis axe lolos, tetapi VoiceOver, TalkBack dan NVDA perlu dicoba orang.
 
 ## Susunan kode

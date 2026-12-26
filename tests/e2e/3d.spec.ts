@@ -56,7 +56,7 @@ test('membuka Dokumentasi langsung tidak mengunduh lapisan desa dan tidak mengga
 test('AT08 render berhenti saat panel terbuka dan saat tab tersembunyi', async ({ page }) => {
   await open(page, '/#tapandullu')
   expect(await drawing(page)).toBe(true)
-  await page.locator('#sorotan-P03-tapandullu').click()
+  await page.locator('#wajah-M15').evaluate((el: HTMLElement) => el.click()) // tanpa menggulir ke bab Tim
   await expect(page.locator('dialog.panel')).toBeVisible()
   await expect.poll(() => drawing(page)).toBe(false)
   await page.keyboard.press('Escape')

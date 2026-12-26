@@ -16,7 +16,6 @@ test('AT09 build publik tanpa izin tidak memuat satu pun rekaman internal', asyn
   for (const word of ['Program Contoh', 'Anggota 01', 'Bidang 01', 'Ringkasan contoh', 'approved', 'needsReview']) expect(text).not.toContain(word)
   await page.goto(url('kosong'))
   await expect(page.locator('h1')).toHaveText('Manapak Mamuju')
-  await expect(page.locator('.sorotan')).toHaveCount(0)
   await page.goto(url('kosong', '/program'))
   await expect(page.locator('.kosong')).toContainText('setelah disetujui')
 })
