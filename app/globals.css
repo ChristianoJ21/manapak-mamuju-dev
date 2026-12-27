@@ -197,6 +197,8 @@ main { position: relative; z-index: 1; }
     linear-gradient(var(--tinta), var(--tinta)) 0 100% / var(--sudut) 3px, linear-gradient(var(--tinta), var(--tinta)) 0 100% / 3px var(--sudut), linear-gradient(var(--tinta), var(--tinta)) 100% 100% / var(--sudut) 3px, linear-gradient(var(--tinta), var(--tinta)) 100% 100% / 3px var(--sudut);
   background-repeat: no-repeat; }
 .rombongan h3 { text-align: center; }
+/* Pemimpin yang berdiri sendiri di kelompok pertama mendapat baris sendiri. */
+.rombongan:first-child:not(:has(li + li)) { flex-basis: 100%; }
 .rombongan ul { display: flex; flex-wrap: wrap; justify-content: center; padding-top: 3.25rem; }
 .tokoh-tempat { width: clamp(5.5rem, 27vw, 8.25rem); margin-top: max(-2.6rem, -11.5vw); }
 .tokoh { --kulit: #a8704a; --celana: #0f4456; --baju: #087f89; --rompi: #065c66; position: relative; display: block; width: 100%; padding: 0; background: none; border: 0; }
