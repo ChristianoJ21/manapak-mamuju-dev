@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  const { events, plan } = loadContent()
+  const { events } = loadContent()
   return (
     <main id="isi" className="halaman">
       <a className="kembali" href="/">
         Kembali ke beranda
       </a>
       <h1>Kalender kegiatan</h1>
-      <Calendar events={events} plan={plan} />
+      <Calendar events={events} />
     </main>
   )
 }

@@ -1,7 +1,7 @@
 // Membaca data privat, menolak yang rusak, lalu menyusun keluaran kolom demi kolom.
 // Hanya dijalankan saat build. Jangan diimpor dari komponen klien.
 import { z } from 'zod'
-import { CATEGORIES, CLUSTERS, SOCIALS, STATUSES, TOPICS, VILLAGES, type Mode, type PublicContent, type Status } from './public.ts'
+import { CATEGORIES, CLUSTERS, SOCIALS, STATUSES, TIERS, TOPICS, VILLAGES, type Mode, type PublicContent, type Status } from './public.ts'
 
 z.config(z.locales.id())
 
@@ -86,9 +86,10 @@ const contentSchema = z.strictObject({
       approved,
     }),
   ),
-  partners: z.array(z.strictObject({ id, name: text, logo: asset, url: optional, confirmed: z.boolean(), approved })),
+  partners: z.array(z.strictObject({ id, name: text, logo: asset, url: optional, tier: z.enum(TIERS).default('sedang'), confirmed: z.boolean(), approved })),
   supports: z.array(z.strictObject({ id, name: text, brief: text, approved })).default([]),
   socials: z.array(z.strictObject({ id, kind: z.enum(SOCIALS), label: text, value: text, approved })).default([]),
+  // Rencana per minggu dari proposal. Disimpan sebagai bahan jadwal, tidak ditampilkan.
   plan: z.strictObject({ activities: z.array(z.strictObject({ title: text, weeks: z.array(z.int().min(1).max(12)).min(1) })), approved }).nullable().default(null),
   events: z.array(z.strictObject({ id, title: text, start: z.iso.date(), end: z.iso.date().nullable().default(null), village: z.enum(VILLAGES).nullable().default(null), note: optional, sample: z.boolean(), approved })).default([]),
 })
@@ -303,7 +304,7 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
     })),
     partners: visible(data.partners)
       .filter((p) => p.confirmed)
-      .map((p) => ({ id: p.id, name: p.name, logo: p.logo?.approved ? `/media/mitra-${p.id}.webp` : null, url: p.url })),
+      .map((p) => ({ id: p.id, name: p.name, logo: p.logo?.approved ? `/media/mitra-${p.id}.webp` : null, url: p.url, tier: p.tier })),
     supports: visible(data.supports).map((s) => ({ id: s.id, name: s.name, brief: s.brief })),
     socials: visible(data.socials).map((s) => ({
       id: s.id,
@@ -315,6 +316,5 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
     events: visible(data.events)
       .map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end ?? e.start, village: e.village, note: e.note, sample: e.sample }))
       .sort((a, b) => a.start.localeCompare(b.start)),
-    plan: data.plan && (preview || data.plan.approved) ? data.plan.activities : [],
   }
 }

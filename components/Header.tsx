@@ -1,7 +1,7 @@
 import type { PublicContent } from '@/lib/content/public.ts'
 import { CloseMenu } from './Kendali'
 
-const LINKS = [
+export const LINKS = [
   ['tentang', '/#tentang', 'Tentang'],
   ['peta', '/#peta', 'Peta desa'],
   ['tapandullu', '/#tapandullu', 'Tapandullu'],

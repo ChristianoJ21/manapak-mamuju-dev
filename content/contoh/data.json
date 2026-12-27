@@ -1172,7 +1172,7 @@
       "start": "2027-07-05",
       "end": null,
       "village": null,
-      "note": "Temu warga di kedua desa.",
+      "note": "Temu warga di kedua desa, berkenalan dengan perangkat desa dan tetangga sekitar pondokan.",
       "sample": true,
       "approved": false
     },
@@ -1182,7 +1182,7 @@
       "start": "2027-07-08",
       "end": "2027-07-09",
       "village": "Tapandullu",
-      "note": null,
+      "note": "Membahas rencana kegiatan bersama perangkat desa dan perwakilan dusun, lalu menyepakati waktunya.",
       "sample": true,
       "approved": false
     },
@@ -1192,7 +1192,7 @@
       "start": "2027-07-10",
       "end": null,
       "village": "Sumare",
-      "note": null,
+      "note": "Membahas rencana kegiatan bersama perangkat desa dan perwakilan dusun, lalu menyepakati waktunya.",
       "sample": true,
       "approved": false
     },
@@ -1202,7 +1202,7 @@
       "start": "2027-07-13",
       "end": "2027-07-15",
       "village": "Sumare",
-      "note": null,
+      "note": "Membaca, berhitung dan bermain bersama anak-anak selepas jam sekolah.",
       "sample": true,
       "approved": false
     },
@@ -1212,7 +1212,7 @@
       "start": "2027-07-18",
       "end": null,
       "village": "Tapandullu",
-      "note": null,
+      "note": "Senam ringan di lapangan desa, dilanjutkan sarapan bersama.",
       "sample": true,
       "approved": false
     },
@@ -1222,7 +1222,7 @@
       "start": "2027-07-24",
       "end": null,
       "village": null,
-      "note": "Terbuka untuk semua warga.",
+      "note": "Memungut dan memilah sampah di pesisir. Terbuka untuk semua warga.",
       "sample": true,
       "approved": false
     },
@@ -1232,7 +1232,7 @@
       "start": "2027-07-30",
       "end": "2027-08-01",
       "village": null,
-      "note": null,
+      "note": "Perlombaan antar-dusun selama tiga hari untuk anak-anak dan orang dewasa.",
       "sample": true,
       "approved": false
     },
@@ -1242,7 +1242,7 @@
       "start": "2027-08-07",
       "end": null,
       "village": null,
-      "note": "Pentas seni dan pasar warga.",
+      "note": "Pentas seni dan pasar warga dari kedua desa.",
       "sample": true,
       "approved": false
     },
@@ -1252,7 +1252,7 @@
       "start": "2027-08-12",
       "end": null,
       "village": "Sumare",
-      "note": null,
+      "note": "Tim memaparkan hasil kegiatan dan menyerahkannya kepada warga.",
       "sample": true,
       "approved": false
     },
@@ -1262,7 +1262,7 @@
       "start": "2027-08-13",
       "end": null,
       "village": "Tapandullu",
-      "note": null,
+      "note": "Tim memaparkan hasil kegiatan dan menyerahkannya kepada warga.",
       "sample": true,
       "approved": false
     }

@@ -137,7 +137,7 @@ test('AT06 calon mitra dan logo tanpa izin tidak tampil', () => {
   for (const mode of ['publik', 'pratinjau'] as const) expect(JSON.stringify(publish(f, mode))).not.toContain('Calon Mitra')
   Object.assign(f.data.partners[0], { confirmed: true, logo: { src: 'logo.svg', approved: false } })
   const out = publish(f, 'publik')
-  expect(out.partners).toEqual([{ id: 'X1', name: 'Calon Mitra', logo: null, url: null }])
+  expect(out.partners).toEqual([{ id: 'X1', name: 'Calon Mitra', logo: null, url: null, tier: 'sedang' }])
   expect([out.contactUrl, out.documentUrl]).toEqual([null, null])
 })
 
@@ -168,14 +168,6 @@ test('filter desa dan status diperiksa pada catatan yang sama', () => {
 test('kelompok peran urut seperti di data, yang belum berperan di akhir', () => {
   const { members } = publish(load('content/contoh'), 'pratinjau')
   expect(groupByRole(members).map((g) => [g.role, g.people.length])).toEqual([['Kormanit', 1], ['Kormater', 1], ['DDD', 2], ['Humas & IT', 3], ['Kormasit', 1], ['Anggota', 21]])
-})
-
-test('rencana mingguan terbit hanya setelah disetujui', () => {
-  const f = load('content/contoh')
-  expect(publish(f, 'publik').plan).toEqual([])
-  expect(publish(f, 'pratinjau').plan).toHaveLength(5)
-  approve(f, f.data.plan, 'plan')
-  expect(publish(f, 'publik').plan[1]).toEqual({ title: 'Belajar bersama anak-anak', weeks: [1, 2, 3] })
 })
 
 test('mosaik: tiap baris penuh dan urutannya tetap, satu foto tidak ditarik selebar halaman', () => {

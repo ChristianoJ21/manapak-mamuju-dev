@@ -12,10 +12,10 @@ import { Album } from './Album'
 import { Contacts } from './Contacts'
 import { Gallery } from './Gallery'
 import { MapCredit, MapInfo } from './MapInfo'
-import { Institutions } from './Header'
+import { Institutions, LINKS } from './Header'
 import { RendererToggle } from './Kendali'
 import { PanelHost } from './Panel'
-import { Partners } from './Partners'
+import { Partners, Sponsors } from './Partners'
 import { Poster } from './Poster'
 import { TeamPortraits } from './TeamPortraits'
 import { VillageLayers } from './VillageLayers'
@@ -258,34 +258,49 @@ export function Story({ content }: { content: PublicContent }) {
             </button>
           </p>
         </Chapter>
+        <Sponsors content={content} />
       </main>
 
       <footer className="kaki">
-        <div className="lebar">
-          <p className="kaki-merek">
-            <img src="/aset/logo.svg" alt={content.brand} width={1812} height={482} loading="lazy" />
+        <div className="lebar kaki-isi">
+          <div>
+            <div className="kaki-merek">
+              <img src="/aset/logo.svg" alt={content.brand} width={1812} height={482} loading="lazy" />
+              <Institutions />
+            </div>
+            <p>{content.period}, Desa Tapandullu dan Desa Sumare, Kecamatan Simboro, Kabupaten Mamuju.</p>
+          </div>
+          <nav aria-labelledby="kaki-navigasi">
+            <h2 id="kaki-navigasi">Navigasi</h2>
+            <ul>
+              <li>
+                <a href="/#beranda">Beranda</a>
+              </li>
+              {LINKS.map(([id, href, label]) => (
+                <li key={id}>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h2>Kontak</h2>
+            <p className="kaki-letak">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                <path d="M12 21.5s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500z" />
+                <circle cx="12" cy="10" r="2.500" />
+              </svg>
+              Kecamatan Simboro, Kabupaten Mamuju, Provinsi Sulawesi Barat
+            </p>
+            {content.contactUrl && <a href={content.contactUrl}>Hubungi tim</a>}
+            {content.socials.length > 0 && <Contacts socials={content.socials} />}
+            {!content.contactUrl && content.socials.length === 0 && <p>Kontak resmi ditampilkan setelah disahkan.</p>}
+          </div>
+        </div>
+        <div className="lebar kaki-akhir">
+          <p>
+            © {content.brand}, {content.period}
           </p>
-          <Institutions />
-          <dl>
-            <div>
-              <dt>Ikuti dan hubungi kami</dt>
-              <dd>
-                {content.contactUrl && <a href={content.contactUrl}>Hubungi tim</a>}
-                {content.socials.length > 0 && <Contacts socials={content.socials} />}
-                {!content.contactUrl && content.socials.length === 0 && 'Kontak resmi ditampilkan setelah disahkan.'}
-              </dd>
-            </div>
-            <div>
-              <dt>Pemetaan</dt>
-              <dd>
-                <MapCredit />
-              </dd>
-            </div>
-            <div>
-              <dt>Media</dt>
-              <dd>Ilustrasi, kapal dan adegan 3D dibuat untuk situs ini. Foto dan video tetap milik pembuatnya dan tampil dengan izin.</dd>
-            </div>
-          </dl>
           <RendererToggle />
         </div>
       </footer>

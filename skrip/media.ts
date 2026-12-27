@@ -26,7 +26,7 @@ export async function prepareMedia() {
   }
 
   for (const m of content.members) if (m.portrait) image(m.portrait, data.members.find((x) => x.id === m.id)!.portrait!.src, { width: 512, height: 512, fit: 'cover' })
-  for (const p of content.partners) if (p.logo) image(p.logo, data.partners.find((x) => x.id === p.id)!.logo!.src, { height: 160 })
+  for (const p of content.partners) if (p.logo) image(p.logo, data.partners.find((x) => x.id === p.id)!.logo!.src, { height: 240 })
   for (const m of content.media) {
     if (m.src.startsWith('https:')) continue
     const { src } = data.media.find((x) => x.id === m.id)!

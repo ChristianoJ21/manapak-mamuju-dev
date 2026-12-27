@@ -7,6 +7,9 @@ export const STATUSES = ['usulan', 'terjadwal', 'berlangsung', 'selesai', 'batal
 export const CATEGORIES = ['bersama', 'kegiatan', 'keseharian', 'persiapan'] as const
 export const SOCIALS = ['instagram', 'tiktok', 'surel', 'telepon'] as const
 
+/** Ukuran logo mitra, dari paket sponsor terbesar. */
+export const TIERS = ['besar', 'sedang', 'kecil'] as const
+
 export type Village = (typeof VILLAGES)[number]
 export type Cluster = (typeof CLUSTERS)[number]
 export type Topic = (typeof TOPICS)[number]
@@ -48,13 +51,11 @@ export type Media = {
   programId: string | null
   draft: boolean
 }
-export type Partner = { id: string; name: string; logo: string | null; url: string | null }
+export type Partner = { id: string; name: string; logo: string | null; url: string | null; tier: (typeof TIERS)[number] }
 export type Support = { id: string; name: string; brief: string }
 export type Social = { id: string; kind: (typeof SOCIALS)[number]; label: string; value: string; href: string }
 /** `sample`: jadwal contoh, selalu ditandai di halaman. */
 export type Event = { id: string; title: string; start: string; end: string; village: Village | null; note: string | null; sample: boolean }
-/** Rencana per minggu dari proposal. `weeks` berisi nomor minggu, sebab tanggalnya belum ada. */
-export type Activity = { title: string; weeks: number[] }
 export type PublicContent = {
   mode: Mode
   brand: string
@@ -69,7 +70,6 @@ export type PublicContent = {
   supports: Support[]
   socials: Social[]
   events: Event[]
-  plan: Activity[]
 }
 
 export type ProgramFilters = { q: string; desa: Village | null; tema: Topic | null; klaster: Cluster | null; status: Status | null }

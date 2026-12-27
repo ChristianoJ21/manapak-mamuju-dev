@@ -13,7 +13,7 @@ Persentase adalah letak bab di lintasan cerita. Teks tetap berada di `components
 | Sumare | `/#sumare` | 48–62% | Letak, gambaran, hal menarik, dan peta berlapis | Semua program Sumare | `PROFILE` di `components/Story.tsx` (monografi IPB 2022), `public/geo/sumare-*`, `media` desa itu |
 | Tim | `/#tim` | 62–78% | Kelompok menurut divisi | Buka anggota | `members` |
 | Dokumentasi | `/#dokumentasi` | 78–89% | Catatan perjalanan | Buka foto, atau lihat rencana program | `media` |
-| Mitra | `/#mitra` | 89–96% | Mari bekerja sama | Unduh proposal, atau hubungi tim | `supports`, `partners`, `proposalUrl`, `contactUrl`, `socials` |
+| Mitra | `/#mitra` | 89–96% | Mari bekerja sama | Unduh proposal (nonaktif sampai berkasnya ada), atau hubungi tim | `supports`, `proposalUrl`, `contactUrl`, `socials` |
 | Senja | `/#senja` | 96–100% | Terima kasih | Ulangi perjalanan | Kredit peta, `contactUrl`, `socials` |
 
 Halaman mandiri: `/program`, `/kalender`, `/program/P03?desa=sumare`, `/tim/M15` dan 404.
@@ -30,7 +30,7 @@ Halaman mandiri: `/program`, `/kalender`, `/program/P03?desa=sumare`, `/tim/M15`
 | Rencana rinci program | Bagian kosong disembunyikan | Tujuan, kebutuhan, rencana, sasaran, jadwal dan target per desa |
 | Penanggung jawab program | Tidak ditampilkan | Penetapan tim dan izin orangnya |
 | Proposal kerja sama | Tautan ke deskripsi program | PDF versi publik tanpa anggaran dan data pribadi |
-| Mitra dan logo | Delapan ruang kosong bergaris putus | Konfirmasi kemitraan dan izin memakai logo |
+| Mitra dan logo | Dua belas ruang bergaris putus dalam tiga ukuran, sebelum kaki halaman (`partners`) | Konfirmasi kemitraan dan izin memakai logo |
 | Bentuk dukungan (opsional) | Disembunyikan | Diisi bila tim ingin menawarkannya |
 | Narasi P19 | Ditahan dari versi publik | Konfirmasi tim, lalu `needsReview: false` |
 | Titik kendali lapangan | Penanda tingkat wilayah | Sedikitnya tiga titik GPS tersebar per desa |

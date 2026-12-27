@@ -75,7 +75,6 @@ export async function findLeaks(out: string, mode: 'publik' | 'pratinjau', dir =
     if (shown) contacts.push(s.value, digits)
   }
   for (const e of data.events ?? []) sort(`events/${e.id}`, preview || e.approved, e.title, e.note)
-  if (data.plan) sort('plan', preview || data.plan.approved, data.plan.activities)
   for (const key of ['contactUrl', 'proposalUrl']) sort(key, approvedBy(`config/${key}`), data[key])
   if (data.proposalUrl?.startsWith('/dokumen/') && approvedBy('config/proposalUrl')) files.add(data.proposalUrl.slice(1))
   for (const a of register.approvals) sort(`register/${a.ref}`, false, a.by, a.evidence)

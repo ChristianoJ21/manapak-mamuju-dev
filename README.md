@@ -86,7 +86,6 @@ Perlu dua hal: `approved: true` di `data.json` dan satu baris bukti di `register
 | Bentuk dukungan di bab Mitra | `supports/D1` |
 | Media sosial, surel atau narahubung | `socials/S1` |
 | Acara di kalender | `events/E01` |
-| Rencana per minggu | `plan` |
 | Tautan kontak khusus dan proposal | `config/contactUrl`, `config/proposalUrl` |
 
 Program tampil di versi publik setelah **program** dan sedikitnya satu **pelaksanaan** disetujui. Program dengan `needsReview: true` (sekarang P19) tetap ditahan walaupun sudah disetujui.
@@ -101,7 +100,7 @@ Bab Tim mengelompokkan anggota menurut `division` di `data.json`, misalnya "Huma
 
 Halaman `/kalender` membaca `events`. Acara dengan `sample: true` ditandai "Contoh" dan memunculkan pemberitahuan bahwa jadwalnya belum resmi. Untuk jadwal asli, tulis tanggal yang disepakati dan ubah `sample` menjadi `false`.
 
-Bagian "Rencana per minggu" di halaman yang sama membaca `plan.activities`: judul kegiatan dan nomor minggunya, tanpa tanggal.
+Keterangan yang muncul saat acara diketuk diambil dari `note`. `plan.activities` menyimpan rencana per minggu dari proposal sebagai bahan jadwal, dan tidak ditampilkan.
 
 ### Mengubah status kegiatan
 
@@ -164,7 +163,7 @@ Bangun ulang commit lama dengan **data terbaru**. Jangan mengunggah ulang folder
 | Tokoh di dek dan di geladak Mitra | Ubah `aset/orang.ts`, lalu `npm run aset:orang` dan `npm run aset:potret`. |
 | Poster tiap bab | Jalankan `npm run dev`, lalu di terminal lain `npm run aset:poster`. Lakukan setiap kali kapal, kamera atau peta berubah. |
 | Medan, jalan, rumah, pohon | Lihat [docs/geodata.md](docs/geodata.md). |
-| Logo mitra | Simpan logo di `content/private/media/`, tambahkan mitra ke `partners` dengan `confirmed: true`, lalu setujui `partners/X1` dan `partners/X1/logo`. Logo mengisi ruang bergaris putus lebih dahulu; jumlah ruangnya `SLOTS` di `components/Partners.tsx`. |
+| Logo mitra | Simpan logo di `content/private/media/`, tambahkan mitra ke `partners` dengan `confirmed: true`, lalu setujui `partners/X1` dan `partners/X1/logo`. Ukurannya mengikuti paket sponsor: `tier` berisi `besar`, `sedang` atau `kecil`. Logo mengisi ruang bergaris putus lebih dahulu; jumlah ruang per ukuran ada di `SLOTS` di `components/Partners.tsx`. |
 | Merek, periode | Kolom `brand` dan `period` di `data.json`. |
 | Profil desa | `PROFILE` di `components/Story.tsx`. Sertakan sumber untuk setiap angka. |
 
