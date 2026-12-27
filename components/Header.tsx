@@ -13,12 +13,21 @@ const LINKS = [
   ['mitra', '/#mitra', 'Mitra'],
 ] as const
 
+/** Lambang penyelenggara, di bar atas dan kaki halaman. */
+export const Institutions = () => (
+  <p className="lembaga">
+    <img src="/aset/logo-ugm.webp" alt="Universitas Gadjah Mada" width={245} height={256} />
+    <img src="/aset/logo-kkn.webp" alt="KKN-PPM UGM" width={256} height={256} />
+  </p>
+)
+
 export function Header({ content }: { content: PublicContent }) {
   return (
     <header className="kepala">
       <a className="merek" href="/" data-nav="beranda">
         <img src="/aset/logo-gelap.svg" alt={content.brand} width={1812} height={482} />
       </a>
+      <Institutions />
       {content.mode === 'pratinjau' && <p className="pratinjau">Pratinjau • usulan</p>}
       <button type="button" className="tombol-menu" popoverTarget="menu">
         Menu

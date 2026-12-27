@@ -12,6 +12,7 @@ import { Album } from './Album'
 import { Contacts } from './Contacts'
 import { Gallery } from './Gallery'
 import { MapCredit, MapInfo } from './MapInfo'
+import { Institutions } from './Header'
 import { RendererToggle } from './Kendali'
 import { PanelHost } from './Panel'
 import { Partners } from './Partners'
@@ -264,6 +265,7 @@ export function Story({ content }: { content: PublicContent }) {
           <p className="kaki-merek">
             <img src="/aset/logo.svg" alt={content.brand} width={1812} height={482} loading="lazy" />
           </p>
+          <Institutions />
           <dl>
             <div>
               <dt>Ikuti dan hubungi kami</dt>
