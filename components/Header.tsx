@@ -7,6 +7,7 @@ const LINKS = [
   ['tapandullu', '/#tapandullu', 'Tapandullu'],
   ['sumare', '/#sumare', 'Sumare'],
   ['program', '/program', 'Program'],
+  ['kalender', '/kalender', 'Kalender'],
   ['tim', '/#tim', 'Tim'],
   ['dokumentasi', '/#dokumentasi', 'Dokumentasi'],
   ['mitra', '/#mitra', 'Mitra'],

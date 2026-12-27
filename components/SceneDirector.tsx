@@ -43,6 +43,7 @@ export function SceneDirector({ stage, sea, sun, hemi, centres, quality, onSlow 
     hemi.color.copy(lamp.sky)
     hemi.groundColor.copy(lamp.ground)
     hemi.intensity = lamp.ambient
+    scene.environmentIntensity = lamp.ambient ** 2 * 0.45
 
     ships(p).forEach((s, i) => {
       const o = stage.ships[i]
@@ -58,8 +59,14 @@ export function SceneDirector({ stage, sea, sun, hemi, centres, quality, onSlow 
     })
     stage.ships[0]?.getObjectByName('meja')?.traverse((o) => void (o.visible = p >= SHIP_CUT))
     for (const c of stage.crew) {
-      c.visible = p < 0.22
-      if (c.parent) c.rotation.y = Math.atan2(camera.position.x - c.getWorldPosition(v).x, camera.position.z - v.z) - c.parent.rotation.y
+      const star = c.name === 'gaya'
+      c.visible = p < 0.22 || (star && p >= SHIP_CUT)
+      if (!star) continue
+      // Tokoh yang bergaya pindah ke pagar kiri untuk bab Mitra, dan selalu bergoyang kecil.
+      const late = p >= SHIP_CUT
+      late ? c.position.set(-0.45, 2.13, -2.45) : c.position.set(3.3, 2.27, -0.55)
+      const facing = Math.atan2(camera.position.x - c.getWorldPosition(v).x, camera.position.z - v.z) - (c.parent?.rotation.y ?? 0)
+      c.rotation.set(0, facing + 0.12 + Math.sin(time * 1.3) * 0.1, Math.sin(time * 2.6) * 0.025)
     }
     for (const [name, o] of stage.layers) {
       const [from, to] = LAYERS[name]

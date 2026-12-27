@@ -19,8 +19,9 @@ const supportsWebGL = () => {
   }
 }
 const weakDevice = () => {
-  const memory = (navigator as { deviceMemory?: number }).deviceMemory ?? 8
-  return matchMedia('(pointer: coarse)').matches && (memory <= 4 || navigator.hardwareConcurrency <= 4)
+  // iPhone tidak melaporkan memori dan membatasi angka intinya, jadi mulai penuh lalu turun sendiri bila lambat.
+  const memory = (navigator as { deviceMemory?: number }).deviceMemory
+  return matchMedia('(pointer: coarse)').matches && memory !== undefined && (memory <= 4 || navigator.hardwareConcurrency <= 4)
 }
 
 export function useRenderer() {
@@ -34,19 +35,24 @@ export function useRenderer() {
     if (failed) return setRenderer('ringan')
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let idle = 0
+    // 3D menunggu halaman selesai dimuat, supaya teks dan poster tidak berebut jaringan.
+    const start = () => void (idle = window.setTimeout(() => setRenderer((r) => (r === 'interaktif' ? r : 'memuat')), 200))
+    const cancel = () => {
+      clearTimeout(idle)
+      window.removeEventListener('load', start) // pilihan pengunjung bisa terbaca sebelum halaman selesai dimuat
+    }
     const decide = () => {
+      cancel()
       const light = preference === 'ringan' || (preference !== 'penuh' && (reduced.matches || !!(navigator as Connection).connection?.saveData))
       if (light) return setRenderer('ringan')
       if (!supportsWebGL()) return setFailed(true)
       setQuality(weakDevice() ? 'rendah' : 'tinggi')
-      // 3D menunggu halaman selesai dimuat, supaya teks dan poster tidak berebut jaringan.
-      const start = () => void (idle = window.setTimeout(() => setRenderer((r) => (r === 'interaktif' ? r : 'memuat')), 200))
       document.readyState === 'complete' ? start() : window.addEventListener('load', start, { once: true })
     }
     decide()
     reduced.addEventListener('change', decide)
     return () => {
-      clearTimeout(idle)
+      cancel()
       reduced.removeEventListener('change', decide)
     }
   }, [preference, failed])

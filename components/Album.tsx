@@ -4,7 +4,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useRef } from 'react'
 import type { Media } from '@/lib/content/public.ts'
-import { date } from '@/lib/teks.ts'
+import { span } from '@/lib/teks.ts'
 import { Photo } from './Foto'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -33,7 +33,7 @@ export function Album({ together, animated }: { together?: Media; animated: bool
           <>
             <Photo src={together.src} alt={together.alt} />
             <figcaption>
-              {together.caption} {date(together.date)}. Kredit: {together.credit}.
+              {together.caption} {span(together.date, together.until)}. Kredit: {together.credit}.
             </figcaption>
           </>
         ) : (
@@ -45,7 +45,7 @@ export function Album({ together, animated }: { together?: Media; animated: bool
           </div>
         )}
       </figure>
-      {animated && <img className="fotografer" src="/aset/orang-kamera.webp" alt="" width={539} height={979} loading="lazy" decoding="async" />}
+      {animated && <img className="fotografer" src="/aset/orang-kamera.webp" alt="" width={628} height={1787} loading="lazy" decoding="async" />}
     </div>
   )
 }

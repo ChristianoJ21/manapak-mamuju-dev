@@ -19,6 +19,13 @@ const WORLDCOVER = {
   resolusi: '±10 m',
   datum: 'WGS84',
 }
+const SENTINEL = {
+  sumber: `Contains modified Copernicus Sentinel data ${source.citra.tanggal.slice(0, 4)}. Citra Sentinel-2 L2A diambil ${source.citra.tanggal}.`,
+  lisensi: 'Data Sentinel Copernicus, bebas pakai dengan atribusi',
+  tahun: source.citra.tanggal,
+  resolusi: '±10 m',
+  datum: 'WGS84',
+}
 const OSM = {
   sumber: '© OpenStreetMap contributors, https://www.openstreetmap.org/copyright',
   lisensi: 'ODbL 1.0',
@@ -31,11 +38,14 @@ const LAYERS: Record<string, { jenis: string; asal: (typeof COPERNICUS)[]; koson
   'medan-1': { jenis: 'medan', asal: [COPERNICUS, OSM], kosong: 'Versi ringan untuk pandangan jauh.' },
   jalan: { jenis: 'jalan', asal: [OSM], kosong: 'Lebar jalan memakai kelas OSM, bukan pengukuran. Jalan setapak tidak digambar.' },
   bangunan: { jenis: 'bangunan', asal: [OSM], kosong: 'Letak, arah dan ukuran tapak dari OSM. Bentuk atap, tinggi dan warna ilustratif karena pustaka rumah dari survei belum ada.' },
-  vegetasi: { jenis: 'vegetasi', asal: [WORLDCOVER], kosong: 'Hanya kelas pohon. Jenis, jumlah dan letak tiap pohon ilustratif.' },
+  vegetasi: { jenis: 'vegetasi', asal: [WORLDCOVER, SENTINEL], kosong: 'Hanya kelas pohon. Jenis, jumlah dan letak tiap pohon ilustratif.' },
   horizon: { jenis: 'medan', asal: [COPERNICUS], kosong: 'Latar jauh, tidak untuk pengukuran.' },
-  tutupan: { jenis: 'warna', asal: [WORLDCOVER, COPERNICUS], kosong: 'Pewarnaan ilustratif dari kelas tutupan lahan.' },
+  citra: { jenis: 'citra satelit', asal: [SENTINEL], kosong: 'Diterangkan dan warnanya disesuaikan untuk layar. Benda di bawah 10 m tidak terbaca.' },
+  kontur: { jenis: 'kontur', asal: [COPERNICUS], kosong: 'Garis tiap 25 m dari model permukaan, tajuk pohon ikut terukur.' },
+  jaringan: { jenis: 'jalan', asal: [OSM], kosong: 'Lebar garis bukan lebar jalan.' },
+  atap: { jenis: 'bangunan', asal: [OSM], kosong: 'Tapak bangunan tanpa nama atau pemilik.' },
   pantai: { jenis: 'garis pantai', asal: [OSM], kosong: 'Jarak mendatar ke garis pantai, bukan kedalaman laut.' },
-  peta: { jenis: 'peta ringkas', asal: [WORLDCOVER, COPERNICUS, OSM], kosong: 'Batas desa tidak digambar karena belum ditinjau.' },
+  peta: { jenis: 'peta ringkas', asal: [SENTINEL, OSM], kosong: 'Batas desa tidak digambar karena belum ditinjau.' },
 }
 
 /** Jumlah segitiga yang digambar, termasuk instans, dibaca dari berkas GLB. */
@@ -70,7 +80,7 @@ export function writeManifest() {
         file: `/geo/${file}`,
         bytes: statSync(`${DIR}/${file}`).size,
         segitiga: file.endsWith('.glb') ? triangles(`${DIR}/${file}`) : null,
-        kompresi: file.endsWith('.glb') ? 'EXT_meshopt_compression' : 'WebP',
+        kompresi: file.endsWith('.glb') ? 'EXT_meshopt_compression' : file.endsWith('.svg') ? 'SVG' : 'WebP',
         bbox: name === 'horizon' ? [118.6, -3, 119.35, -2] : box(desa === 'Tapandullu' ? 0 : WORLD.minZ, desa === 'Sumare' ? 0 : WORLD.maxZ),
         asal: layer.asal,
         kosong: layer.kosong,

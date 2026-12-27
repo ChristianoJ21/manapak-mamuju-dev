@@ -121,8 +121,8 @@ test('AT10 P19 tertahan di publik dan ditandai di pratinjau', async ({ page, req
 
 test('sitemap dan metadata berbagi hanya memuat rekaman publik', async ({ request }) => {
   const paths = async (site: 'terbit' | 'kosong') => [...(await (await request.get(url(site, '/sitemap.xml'))).text()).matchAll(/<loc>https:\/\/situs\.example(.*?)<\/loc>/g)].map((m) => m[1]).sort()
-  expect(await paths('kosong')).toEqual(['/', '/program'])
-  expect(await paths('terbit')).toEqual(['/', '/program', '/program/P01', '/program/P03', '/tim/M15', '/tim/M16'])
+  expect(await paths('kosong')).toEqual(['/', '/kalender', '/program'])
+  expect(await paths('terbit')).toEqual(['/', '/kalender', '/program', '/program/P01', '/program/P03', '/tim/M15', '/tim/M16'])
   const html = await (await request.get(url('terbit', '/program/P03'))).text()
   expect(html).toContain('property="og:image" content="https://situs.example/bagikan.jpg"')
   expect(html).toMatch(/<title>Program Contoh 03\. Manapak Mamuju<\/title>/)

@@ -1,4 +1,4 @@
-// Warna tutupan lahan, jarak pantai untuk laut, peta ringkas dan cakrawala.
+// Citra satelit, jarak pantai untuk laut, peta ringkas dan cakrawala.
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { readFileSync, statSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -6,80 +6,38 @@ import sharp from 'sharp'
 import { fromUtm } from '../lib/geo/utm.ts'
 import { writeGlb } from './glb.ts'
 import { ORIGIN, WORLD } from './konfigurasi.ts'
-import { coastDistance, elevation, landCover, source, world } from './sumber.ts'
+import { buildVillageMaps, picture } from './citra.ts'
+import { coastDistance, source, world } from './sumber.ts'
 
-const COVER: Record<number, [number, number, number]> = {
-  10: [70, 112, 76], 20: [122, 146, 84], 30: [147, 166, 98], 40: [184, 178, 108], 50: [205, 187, 152],
-  60: [214, 199, 160], 80: [226, 209, 168], 90: [96, 140, 104], 95: [58, 118, 94], 100: [150, 160, 110],
-}
 const W = 768
 const H = Math.round((W * (WORLD.maxZ - WORLD.minZ)) / (WORLD.maxX - WORLD.minX))
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
-function blur(src: Float32Array, r: number) {
-  const pass = (a: Float32Array, w: number, h: number, stride: number, line: number) => {
-    const out = new Float32Array(a.length)
-    for (let y = 0; y < h; y++) {
-      let sum = 0
-      const at = (x: number) => a[y * line + clamp(x, 0, w - 1) * stride]
-      for (let x = -r; x <= r; x++) sum += at(x)
-      for (let x = 0; x < w; x++) {
-        out[y * line + x * stride] = sum / (2 * r + 1)
-        sum += at(x + r + 1) - at(x - r)
-      }
-    }
-    return out
-  }
-  return pass(pass(src, W, H, 1, W), H, W, W, 1)
-}
-
 export async function buildRasters() {
   const cell = (WORLD.maxX - WORLD.minX) / W
-  const h = new Float32Array(W * H)
   const d = new Float32Array(W * H)
   for (let j = 0; j < H; j++)
     for (let i = 0; i < W; i++) {
       const x = WORLD.minX + (i + 0.5) * cell
       const z = WORLD.minZ + (j + 0.5) * cell
       d[j * W + i] = coastDistance(x, z)
-      h[j * W + i] = d[j * W + i] > 0 ? Math.max(0.3, elevation(x, z)) : 0
     }
 
-  // Warna dasar per piksel, dihaluskan sedikit, lalu diberi relief halus dari DEM.
-  const base = Buffer.alloc(W * H * 3)
-  for (let p = 0; p < W * H; p++) {
-    const x = WORLD.minX + ((p % W) + 0.5) * cell
-    const z = WORLD.minZ + (Math.floor(p / W) + 0.5) * cell
-    const cover = landCover(x, z)
-    const c = d[p] > 0 && d[p] < 26 && cover !== 95 ? COVER[80] : COVER[cover] ?? COVER[10]
-    const high = clamp(h[p] / 520, 0, 1)
-    base.set([c[0] + high * 16, c[1] + high * 8, c[2] - high * 4].map((v) => clamp(v, 0, 255)), p * 3)
-  }
-  const soft = await sharp(base, { raw: { width: W, height: H, channels: 3 } }).blur(0.8).raw().toBuffer()
-  const wide = blur(blur(h, 9), 9)
-  const fine = blur(h, 2)
-  const relief = Float32Array.from(h, (v, p) => 1 + clamp((v - wide[p]) / 130, -0.34, 0.2) + clamp((v - fine[p]) / 34, -0.14, 0.12))
-  const color = Buffer.from(soft.map((v, i) => clamp(v * relief[Math.floor(i / 3)], 0, 255)))
-  const cover = sharp(color, { raw: { width: W, height: H, channels: 3 } })
-  await cover.clone().resize(W * 2, H * 2, { kernel: 'cubic' }).webp({ quality: 74 }).toFile('public/geo/tutupan.webp')
+  await picture().webp({ quality: 86, effort: 6 }).toFile('public/geo/citra.webp')
+  await buildVillageMaps()
 
   // Akar kuadrat memberi ketelitian lebih di dekat tepi: nilai 0 di darat, 255 pada 900 m lepas pantai.
   const sea = Buffer.from(Float32Array.from(d, (v) => 255 * Math.sqrt(clamp(-v, 0, 900) / 900)))
   await sharp(sea, { raw: { width: W, height: H, channels: 1 } }).webp({ lossless: true }).toFile('public/geo/pantai.webp')
 
-  // Peta ringkas: utara di atas, bayangan bukit dari barat laut, garis kedalaman ilustratif tidak dibuat.
+  // Peta ringkas: utara di atas. Laut diberi warna supaya terumbu di citra tetap terbaca.
+  const small = await picture().resize(W, H).raw().toBuffer()
   const map = Buffer.alloc(W * H * 3)
   for (let p = 0; p < W * H; p++) {
-    if (d[p] <= 0) {
-      const t = Math.sqrt(clamp(-d[p], 0, 1600) / 1600)
-      map.set([mix(208, 62, t), mix(238, 148, t), mix(228, 154, t)], p * 3)
-      continue
-    }
-    const dx = (h[Math.min(p + 1, W * H - 1)] - h[Math.max(p - 1, 0)]) / (2 * cell)
-    const dz = (h[Math.min(p + W, W * H - 1)] - h[Math.max(p - W, 0)]) / (2 * cell)
-    const light = clamp((dx * 0.62 + dz * 0.62 + 0.75) / Math.hypot(dx, dz, 1), 0, 1.4)
-    for (let k = 0; k < 3; k++) map[p * 3 + k] = clamp(soft[p * 3 + k] * (0.5 + 0.86 * light) + 14, 0, 255)
+    const t = Math.sqrt(clamp(-d[p], 0, 1600) / 1600)
+    const water = [mix(96, 24, t), mix(176, 96, t), mix(176, 116, t)]
+    for (let k = 0; k < 3; k++) map[p * 3 + k] = clamp(d[p] > 0 ? small[p * 3 + k] * 1.12 : Math.max(water[k], small[p * 3 + k]), 0, 255)
   }
   await sharp(map, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 76 }).toFile('public/geo/peta.webp')
 
@@ -134,7 +92,7 @@ export async function buildRasters() {
   }
   const glb = await writeGlb('public/geo/horizon.glb', [{ name: 'cakrawala', mesh: { position: p2, normal, index: i2 }, material: { name: 'medan', roughness: 1 } }])
   const size = (f: string) => ({ bytes: statSync(`public/geo/${f}`).size, segitiga: 0 })
-  const files = { horizon: glb, tutupan: size('tutupan.webp'), pantai: size('pantai.webp'), peta: size('peta.webp') }
+  const files = { horizon: glb, citra: size('citra.webp'), pantai: size('pantai.webp'), peta: size('peta.webp') }
   console.log('raster', files, fromUtm(ORIGIN.E0, ORIGIN.N0))
   return files
 }

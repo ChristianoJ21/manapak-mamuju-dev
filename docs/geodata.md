@@ -10,10 +10,15 @@ Catatan resmi tiap lapisan ada di [public/geo/manifest.json](../public/geo/manif
 | --- | --- | --- | --- |
 | Medan dan horizon | Copernicus DEM GLO-30, akuisisi 2010–2015 | Bebas pakai dengan atribusi | ±30 m, tinggi EGM2008. Model permukaan: tajuk pohon ikut terukur. |
 | Garis pantai, jalan, tapak bangunan | OpenStreetMap, 26 Desember 2026 | ODbL 1.0 | Digitasi relawan, tidak seragam |
-| Vegetasi dan warna lahan | ESA WorldCover 2021 v200 | CC BY 4.0 | ±10 m |
+| Warna lahan, laut dangkal, peta ringkas dan peta desa | Sentinel-2 L2A, 11 Agustus 2026, tanpa awan | Bebas pakai dengan atribusi “Contains modified Copernicus Sentinel data 2026” | 10 m |
+| Sebaran vegetasi | ESA WorldCover 2021 v200 | CC BY 4.0 | ±10 m |
 | Titik penanda desa | Wikidata Q124126927 dan Q124126939 | CC0 | Tingkat wilayah |
 
 Spesifikasi meminta DEMNAS dan garis pantai BIG. Keduanya perlu akun dan pemeriksaan hak pakai, jadi versi ini memakai pengganti di atas. Tidak ada tekstur dari peta komersial.
+
+## Peta berlapis di bab desa
+
+Tiap desa punya empat berkas berbingkai sama, 2,8 km persegi: `-citra.webp`, `-kontur.svg` (selang 25 m), `-jaringan.svg` (jalan) dan `-atap.svg` (tapak bangunan). Semuanya ditulis `geo/citra.ts` saat `geo:bangun`. Batas desa tidak digambar.
 
 ## Koordinat
 
@@ -27,13 +32,14 @@ Spesifikasi meminta DEMNAS dan garis pantai BIG. Keduanya perlu akun dan pemerik
 
 ```bash
 npm run geo:unduh     # mengambil potongan data ke geo/sumber/, butuh internet
+node geo/unduh.ts citra   # hanya citra satelit, data lain tidak berubah
 npm run geo:bangun    # menulis GLB, WebP dan manifest.json ke public/geo/
 npm run test:unit     # memeriksa sumbu, proyeksi, muka air, sambungan petak dan manifest
 npm run dev           # biarkan menyala, lalu di terminal lain:
 npm run aset:poster   # poster mengikuti medan yang baru
 ```
 
-`geo/sumber/` ikut disimpan di Git (1 MB), jadi `geo:bangun` bisa dijalankan tanpa internet.
+`geo/sumber/` ikut disimpan di Git (1,4 MB), jadi `geo:bangun` bisa dijalankan tanpa internet.
 
 ## Mengganti dengan DEMNAS, BIG atau hasil survei
 

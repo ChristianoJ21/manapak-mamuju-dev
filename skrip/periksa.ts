@@ -21,7 +21,7 @@ export async function findLeaks(out: string, mode: 'publik' | 'pratinjau', dir =
 
   const secret = new Map<string, string>()
   const open = new Set<string>()
-  const paths = new Set(['/', '/program'])
+  const paths = new Set(['/', '/program', '/kalender'])
   const files = new Set<string>()
   const texts = (o: unknown): string[] => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(texts) : [])
   const sort = (ref: string, isOpen: boolean, ...values: unknown[]) => {
@@ -38,7 +38,8 @@ export async function findLeaks(out: string, mode: 'publik' | 'pratinjau', dir =
   }
   for (const m of data.members) {
     const shown = preview || m.approved
-    sort(`members/${m.id}`, shown, m.name, m.role)
+    // Divisi "Humas & IT" yang terbit juga membuka kata "IT", supaya peran anggota lain tidak dikira bocor.
+    sort(`members/${m.id}`, shown, m.name, m.role, m.division, m.division?.split(' & '))
     if (shown) paths.add(`/tim/${m.id}`)
     if (m.portrait) secret.set(m.portrait.src, `members/${m.id}/portrait`)
     if (shown && m.portrait?.approved) files.add(`media/anggota-${m.id}.webp`)
@@ -66,6 +67,16 @@ export async function findLeaks(out: string, mode: 'publik' | 'pratinjau', dir =
     if (shown && p.logo?.approved) files.add(`media/mitra-${p.id}.webp`)
   }
   for (const s of data.supports ?? []) sort(`supports/${s.id}`, preview || s.approved, s.name, s.brief)
+  const contacts: string[] = [] // hanya kontak yang disetujui yang boleh terbaca sebagai telepon atau surel
+  for (const s of data.socials ?? []) {
+    const shown = preview || s.approved
+    const digits = s.value.replace(/[ -]/g, '')
+    sort(`socials/${s.id}`, shown, s.label, s.value, digits)
+    if (shown) contacts.push(s.value, digits)
+  }
+  for (const e of data.events ?? []) sort(`events/${e.id}`, preview || e.approved, e.title, e.note)
+  if (data.plan) sort('plan', preview || data.plan.approved, data.plan.activities)
+  if (data.mascot) sort('mascot', preview || data.mascot.approved, data.mascot.name, data.mascot.lines)
   for (const key of ['contactUrl', 'proposalUrl']) sort(key, approvedBy(`config/${key}`), data[key])
   if (data.proposalUrl?.startsWith('/dokumen/') && approvedBy('config/proposalUrl')) files.add(data.proposalUrl.slice(1))
   for (const a of register.approvals) sort(`register/${a.ref}`, false, a.by, a.evidence)
@@ -106,7 +117,8 @@ export async function findLeaks(out: string, mode: 'publik' | 'pratinjau', dir =
       continue
     }
     const text = raw.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('\\"', '"').replace(/\/_next\/static\/[\w./~-]+/g, '')
-    if (kind !== '.css' && PERSONAL_DATA.test(text)) leak(`data pribadi: ${text.match(PERSONAL_DATA)![0].slice(0, 6)}…`)
+    const rest = contacts.reduce((t, c) => t.replaceAll(c, ''), text)
+    if (kind !== '.css' && PERSONAL_DATA.test(rest)) leak(`data pribadi: ${rest.match(PERSONAL_DATA)![0].slice(0, 6)}…`)
     for (const n of needles) if (n.word.test(text)) leak(n.ref)
   }
 

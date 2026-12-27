@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { url } from '../bahan.ts'
 import { measureContrast, ready, tabKey } from './alat.ts'
 
-const PAGES = ['/', '/program', '/program/P03?desa=tapandullu', '/tim/M15', '/tidak-ada']
+const PAGES = ['/', '/program', '/kalender', '/program/P03?desa=tapandullu', '/tim/M15', '/tidak-ada']
 
 const size = (width: number) => ({ width, height: width < 800 ? 844 : 900 })
 
@@ -113,7 +113,7 @@ for (const [name, width] of [['ponsel', 390], ['desktop', 1440]] as const)
 for (const width of [390, 1440])
   test(`AT08 kontrol minimal 44 px, lebar ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of PAGES.slice(0, 4)) {
+    for (const path of PAGES.slice(0, 5)) {
       await page.goto(url('lengkap', path))
       if (path === '/') await ready(page)
       if (width < 1280) await page.locator('.tombol-menu').click()

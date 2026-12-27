@@ -21,6 +21,7 @@
     "geo:bangun": "node geo/bangun.ts",
     "aset:pinisi": "node aset/pinisi.ts",
     "aset:orang": "node aset/orang.ts",
+    "aset:potret": "node aset/potret.ts",
     "aset:poster": "node skrip/poster.ts"
   },
   "dependencies": {

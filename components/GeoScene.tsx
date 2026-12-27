@@ -6,9 +6,9 @@ import * as THREE from 'three'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Village } from '@/lib/content/public.ts'
-import { air, noiseTexture } from '@/lib/scene/air.ts'
+import { air, noiseTexture, setAir } from '@/lib/scene/air.ts'
 import { createSea, createSky } from '@/lib/scene/sea.ts'
-import { createMaterials, disposeAll, dressLayer, dressShip, person, type Materials, type Quality, type Stage } from '@/lib/scene/stage.ts'
+import { createMaterials, disposeAll, dressLayer, dressCrew, dressShip, skyLight, type Materials, type Quality, type Stage } from '@/lib/scene/stage.ts'
 import { CHAPTERS } from '@/lib/story/chapters.ts'
 import { LAYERS, type Vec3 } from '@/lib/story/path.ts'
 import manifest from '@/public/geo/manifest.json'
@@ -18,9 +18,10 @@ const meshopt = (loader: GLTFLoader) => void loader.setMeshoptDecoder(MeshoptDec
 const fileOf = (id: string) => manifest.lapisan.find((l) => l.id === id)?.file
 const centres = Object.fromEntries(Object.entries(manifest.desa).map(([k, d]) => [k, [d.pusat[0], 40, d.pusat[1]]])) as Record<Village, Vec3>
 const SHIP = '/aset/pinisi.glb'
-const COVER = ['/geo/pantai.webp', '/geo/tutupan.webp']
-const CREW = ['/aset/orang-peta.webp', '/aset/orang-kamera.webp']
-const ON_DECK: Vec3[] = [[2.9, 2.3, -1.5], [4.3, 2.46, -2.2]]
+const COVER = ['/geo/pantai.webp', '/geo/citra.webp']
+const CREW = '/aset/orang.glb'
+/** Letak di dek dan arah hadap terhadap haluan (+X). */
+const ON_DECK: [name: string, at: Vec3, heading: number][] = [['peta', [2.9, 2.24, -1.5], 1.45], ['kamera', [4.3, 2.4, -2.2], 1.95], ['gaya', [3.3, 2.27, -0.55], 0]]
 
 /** Zona bab ini dan bab berikutnya. Yang tidak tercatat di manifest tidak dimuat. */
 const needed = (chapter: number) =>
@@ -40,11 +41,12 @@ function Layer({ id, stage, materials, quality }: { id: string; stage: Stage; ma
 
 function Ships({ stage }: { stage: Stage }) {
   const { scene } = useLoader(GLTFLoader, SHIP, meshopt)
-  const people = useLoader(THREE.TextureLoader, CREW)
+  const { scene: people } = useLoader(GLTFLoader, CREW, meshopt)
   const [pair, crew] = useMemo(() => {
     const first = dressShip(scene.clone())
     const second = first.clone()
-    const list = people.map((t, i) => person(t, ON_DECK[i]))
+    const list = ON_DECK.map(([name, at, heading]) => dressCrew(people, name, at, heading))
+    dressShip(people) // satu bahan untuk ketiganya
     first.add(...list)
     return [[first, second], list]
   }, [scene, people])
@@ -58,22 +60,32 @@ function Ships({ stage }: { stage: Stage }) {
 
 type WorldProps = { chapter: number; quality: Quality; onReady: () => void; onSlow: () => void }
 function World({ chapter, quality, onReady, onSlow }: WorldProps) {
-  const [coast, landCover] = useLoader(THREE.TextureLoader, COVER)
+  const [coast, satellite] = useLoader(THREE.TextureLoader, COVER)
   const stage = useMemo<Stage>(() => ({ layers: new Map(), ships: [], crew: [] }), [])
   const sky = useMemo(createSky, [])
   const materials = useMemo(() => {
-    landCover.colorSpace = THREE.SRGBColorSpace
-    landCover.anisotropy = 8
+    satellite.colorSpace = THREE.SRGBColorSpace
+    satellite.anisotropy = 8
     air.uDerau.value = noiseTexture()
-    return createMaterials(landCover)
-  }, [landCover])
-  const sea = useMemo(() => (quality === 'tinggi' ? createSea(190, 220, coast) : createSea(120, 120, coast)), [coast, quality])
+    return createMaterials(satellite)
+  }, [satellite])
+  const sea = useMemo(() => (quality === 'tinggi' ? createSea(190, 220, coast, satellite) : createSea(120, 120, coast, satellite)), [coast, satellite, quality])
   const lights = useMemo(() => {
     const sun = new THREE.DirectionalLight()
     sun.castShadow = quality === 'tinggi'
     sun.shadow.mapSize.set(2048, 2048)
     return { sun, hemi: new THREE.HemisphereLight() }
   }, [quality])
+  const { gl, scene } = useThree()
+  useEffect(() => {
+    setAir(0.12)
+    const light = skyLight(gl, sky)
+    scene.environment = light.texture
+    return () => {
+      scene.environment = null
+      light.dispose()
+    }
+  }, [gl, scene, sky])
   // Kualitas berganti: ombak dan lampu lama dilepas dari GPU.
   useEffect(() => () => (sea.mesh.geometry.dispose(), (sea.mesh.material as THREE.Material).dispose()), [sea])
   useEffect(() => () => lights.sun.dispose(), [lights])
@@ -122,19 +134,23 @@ function Cleanup({ onLost }: { onLost: () => void }) {
     return () => {
       gl.domElement.removeEventListener('webglcontextlost', lost)
       disposeAll(scene)
-      useLoader.clear(GLTFLoader, [SHIP, ...manifest.lapisan.map((l) => l.file)])
-      for (const urls of [COVER, CREW]) useLoader.clear(THREE.TextureLoader, urls)
+      useLoader.clear(GLTFLoader, [SHIP, CREW, ...manifest.lapisan.map((l) => l.file)])
+      useLoader.clear(THREE.TextureLoader, COVER)
     }
   }, [gl, scene, onLost])
   return null
 }
+
+/** Kerapatan piksel mengikuti luas layar: ponsel digambar rapat, monitor besar tidak membebani GPU. */
+const BUDGET: Record<Quality, number> = { tinggi: 4.1e6, rendah: 1.5e6 }
+const density = (quality: Quality) => Math.max(1, Math.min(devicePixelRatio, 2.5, Math.sqrt(BUDGET[quality] / (innerWidth * innerHeight))))
 
 export default function GeoScene({ paused, onLost, ...world }: WorldProps & { paused: boolean; onLost: () => void }) {
   return (
     <Canvas
       aria-hidden
       frameloop={paused ? 'never' : 'always'}
-      dpr={world.quality === 'tinggi' ? [1, 1.75] : 1}
+      dpr={density(world.quality)}
       shadows={{ type: THREE.PCFShadowMap, autoUpdate: false }}
       gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping }}
       camera={{ manual: true } as never}

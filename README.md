@@ -57,7 +57,7 @@ Semua isi ada di satu folder yang tidak masuk Git:
 
 ```text
 content/private/
-  data.json        anggota, program, pelaksanaan, media, mitra
+  data.json        anggota, program, pelaksanaan, media, mitra, kontak, kalender
   register.json    bukti persetujuan dan riwayat status
   media/           foto, logo dan video asli
   dokumen/         PDF yang boleh diunduh
@@ -84,11 +84,25 @@ Perlu dua hal: `approved: true` di `data.json` dan satu baris bukti di `register
 | Foto atau video | `media/F01` |
 | Mitra dan logonya | `partners/X1`, `partners/X1/logo` |
 | Bentuk dukungan di bab Mitra | `supports/D1` |
-| Kontak resmi dan proposal | `config/contactUrl`, `config/proposalUrl` |
+| Media sosial, surel atau narahubung | `socials/S1` |
+| Acara di kalender | `events/E01` |
+| Rencana per minggu | `plan` |
+| Tokoh ilustrasi dan kalimatnya | `mascot` |
+| Tautan kontak khusus dan proposal | `config/contactUrl`, `config/proposalUrl` |
 
 Program tampil di versi publik setelah **program** dan sedikitnya satu **pelaksanaan** disetujui. Program dengan `needsReview: true` (sekarang P19) tetap ditahan walaupun sudah disetujui.
 
 Isi `by` dan `evidence` tidak pernah ikut terbit.
+
+### Peran anggota
+
+Bab Tim mengelompokkan anggota menurut `division` di `data.json`, misalnya "Humas & IT". `role` adalah peran orangnya, misalnya "IT", dan tampil di profil. Bila `division` kosong, `role` dipakai sebagai kelompok. Urutan kelompok mengikuti kemunculannya di daftar `members`. Anggota tanpa keduanya berkumpul di kelompok "Anggota". Desa penempatan tampil di profil masing-masing.
+
+### Kalender
+
+Halaman `/kalender` membaca `events`. Acara dengan `sample: true` ditandai "Contoh" dan memunculkan pemberitahuan bahwa jadwalnya belum resmi. Untuk jadwal asli, tulis tanggal yang disepakati dan ubah `sample` menjadi `false`.
+
+Bagian "Rencana per minggu" di halaman yang sama membaca `plan.activities`: judul kegiatan dan nomor minggunya, tanpa tanggal.
 
 ### Mengubah status kegiatan
 
@@ -107,14 +121,14 @@ Untuk memperbaiki status yang keliru atau melompati urutan, tambahkan `note` ber
 ### Menambah foto dan video
 
 1. Simpan berkas asli di `content/private/media/`.
-2. Tambahkan ke `media` dengan teks alternatif, keterangan, tanggal dan kredit.
+2. Tambahkan ke `media` dengan teks alternatif, keterangan, tanggal dan kredit. Bila hanya rentang tanggalnya yang diketahui, isi `until`. Isi `ratio` (lebar dibagi tinggi) supaya foto tampil utuh di galeri. Urutan di `media` adalah urutan tampil; sepuluh foto pertama masuk panggung foto.
 3. Bila terkait program, isi `programId` dan `village`, lalu masukkan ID-nya ke `mediaIds` pada pelaksanaan yang sama.
 
 Foto ditulis ulang tanpa EXIF dan GPS saat build. Video yang memuat lokasi ditolak, dan pesannya berisi perintah untuk membersihkannya. `category: "bersama"` menjadi foto sampul bab Dokumentasi.
 
 ### Data yang tidak boleh dimasukkan
 
-NIM, nomor telepon, surel pribadi, anggaran, rencana perjalanan, hasil kesehatan perorangan dan mitra yang masih dijajaki. Kolom yang tidak dikenal ditolak. Pola NIM, telepon dan surel pada rekaman yang disetujui juga menggagalkan build.
+NIM, nomor telepon dan surel di luar `socials`, anggaran, rencana perjalanan, hasil kesehatan perorangan dan mitra yang masih dijajaki. Kolom yang tidak dikenal ditolak. Pola NIM, telepon dan surel pada rekaman yang disetujui juga menggagalkan build.
 
 Titik lokasi hanya tampil bila `verified: true` dan `visibility: "exact"`. Jangan pakai `exact` untuk rumah pribadi, lokasi sarang atau penerima layanan.
 
@@ -148,10 +162,10 @@ Bangun ulang commit lama dengan **data terbaru**. Jangan mengunggah ulang folder
 | Foto anggota | Isi `portrait.src` dengan PNG tanpa latar, kepala di tengah, minimal 512×512. Sebelum ada foto, inisial yang tampil. |
 | Foto bersama | Tambahkan media berkategori `bersama`. Yang pertama di daftar menjadi sampul. |
 | Kapal pinisi | Ganti `public/aset/pinisi.glb`, atau ubah `aset/pinisi.ts` lalu `npm run aset:pinisi`. Haluan di +X, permukaan air di Y = 0, satuan meter. |
-| Dua anggota di dek | Ubah `aset/orang.ts`, lalu `npm run aset:orang`. |
+| Tokoh di dek dan di bab Tim | Ubah `aset/orang.ts`, lalu `npm run aset:orang` dan `npm run aset:potret`. |
 | Poster tiap bab | Jalankan `npm run dev`, lalu di terminal lain `npm run aset:poster`. Lakukan setiap kali kapal, kamera atau peta berubah. |
 | Medan, jalan, rumah, pohon | Lihat [docs/geodata.md](docs/geodata.md). |
-| Logo mitra | Simpan logo di `content/private/media/`, tambahkan mitra ke `partners` dengan `confirmed: true`, lalu setujui `partners/X1` dan `partners/X1/logo`. |
+| Logo mitra | Simpan logo di `content/private/media/`, tambahkan mitra ke `partners` dengan `confirmed: true`, lalu setujui `partners/X1` dan `partners/X1/logo`. Logo mengisi ruang bergaris putus lebih dahulu; jumlah ruangnya `SLOTS` di `components/Partners.tsx`. |
 | Merek, periode | Kolom `brand` dan `period` di `data.json`. |
 | Profil desa | `PROFILE` di `components/Story.tsx`. Sertakan sumber untuk setiap angka. |
 
@@ -168,14 +182,14 @@ Uji memakai data contoh. Bila `content/private/` tersedia, jumlah anggota, progr
 - **Belum diuji di ponsel sungguhan.** Laju bingkai diukur di laptop Apple M3. Ponsel yang lambat akan turun kualitas, lalu beralih ke poster, tetapi batasnya perlu dicoba di perangkat nyata.
 - **Peta adalah ilustrasi wilayah.** Medan memakai Copernicus DEM ±30 m, bukan DEMNAS. Belum ada titik kendali lapangan, jadi penanda desa menunjukkan wilayah dan tidak ada batas desa yang digambar.
 - **Bentuk rumah belum mengikuti survei.** Letak dan ukuran tapak dari OpenStreetMap; atap, tinggi dan warnanya ilustratif.
-- **Belum ada foto, logo, proposal dan kontak resmi.** Bagian terkait menampilkan pengganti yang jelas atau disembunyikan.
+- **Belum ada foto anggota, logo mitra, proposal dan jadwal resmi.** Bagian terkait menampilkan pengganti yang jelas atau disembunyikan.
 - **Pembaca layar belum diuji langsung.** Pemeriksaan otomatis axe lolos, tetapi VoiceOver, TalkBack dan NVDA perlu dicoba orang.
 
 ## Susunan kode
 
 ```text
 app/            halaman, gaya dan huruf
-components/     Story, SceneDirector, GeoScene, ProgramExplorer, TeamPortraits, Gallery, Partners
+components/     Story, SceneDirector, GeoScene, VillageLayers, TeamPortraits, Gallery, Partners, Calendar
 lib/content/    ContentValidator dan daftar kolom yang boleh terbit
 lib/story/      urutan bab, satu pengendali gulir, lintasan kamera
 lib/scene/      langit, laut, bahan dan mutu gambar
@@ -190,6 +204,6 @@ HTML memuat semua isi publik. Kanvas 3D dimuat sesudahnya dan hanya membaca posi
 
 ## Kredit
 
-- Peta: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL 1.0), Copernicus DEM GLO-30, © ESA WorldCover 2021 (CC BY 4.0), Wikidata (CC0). Rinciannya di [public/geo/manifest.json](public/geo/manifest.json).
+- Peta: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL 1.0), Copernicus DEM GLO-30, © ESA WorldCover 2021 (CC BY 4.0), Wikidata (CC0). Contains modified Copernicus Sentinel data 2026. Rinciannya di [public/geo/manifest.json](public/geo/manifest.json).
 - Huruf: Brygada 1918 dan Source Sans 3, SIL Open Font License. Lisensinya di [app/huruf/](app/huruf/).
 - Kapal, tokoh dan poster dibuat untuk situs ini.

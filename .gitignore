@@ -10,6 +10,7 @@
 
 # Hasil build dan uji
 node_modules/
+/.wrangler/
 .next*/
 /dist/
 /test-results/

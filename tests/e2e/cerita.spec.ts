@@ -34,6 +34,42 @@ test('bab desa berisi letak, deskripsi dan sumbernya, bukan daftar program', asy
   }
 })
 
+test('peta berlapis: keempat lapisan desa itu sendiri, foto hanya dari desa yang sama, kredit terbaca', async ({ page }) => {
+  await page.goto(url('lengkap', '/#sumare'))
+  await ready(page)
+  for (const [id, photos] of [['tapandullu', ['F01', 'F02']], ['sumare', ['F03', 'F04']]] as const) {
+    const map = page.locator(`#${id} .lapis`)
+    await map.scrollIntoViewIfNeeded()
+    expect(await map.locator('.lapis-lembar').evaluateAll((all) => all.map((i) => i.getAttribute('src')))).toEqual(['citra.webp', 'kontur.svg', 'jaringan.svg', 'atap.svg'].map((f) => `/geo/${id}-${f}`))
+    await expect.poll(() => map.locator('.lapis-lembar').evaluateAll((all) => all.every((i) => (i as HTMLImageElement).naturalWidth > 0))).toBe(true)
+    expect(await map.locator('.lapis-foto img').evaluateAll((all) => all.map((i) => i.getAttribute('src')))).toEqual(photos.map((f) => `/media/foto-${f}.webp`))
+    await expect(map).toContainText('Contains modified Copernicus Sentinel data 2026')
+  }
+})
+
+test('kaki halaman: media sosial, surel dan narahubung yang disetujui', async ({ page }) => {
+  await page.goto(url('lengkap'))
+  expect(await page.locator('.kontak a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['https://www.instagram.com/contoh', 'https://www.tiktok.com/@contoh', 'mailto:tim@contoh.example', 'tel:+6280000000001'])
+  await page.goto(url('kosong'))
+  await expect(page.locator('.kontak')).toHaveCount(0)
+  await expect(page.locator('.kaki')).toContainText('Kontak resmi ditampilkan setelah disahkan.')
+  await expect(page.locator('#mitra .tombol')).toHaveAttribute('href', '/program')
+})
+
+test('kalender: jadwal contoh selalu ditandai, tanpa jadwal ada penjelasannya', async ({ page }) => {
+  await page.goto(url('lengkap', '/kalender'))
+  await expect(page.locator('.catatan')).toContainText('Ini contoh jadwal.')
+  await expect(page.locator('.mingguan h3')).toHaveText(['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'])
+  await expect(page.locator('.mingguan > li').nth(1).locator('li')).toHaveText(['Lokakarya bersama warga', 'Pendampingan kelompok warga', 'Belajar bersama anak-anak'])
+  await expect(page.locator('.bulan h2')).toHaveText(['Juli 2027', 'Agustus 2027'])
+  await expect(page.locator('.acara-contoh')).toHaveCount(await page.locator('.acara li').count())
+  // Lomba antar-dusun 30 Juli sampai 1 Agustus tampil di kedua bulan.
+  await expect(page.locator('.acara h3', { hasText: 'Lomba antar-dusun' })).toHaveCount(2)
+  await page.goto(url('kosong', '/kalender'))
+  await expect(page.locator('.mingguan')).toHaveCount(0)
+  await expect(page.locator('main')).toContainText('Jadwal ditampilkan di sini setelah disepakati bersama warga.')
+})
+
 test('AT01 peta datar: titik desa dan daftar menuju bab yang sama, sumber dan ketelitian terbaca', async ({ page }) => {
   await page.goto(url('lengkap', '/#peta'))
   await ready(page)
@@ -76,9 +112,9 @@ test('AT06 calon mitra dan proposal kosong tidak tertaut', async ({ page }) => {
   await page.goto(url('lengkap', '/#mitra'))
   await ready(page)
   await expect(page.locator('body')).not.toContainText('Calon Mitra Uji')
-  await expect(page.getByRole('link', { name: /Unduh|Hubungi|Proposal/ })).toHaveCount(0)
-  await expect(page.locator('#mitra .tombol')).toHaveAttribute('href', '/program')
-  await expect(page.locator('#mitra')).toContainText('Logo mitra tampil di sini setelah kerja sama dikonfirmasi.')
+  await expect(page.getByRole('link', { name: /Unduh|Proposal/ })).toHaveCount(0)
+  await expect(page.locator('#mitra .tombol')).toHaveAttribute('href', 'mailto:tim@contoh.example')
+  await expect(page.locator('.mitra-ruang')).toHaveCount(8)
   expect(await page.locator('a[href=""], a:not([href]), a[href="#"], a[href*="null"]').count()).toBe(0)
 })
 
@@ -87,7 +123,8 @@ test('AT06 setelah disetujui: logo, proposal dan kontak tertaut dan benar-benar 
   await ready(page)
   await expect(page.locator('.mitra-daftar a')).toHaveAttribute('href', 'https://mitra.example/')
   await expect(page.locator('.mitra-daftar img')).toHaveAttribute('alt', 'Mitra Terkonfirmasi')
-  await expect(page.locator('#mitra')).not.toContainText('Logo mitra tampil di sini')
+  await expect(page.locator('.mitra-daftar li')).toHaveCount(8)
+  await expect(page.locator('.mitra-ruang')).toHaveCount(7)
   const [logo, button] = await Promise.all(['.mitra-daftar', '#mitra .tombol'].map((q) => page.locator(q).first().boundingBox()))
   expect(logo!.y + logo!.height, 'logo adalah isi utama bab ini').toBeLessThanOrEqual(button!.y)
   await expect(page.locator('#mitra').getByRole('link', { name: 'Hubungi tim' })).toHaveAttribute('href', 'https://kontak.example/tim')
@@ -101,27 +138,36 @@ test('AT06 ulangi perjalanan: fokus di judul, progres nol, filter bersih, piliha
   await page.addInitScript(() => localStorage.setItem('manapak-tampilan', 'ringan'))
   await page.goto(url('lengkap', '/#tim'))
   await ready(page)
-  await page.locator('#cari-anggota').fill('15')
-  await expect(page.locator('.tokoh')).toHaveCount(1)
-  await page.locator('#galeri-desa').selectOption('Sumare')
+  await page.locator('.keping').getByRole('button', { name: 'Sumare' }).click()
   await page.getByRole('button', { name: 'Ulangi perjalanan' }).click()
   await expect(page.locator('#judul-beranda')).toBeFocused()
   await expect.poll(() => scrollY(page)).toBe(0)
   await expect(page).toHaveURL(url('lengkap'))
-  await expect(page.locator('#cari-anggota')).toHaveValue('')
-  await expect(page.locator('.tokoh')).toHaveCount(29)
-  await expect(page.locator('#galeri-desa')).toHaveValue('')
+  await expect(page.locator('.keping').getByRole('button', { name: 'Semua desa' })).toHaveAttribute('aria-pressed', 'true')
   await ready(page)
   await expect(page.getByRole('button', { name: 'Mode ringan' })).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('Mode ringan yang tersimpan berlaku walau halaman lama selesai dimuat', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => localStorage.setItem('manapak-tampilan', 'ringan'))
+  // Satu gambar menahan peristiwa load sampai setelah pilihan terbaca.
+  await page.route('**/poster/beranda-*', async (route) => {
+    await new Promise((r) => setTimeout(r, 1500))
+    await route.continue()
+  })
+  await page.goto(url('lengkap'))
+  await page.waitForTimeout(600)
+  await ready(page)
+})
+
 test('angka di bab Tentang dan judul tim mengikuti data', async ({ page }) => {
   await page.goto(url('tigapuluh'))
-  await expect(page.locator('#judul-tim')).toHaveText('Dua subunit, 30 anggota')
+  await expect(page.locator('#judul-tim')).toHaveText('Kenali 30 anggota tim')
   const counts = await page.locator('.klaster li').evaluateAll((rows) => rows.map((r) => parseInt(r.querySelector('span')!.textContent!)))
   expect(counts.reduce((a, b) => a + b)).toBe(30)
   await page.goto(url('kosong'))
-  await expect(page.locator('#judul-tim')).toHaveText('Dua subunit')
+  await expect(page.locator('#judul-tim')).toHaveText('Tim kami')
   await expect(page.locator('.klaster span')).toHaveCount(0)
 })
 

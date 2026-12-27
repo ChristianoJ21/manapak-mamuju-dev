@@ -39,12 +39,12 @@ vec3 kabut(vec3 c, vec3 dunia) {
 
 type Look = { p: number; zenith: string; horizon: string; glow: string; light: string; sun: number; sky: string; ground: string; ambient: number; haze: number; deep: string; shallow: string; level: number }
 const LOOKS: Look[] = [
-  { p: 0, zenith: '#83c6d0', horizon: '#f6ecd6', glow: '#ffd596', light: '#ffdba8', sun: 3, sky: '#e2f1f0', ground: '#c7b68e', ambient: 2.5, haze: 9.5e-5, deep: '#0a7582', shallow: '#63c9bb', level: 0.86 },
-  { p: 0.12, zenith: '#72bfcd', horizon: '#f2f1e0', glow: '#ffe4b4', light: '#ffe6c0', sun: 3.2, sky: '#e2f1f0', ground: '#c7b68e', ambient: 2.4, haze: 8.5e-5, deep: '#087985', shallow: '#66cdbf', level: 0.95 },
-  { p: 0.23, zenith: '#58afc2', horizon: '#dcf2ea', glow: '#f1f5e4', light: '#fff3dc', sun: 3.3, sky: '#e0f0f2', ground: '#a9b08c', ambient: 1.9, haze: 5e-5, deep: '#07626f', shallow: '#5fcbbd', level: 0.92 },
-  { p: 0.48, zenith: '#52a9be', horizon: '#dcf2ea', glow: '#eef4e2', light: '#fff3dc', sun: 3.3, sky: '#e0f0f2', ground: '#a9b08c', ambient: 1.9, haze: 6e-5, deep: '#07626f', shallow: '#5fcbbd', level: 0.92 },
-  { p: 0.62, zenith: '#64afbe', horizon: '#f2ecd4', glow: '#ffe2ac', light: '#ffe5b8', sun: 3.2, sky: '#e4eeea', ground: '#bfae84', ambient: 2.1, haze: 8e-5, deep: '#086e7b', shallow: '#60c5b6', level: 0.92 },
-  { p: 0.89, zenith: '#5b9aa8', horizon: '#f8deb0', glow: '#ffc46c', light: '#ffd596', sun: 3.4, sky: '#e6e2cf', ground: '#b99c6c', ambient: 2.1, haze: 9e-5, deep: '#0b5f6c', shallow: '#59b3a4', level: 0.8 },
+  { p: 0, zenith: '#83c6d0', horizon: '#f6ecd6', glow: '#ffd596', light: '#ffdba8', sun: 3.06, sky: '#e2f1f0', ground: '#c7b68e', ambient: 1.40, haze: 9.5e-5, deep: '#0a7582', shallow: '#63c9bb', level: 0.86 },
+  { p: 0.12, zenith: '#72bfcd', horizon: '#f2f1e0', glow: '#ffe4b4', light: '#ffe6c0', sun: 3.26, sky: '#e2f1f0', ground: '#c7b68e', ambient: 1.34, haze: 8.5e-5, deep: '#087985', shallow: '#66cdbf', level: 0.95 },
+  { p: 0.23, zenith: '#58afc2', horizon: '#dcf2ea', glow: '#f1f5e4', light: '#fff3dc', sun: 3.37, sky: '#e0f0f2', ground: '#a9b08c', ambient: 1.06, haze: 5e-5, deep: '#07626f', shallow: '#5fcbbd', level: 0.92 },
+  { p: 0.48, zenith: '#52a9be', horizon: '#dcf2ea', glow: '#eef4e2', light: '#fff3dc', sun: 3.37, sky: '#e0f0f2', ground: '#a9b08c', ambient: 1.06, haze: 6e-5, deep: '#07626f', shallow: '#5fcbbd', level: 0.92 },
+  { p: 0.62, zenith: '#64afbe', horizon: '#f2ecd4', glow: '#ffe2ac', light: '#ffe5b8', sun: 3.26, sky: '#e4eeea', ground: '#bfae84', ambient: 1.18, haze: 8e-5, deep: '#086e7b', shallow: '#60c5b6', level: 0.92 },
+  { p: 0.89, zenith: '#5b9aa8', horizon: '#f8deb0', glow: '#ffc46c', light: '#ffd596', sun: 3.47, sky: '#e6e2cf', ground: '#b99c6c', ambient: 1.18, haze: 9e-5, deep: '#0b5f6c', shallow: '#59b3a4', level: 0.8 },
   { p: 0.955, zenith: '#123c50', horizon: '#df9a63', glow: '#ffb257', light: '#ffb06a', sun: 0.8, sky: '#5c7c8a', ground: '#4a3a30', ambient: 0.42, haze: 1.1e-4, deep: '#0a3342', shallow: '#2d6a6f', level: 0.5 },
   { p: 1, zenith: '#0b2c3e', horizon: '#c97c50', glow: '#ff9f43', light: '#ff9d54', sun: 0.5, sky: '#486672', ground: '#3a2d26', ambient: 0.32, haze: 1.2e-4, deep: '#082a38', shallow: '#25585e', level: 0.42 },
 ]

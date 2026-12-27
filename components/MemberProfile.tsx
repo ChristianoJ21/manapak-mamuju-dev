@@ -17,6 +17,16 @@ export function MemberProfile({ member, content, titleId, level }: { member: Mem
         {member.name}
       </Title>
       <dl className="catatan-desa">
+        {(member.role ?? member.division) && (
+          <div>
+            <dt>Peran</dt>
+            <dd>{member.role ?? member.division}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Penempatan</dt>
+          <dd>Desa {member.village}</dd>
+        </div>
         <div>
           <dt>Bidang</dt>
           <dd>{member.field}</dd>
@@ -25,16 +35,6 @@ export function MemberProfile({ member, content, titleId, level }: { member: Mem
           <dt>Klaster</dt>
           <dd>{member.cluster}</dd>
         </div>
-        <div>
-          <dt>Subunit</dt>
-          <dd>{member.village}</dd>
-        </div>
-        {member.role && (
-          <div>
-            <dt>Peran</dt>
-            <dd>{member.role}</dd>
-          </div>
-        )}
         {programs.length > 0 && (
           <div>
             <dt>Program</dt>

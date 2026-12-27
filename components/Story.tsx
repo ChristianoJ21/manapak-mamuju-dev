@@ -2,19 +2,22 @@
 // Sembilan bab sebagai HTML biasa. Poster dan kanvas hanya latar di belakangnya.
 import dynamic from 'next/dynamic'
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
-import { CLUSTERS, VILLAGES, type PublicContent, type Village } from '@/lib/content/public.ts'
+import { CLUSTERS, VILLAGES, type Media, type PublicContent, type Village } from '@/lib/content/public.ts'
 import { usePanelAddress } from '@/lib/riwayat.ts'
 import type { ChapterId } from '@/lib/story/chapters.ts'
 import { journey } from '@/lib/story/journey.ts'
 import { useJourney } from '@/lib/story/useJourney.ts'
 import { useRenderer } from '@/lib/story/useRenderer.ts'
 import { Album } from './Album'
+import { Contacts } from './Contacts'
 import { Gallery } from './Gallery'
 import { MapCredit, MapInfo } from './MapInfo'
+import { Mascot } from './Mascot'
 import { PanelHost } from './Panel'
 import { Partners } from './Partners'
 import { Poster } from './Poster'
 import { TeamPortraits } from './TeamPortraits'
+import { VillageLayers } from './VillageLayers'
 
 const GeoScene = dynamic(() => import('./GeoScene'), { ssr: false })
 
@@ -65,7 +68,7 @@ const PROFILE: Record<Village, { about: string; place: string; size: string; fac
   },
 }
 
-function VillageChapter({ village }: { village: Village }) {
+function VillageChapter({ village, media, animated }: { village: Village; media: Media[]; animated: boolean }) {
   const other = VILLAGES.find((v) => v !== village)!
   const low = village.toLowerCase() as Lowercase<Village>
   const { about, place, size, facts, source } = PROFILE[village]
@@ -96,6 +99,7 @@ function VillageChapter({ village }: { village: Village }) {
         </a>
         <a href={`/#${other.toLowerCase()}`}>{other}</a>
       </nav>
+      <VillageLayers village={village} media={media} animated={animated} />
     </Chapter>
   )
 }
@@ -118,7 +122,7 @@ export function Story({ content }: { content: PublicContent }) {
   const together = media.find((m) => m.kind === 'foto' && m.category === 'bersama')
   const inVillage = (v: Village) => programs.filter((p) => p.implementations.some((i) => i.village === v)).length
   const replay = () => {
-    setRun((n) => n + 1) // memasang ulang tim dan galeri: filter sementara kembali kosong
+    setRun((n) => n + 1) // memasang ulang tim dan galeri: filter galeri kembali kosong
     goTo('beranda')
   }
 
@@ -202,20 +206,23 @@ export function Story({ content }: { content: PublicContent }) {
           <MapCredit />
         </Chapter>
 
-        <VillageChapter village="Tapandullu" />
-        <VillageChapter village="Sumare" />
+        {VILLAGES.map((v) => (
+          <VillageChapter key={v} village={v} media={media} animated={renderer === 'interaktif'} />
+        ))}
 
         <div className="kertas">
           <section id="tim" className="bab-kertas bab-tim" aria-labelledby="judul-tim">
             <Poster id="tim" />
-            <div className="jendela" aria-hidden>
-              <span>Kapal pertama, tim Tapandullu</span>
-              <span>Kapal kedua, tim Sumare</span>
-            </div>
+            <div className="jendela" aria-hidden />
             <div className="layar-kain" data-menutup>
               <div className="lebar">
-                <Title id="tim">{members.length > 0 ? `Dua subunit, ${count(members.length, 'anggota')}` : 'Dua subunit'}</Title>
-                <p className="kalimat">Ketuk wajah atau nama untuk mengenal anggota yang akan berkegiatan bersama warga.</p>
+                <div className="tim-kepala">
+                  <div>
+                    <Title id="tim">{members.length > 0 ? `Kenali ${count(members.length, 'anggota')} tim` : 'Tim kami'}</Title>
+                    <p className="kalimat">Ketuk wajah atau nama untuk melihat peran, bidang dan desa penempatannya.</p>
+                  </div>
+                  {content.mascot && <Mascot mascot={content.mascot} />}
+                </div>
                 <TeamPortraits key={run} members={members} animated={renderer === 'interaktif'} />
               </div>
             </div>
@@ -235,7 +242,7 @@ export function Story({ content }: { content: PublicContent }) {
                   </a>
                 </p>
               </div>
-              <Gallery key={run} content={content} />
+              <Gallery key={run} content={content} animated={renderer === 'interaktif'} />
             </div>
           </section>
         </div>
@@ -261,6 +268,14 @@ export function Story({ content }: { content: PublicContent }) {
           <p className="kaki-merek">{content.brand}</p>
           <dl>
             <div>
+              <dt>Ikuti dan hubungi kami</dt>
+              <dd>
+                {content.contactUrl && <a href={content.contactUrl}>Hubungi tim</a>}
+                {content.socials.length > 0 && <Contacts socials={content.socials} />}
+                {!content.contactUrl && content.socials.length === 0 && 'Kontak resmi ditampilkan setelah disahkan.'}
+              </dd>
+            </div>
+            <div>
               <dt>Pemetaan</dt>
               <dd>
                 <MapCredit />
@@ -269,10 +284,6 @@ export function Story({ content }: { content: PublicContent }) {
             <div>
               <dt>Media</dt>
               <dd>Ilustrasi, kapal dan adegan 3D dibuat untuk situs ini. Foto dan video tetap milik pembuatnya dan tampil dengan izin.</dd>
-            </div>
-            <div>
-              <dt>Kontak</dt>
-              <dd>{content.contactUrl ? <a href={content.contactUrl}>Hubungi tim</a> : 'Kontak resmi ditampilkan setelah disahkan.'}</dd>
             </div>
           </dl>
         </div>

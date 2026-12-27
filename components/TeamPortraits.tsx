@@ -1,14 +1,13 @@
 'use client'
-// Dua rombongan turun dari kapal masing-masing, lalu berfoto di depan layar. Bentuk formasi mengikuti jumlah data.
+// Tiap kelompok peran datang dari sisi berbeda, lalu berfoto di depan layar. Bentuk formasi mengikuti jumlah data.
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useEffect, useRef, useState } from 'react'
-import { CLUSTERS, filterMembers, NO_MEMBER_FILTERS, VILLAGES, type Cluster, type Member, type Village } from '@/lib/content/public.ts'
+import { useEffect, useRef } from 'react'
+import { groupByRole, type Member } from '@/lib/content/public.ts'
 import { Photo } from './Foto'
 import { initial } from './MemberProfile'
 
 gsap.registerPlugin(ScrollTrigger)
-const SHIP: Record<Village, string> = { Tapandullu: 'kapal pertama', Sumare: 'kapal kedua' }
 
 /** Tubuh ilustrasi netral: tiga variasi baju, warna mengikuti klaster. Kepala selalu dari data. */
 function Bodies() {
@@ -54,7 +53,7 @@ function Bodies() {
 }
 
 function Figure({ member, order }: { member: Member; order: number }) {
-  // Variasi tetap mengikuti ID, jadi tidak berubah ketika daftar disaring.
+  // Variasi tetap mengikuti ID, jadi tidak berubah ketika susunan kelompok berganti.
   const look = [...member.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 3
   return (
     <li className="tokoh-tempat" style={{ '--i': order } as React.CSSProperties}>
@@ -65,7 +64,7 @@ function Figure({ member, order }: { member: Member; order: number }) {
         data-panel
         data-href={`/tim/${member.id}`}
         data-klaster={member.cluster}
-        aria-label={`${member.name}, ${member.field}, klaster ${member.cluster}, subunit ${member.village}`}
+        aria-label={`${member.name}, ${member.role ?? member.division ? `${member.role ?? member.division}, ` : ''}${member.field}, penempatan ${member.village}`}
       >
         <svg className="tokoh-badan" viewBox="0 0 120 160" aria-hidden>
           <ellipse cx="60" cy="157" rx="40" ry="6" fill="#083849" opacity=".16" />
@@ -83,90 +82,45 @@ function Figure({ member, order }: { member: Member; order: number }) {
 }
 
 export function TeamPortraits({ members, animated }: { members: Member[]; animated: boolean }) {
-  const [f, setF] = useState(NO_MEMBER_FILTERS)
   const frame = useRef<HTMLDivElement>(null)
-  const shown = filterMembers(members, f)
-  const groups = VILLAGES.map((v) => ({ village: v, people: shown.filter((m) => m.village === v) })).filter((g) => g.people.length > 0)
-  const filtered = f.q.trim() !== '' || !!f.desa || !!f.klaster
+  const groups = groupByRole(members)
 
   useEffect(() => {
     if (!animated) return
     const context = gsap.context(() => {
-      for (const group of gsap.utils.toArray<HTMLElement>('.rombongan')) {
-        const side = group.dataset.desa === 'Tapandullu' ? -1 : 1
+      gsap.utils.toArray<HTMLElement>('.rombongan').forEach((group, i) => {
+        const side = i % 2 ? 1 : -1
         gsap.from(group.querySelectorAll('.tokoh-tempat'), {
           x: () => side * window.innerWidth * 0.55,
           y: -46,
           ease: 'none',
           stagger: { each: 0.07, from: side < 0 ? 'end' : 'start' },
-          scrollTrigger: { trigger: group, start: 'top 96%', end: 'top 30%', scrub: true },
+          scrollTrigger: { trigger: group, start: 'top 96%', end: 'top 45%', scrub: true },
         })
-      }
+      })
     }, frame)
     return () => context.revert()
   }, [animated])
 
   if (members.length === 0) return <p className="kosong">Nama anggota ditampilkan di sini setelah masing-masing menyetujuinya.</p>
 
+  let order = 0
   return (
     <div className="tim-isi">
-      <form className="saringan" role="search" aria-label="Cari anggota" onSubmit={(e) => e.preventDefault()}>
-        <label className="saringan-cari">
-          Cari nama anggota
-          <input id="cari-anggota" type="search" value={f.q} autoComplete="off" onChange={(e) => setF({ ...f, q: e.target.value })} />
-        </label>
-        <label>
-          Subunit
-          <select id="tim-desa" value={f.desa ?? ''} onChange={(e) => setF({ ...f, desa: (e.target.value || null) as Village | null })}>
-            <option value="">Semua subunit</option>
-            {VILLAGES.map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Klaster
-          <select id="tim-klaster" value={f.klaster ?? ''} onChange={(e) => setF({ ...f, klaster: (e.target.value || null) as Cluster | null })}>
-            <option value="">Semua klaster</option>
-            {CLUSTERS.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-      </form>
-      <div className="hasil-saring">
-        <p role="status">{shown.length} anggota</p>
-        {filtered && (
-          <button
-            type="button"
-            className="tombol-teks"
-            onClick={() => {
-              setF(NO_MEMBER_FILTERS)
-              document.getElementById('cari-anggota')?.focus()
-            }}
-          >
-            Hapus filter
-          </button>
-        )}
-      </div>
-      {shown.length === 0 && <p className="kosong">Tidak ada anggota yang cocok dengan pencarian dan filter ini.</p>}
-
       <Bodies />
-      <div className="formasi" ref={frame} style={{ '--n': shown.length } as React.CSSProperties}>
-        {groups.map((g) => (
-          <section key={g.village} className="rombongan" data-desa={g.village} aria-labelledby={`rombongan-${g.village}`}>
-            <h3 id={`rombongan-${g.village}`}>
-              Subunit {g.village} <span>dari {SHIP[g.village]}</span>
-            </h3>
+      <div className="formasi" ref={frame} style={{ '--n': members.length } as React.CSSProperties}>
+        {groups.map(({ role, people }) => (
+          <section key={role} className="rombongan" data-peran={role} aria-label={role}>
+            <h3>{role}</h3>
             <ul>
-              {g.people.map((m) => (
-                <Figure key={m.id} member={m} order={shown.indexOf(m)} />
+              {people.map((m) => (
+                <Figure key={m.id} member={m} order={order++} />
               ))}
             </ul>
           </section>
         ))}
       </div>
-      {shown.length > 0 && <p className="keterangan">Bingkai bersama ini ilustrasi. Kedua subunit berkegiatan di desa masing-masing.</p>}
+      <p className="keterangan">Tubuh dan baju digambar sebagai ilustrasi.</p>
     </div>
   )
 }

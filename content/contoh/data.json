@@ -9,7 +9,7 @@
       "cluster": "Agro",
       "village": "Tapandullu",
       "portrait": null,
-      "role": null,
+      "role": "Kormanit",
       "approved": false
     },
     {
@@ -19,7 +19,7 @@
       "cluster": "Saintek",
       "village": "Tapandullu",
       "portrait": null,
-      "role": null,
+      "role": "Kormater",
       "approved": false
     },
     {
@@ -29,7 +29,7 @@
       "cluster": "Medika",
       "village": "Tapandullu",
       "portrait": null,
-      "role": null,
+      "role": "DDD",
       "approved": false
     },
     {
@@ -39,8 +39,9 @@
       "cluster": "Soshum",
       "village": "Tapandullu",
       "portrait": null,
-      "role": null,
-      "approved": false
+      "role": "Humas",
+      "approved": false,
+      "division": "Humas & IT"
     },
     {
       "id": "M05",
@@ -149,8 +150,9 @@
       "cluster": "Medika",
       "village": "Tapandullu",
       "portrait": null,
-      "role": null,
-      "approved": false
+      "role": "Humas",
+      "approved": false,
+      "division": "Humas & IT"
     },
     {
       "id": "M16",
@@ -159,7 +161,7 @@
       "cluster": "Soshum",
       "village": "Sumare",
       "portrait": null,
-      "role": null,
+      "role": "Kormasit",
       "approved": false
     },
     {
@@ -169,7 +171,7 @@
       "cluster": "Agro",
       "village": "Sumare",
       "portrait": null,
-      "role": null,
+      "role": "DDD",
       "approved": false
     },
     {
@@ -179,8 +181,9 @@
       "cluster": "Saintek",
       "village": "Sumare",
       "portrait": null,
-      "role": null,
-      "approved": false
+      "role": "IT",
+      "approved": false,
+      "division": "Humas & IT"
     },
     {
       "id": "M19",
@@ -1131,5 +1134,184 @@
       "brief": "Tempat, angkutan atau perizinan yang memudahkan kegiatan berjalan.",
       "approved": false
     }
-  ]
+  ],
+  "socials": [
+    {
+      "id": "S1",
+      "kind": "instagram",
+      "label": "Instagram",
+      "value": "https://www.instagram.com/contoh",
+      "approved": false
+    },
+    {
+      "id": "S2",
+      "kind": "tiktok",
+      "label": "TikTok",
+      "value": "https://www.tiktok.com/@contoh",
+      "approved": false
+    },
+    {
+      "id": "S3",
+      "kind": "surel",
+      "label": "Surel tim",
+      "value": "tim@contoh.example",
+      "approved": false
+    },
+    {
+      "id": "S4",
+      "kind": "telepon",
+      "label": "Narahubung 01",
+      "value": "+62 800-0000-0001",
+      "approved": false
+    }
+  ],
+  "events": [
+    {
+      "id": "E01",
+      "title": "Perkenalan dengan warga",
+      "start": "2027-07-05",
+      "end": null,
+      "village": null,
+      "note": "Temu warga di kedua desa.",
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E02",
+      "title": "Musyawarah rencana kegiatan",
+      "start": "2027-07-08",
+      "end": "2027-07-09",
+      "village": "Tapandullu",
+      "note": null,
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E03",
+      "title": "Musyawarah rencana kegiatan",
+      "start": "2027-07-10",
+      "end": null,
+      "village": "Sumare",
+      "note": null,
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E04",
+      "title": "Belajar bersama anak-anak",
+      "start": "2027-07-13",
+      "end": "2027-07-15",
+      "village": "Sumare",
+      "note": null,
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E05",
+      "title": "Senam pagi bersama",
+      "start": "2027-07-18",
+      "end": null,
+      "village": "Tapandullu",
+      "note": null,
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E06",
+      "title": "Bersih pantai",
+      "start": "2027-07-24",
+      "end": null,
+      "village": null,
+      "note": "Terbuka untuk semua warga.",
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E07",
+      "title": "Lomba antar-dusun",
+      "start": "2027-07-30",
+      "end": "2027-08-01",
+      "village": null,
+      "note": null,
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E08",
+      "title": "Festival budaya",
+      "start": "2027-08-07",
+      "end": null,
+      "village": null,
+      "note": "Pentas seni dan pasar warga.",
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E09",
+      "title": "Paparan hasil kegiatan",
+      "start": "2027-08-12",
+      "end": null,
+      "village": "Sumare",
+      "note": null,
+      "sample": true,
+      "approved": false
+    },
+    {
+      "id": "E10",
+      "title": "Paparan hasil kegiatan",
+      "start": "2027-08-13",
+      "end": null,
+      "village": "Tapandullu",
+      "note": null,
+      "sample": true,
+      "approved": false
+    }
+  ],
+  "mascot": {
+    "name": "Tokoh Contoh",
+    "lines": [
+      "Halo, selamat datang di geladak!",
+      "Ketuk lagi, gayaku masih banyak.",
+      "Siap berlayar?"
+    ],
+    "approved": false
+  },
+  "plan": {
+    "activities": [
+      {
+        "title": "Perkenalan dan pemetaan kebutuhan",
+        "weeks": [
+          1
+        ]
+      },
+      {
+        "title": "Belajar bersama anak-anak",
+        "weeks": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Lokakarya bersama warga",
+        "weeks": [
+          2
+        ]
+      },
+      {
+        "title": "Pendampingan kelompok warga",
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Serah terima hasil",
+        "weeks": [
+          4
+        ]
+      }
+    ],
+    "approved": false
+  }
 }

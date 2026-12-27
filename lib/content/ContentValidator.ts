@@ -1,7 +1,7 @@
 // Membaca data privat, menolak yang rusak, lalu menyusun keluaran kolom demi kolom.
 // Hanya dijalankan saat build. Jangan diimpor dari komponen klien.
 import { z } from 'zod'
-import { CATEGORIES, CLUSTERS, STATUSES, TOPICS, VILLAGES, type Mode, type PublicContent, type Status } from './public.ts'
+import { CATEGORIES, CLUSTERS, SOCIALS, STATUSES, TOPICS, VILLAGES, type Mode, type PublicContent, type Status } from './public.ts'
 
 z.config(z.locales.id())
 
@@ -25,7 +25,7 @@ const contentSchema = z.strictObject({
   releasePhase: z.enum(['pra', 'saat', 'pasca']).default('pra'),
   publicAssetIds: z.array(id).default([]),
   members: z.array(
-    z.strictObject({ id, name: text, field: text, cluster: z.enum(CLUSTERS), village: z.enum(VILLAGES), portrait: asset, role: optional, approved }),
+    z.strictObject({ id, name: text, field: text, cluster: z.enum(CLUSTERS), village: z.enum(VILLAGES), portrait: asset, role: optional, division: optional, approved }),
   ),
   programs: z.array(
     z.strictObject({
@@ -77,6 +77,8 @@ const contentSchema = z.strictObject({
       alt: text,
       caption: text,
       date,
+      until: date.nullable().default(null),
+      ratio: z.number().positive().nullable().default(null),
       credit: text,
       category: z.enum(CATEGORIES),
       village: z.enum(VILLAGES).nullable().default(null),
@@ -86,6 +88,10 @@ const contentSchema = z.strictObject({
   ),
   partners: z.array(z.strictObject({ id, name: text, logo: asset, url: optional, confirmed: z.boolean(), approved })),
   supports: z.array(z.strictObject({ id, name: text, brief: text, approved })).default([]),
+  socials: z.array(z.strictObject({ id, kind: z.enum(SOCIALS), label: text, value: text, approved })).default([]),
+  plan: z.strictObject({ activities: z.array(z.strictObject({ title: text, weeks: z.array(z.int().min(1).max(12)).min(1) })), approved }).nullable().default(null),
+  events: z.array(z.strictObject({ id, title: text, start: z.iso.date(), end: z.iso.date().nullable().default(null), village: z.enum(VILLAGES).nullable().default(null), note: optional, sample: z.boolean(), approved })).default([]),
+  mascot: z.strictObject({ name: text, lines: z.array(text).min(1), approved }).nullable().default(null),
 })
 
 const registerSchema = z.strictObject({
@@ -99,6 +105,13 @@ type Register = z.infer<typeof registerSchema>
 
 // NIM UGM, nomor telepon Indonesia, alamat surel.
 export const PERSONAL_DATA = /\b\d{2}\/\d{6}\/[A-Z]{2,3}\/\d{5}\b|(?:\+62|\b62|\b0)8\d[\d\s.-]{6,}\d|[\w.+-]+@[\w-]+\.\w+/
+
+const SOCIAL_FORM: Record<(typeof SOCIALS)[number], RegExp> = {
+  instagram: /^https:\/\/www\.instagram\.com\/[\w.]+$/,
+  tiktok: /^https:\/\/www\.tiktok\.com\/@[\w.]+$/,
+  surel: /^[\w.+-]+@[\w-]+(\.\w+)+$/,
+  telepon: /^\+62[\d -]{8,}\d$/,
+}
 
 const ORDER: Status[] = ['usulan', 'terjadwal', 'berlangsung', 'selesai']
 const isNextStatus = (from: Status, to: Status) =>
@@ -133,14 +146,14 @@ export function validateContent(raw: unknown, rawRegister: unknown): { data: Con
   const mediaIds = ids('media', data.media.map((m) => m.id))
   const pairs = ids('implementations', data.implementations.map((i) => `${i.programId}/${i.village}`))
   ids('partners', data.partners.map((p) => p.id))
-  ids('supports', data.supports.map((s) => s.id))
+  for (const key of ['supports', 'socials', 'events'] as const) ids(key, data[key].map((r) => r.id))
 
   const checkUrl = (ref: string, url: string) => {
     const parsedUrl = URL.canParse(url) ? new URL(url) : null
     if (parsedUrl?.protocol !== 'https:') errors.push(`${ref}: harus URL HTTPS`)
     else if (!register.allowedOrigins.includes(parsedUrl.origin)) errors.push(`${ref}: asal ${parsedUrl.origin} tidak ada di daftar asal yang disetujui`)
   }
-  const checkApproval = (ref: string, record: { approved: boolean }) => {
+  const checkApproval = (ref: string, record: { approved: boolean; [column: string]: unknown }) => {
     if (!record.approved) return
     if (!evidence.has(ref)) errors.push(`${ref}: disetujui tanpa bukti di register`)
     if (PERSONAL_DATA.test(JSON.stringify(record))) errors.push(`${ref}: teks memuat data pribadi (NIM, telepon atau surel)`)
@@ -155,6 +168,17 @@ export function validateContent(raw: unknown, rawRegister: unknown): { data: Con
     if (p.needsReview) held.push(`programs/${p.id}: ditahan sampai narasinya dikonfirmasi`)
   }
   for (const s of data.supports) checkApproval(`supports/${s.id}`, s)
+  for (const s of data.socials) {
+    // Nilainya memang kontak, jadi hanya bentuknya yang diperiksa. Persetujuannya tetap wajib.
+    checkApproval(`socials/${s.id}`, { label: s.label, approved: s.approved })
+    if (!SOCIAL_FORM[s.kind].test(s.value)) errors.push(`socials/${s.id}: bentuk ${s.kind} tidak dikenal`)
+  }
+  if (data.plan) checkApproval('plan', data.plan)
+  for (const e of data.events) {
+    checkApproval(`events/${e.id}`, e)
+    if (e.end && e.end < e.start) errors.push(`events/${e.id}: tanggal selesai mendahului tanggal mulai`)
+  }
+  if (data.mascot) checkApproval('mascot', data.mascot)
   for (const p of data.partners) {
     checkApproval(`partners/${p.id}`, p)
     if (p.logo) checkApproval(`partners/${p.id}/logo`, p.logo)
@@ -235,6 +259,7 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
       // Izin foto berdiri sendiri, juga di pratinjau.
       portrait: m.portrait?.approved ? `/media/anggota-${m.id}.webp` : null,
       role: m.role,
+      division: m.division,
     })),
     programs: programs.map((p) => ({
         id: p.id,
@@ -270,6 +295,8 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
       alt: m.alt,
       caption: m.caption,
       date: m.date,
+      until: m.until,
+      ratio: m.ratio,
       credit: m.credit,
       category: m.category,
       village: m.village,
@@ -280,5 +307,17 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
       .filter((p) => p.confirmed)
       .map((p) => ({ id: p.id, name: p.name, logo: p.logo?.approved ? `/media/mitra-${p.id}.webp` : null, url: p.url })),
     supports: visible(data.supports).map((s) => ({ id: s.id, name: s.name, brief: s.brief })),
+    socials: visible(data.socials).map((s) => ({
+      id: s.id,
+      kind: s.kind,
+      label: s.label,
+      value: s.value,
+      href: s.kind === 'surel' ? `mailto:${s.value}` : s.kind === 'telepon' ? `tel:${s.value.replace(/[ -]/g, '')}` : s.value,
+    })),
+    events: visible(data.events)
+      .map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end ?? e.start, village: e.village, note: e.note, sample: e.sample }))
+      .sort((a, b) => a.start.localeCompare(b.start)),
+    plan: data.plan && (preview || data.plan.approved) ? data.plan.activities : [],
+    mascot: data.mascot && (preview || data.mascot.approved) ? { name: data.mascot.name, lines: data.mascot.lines } : null,
   }
 }

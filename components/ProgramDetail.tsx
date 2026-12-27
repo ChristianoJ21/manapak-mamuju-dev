@@ -1,6 +1,6 @@
 // Isi rincian program, dipakai panel dan halaman mandiri. Hanya memakai data desa yang dipilih.
 import { VILLAGES, type Implementation, type Outcome, type Program, type PublicContent } from '@/lib/content/public.ts'
-import { date, number, programHref } from '@/lib/teks.ts'
+import { date, number, programHref, span } from '@/lib/teks.ts'
 import { Photo } from './Foto'
 import { StatusTag } from './Status'
 
@@ -124,7 +124,7 @@ function VillageRecord({ program, record, content }: { program: Program; record:
                 <figure>
                   {m.kind === 'foto' ? <Photo src={m.src} alt={m.alt} /> : <video src={m.src} controls preload="none" aria-label={m.alt} />}
                   <figcaption>
-                    {m.caption} {date(m.date)}. {m.credit}
+                    {m.caption} {span(m.date, m.until)}. {m.credit}
                   </figcaption>
                 </figure>
               </li>

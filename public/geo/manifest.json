@@ -46,6 +46,32 @@
   },
   "lapisan": [
     {
+      "id": "citra",
+      "jenis": "citra satelit",
+      "desa": null,
+      "lod": null,
+      "file": "/geo/citra.webp",
+      "bytes": 281614,
+      "segitiga": null,
+      "kompresi": "WebP",
+      "bbox": [
+        118.73611,
+        -2.74438,
+        118.86377,
+        -2.60584
+      ],
+      "asal": [
+        {
+          "sumber": "Contains modified Copernicus Sentinel data 2026. Citra Sentinel-2 L2A diambil 2026-08-11.",
+          "lisensi": "Data Sentinel Copernicus, bebas pakai dengan atribusi",
+          "tahun": "2026-08-11",
+          "resolusi": "±10 m",
+          "datum": "WGS84"
+        }
+      ],
+      "kosong": "Diterangkan dan warnanya disesuaikan untuk layar. Benda di bawah 10 m tidak terbaca."
+    },
+    {
       "id": "horizon",
       "jenis": "medan",
       "desa": null,
@@ -103,7 +129,7 @@
       "desa": null,
       "lod": null,
       "file": "/geo/peta.webp",
-      "bytes": 38572,
+      "bytes": 65340,
       "segitiga": null,
       "kompresi": "WebP",
       "bbox": [
@@ -114,18 +140,11 @@
       ],
       "asal": [
         {
-          "sumber": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-          "lisensi": "CC BY 4.0",
-          "tahun": "2021",
+          "sumber": "Contains modified Copernicus Sentinel data 2026. Citra Sentinel-2 L2A diambil 2026-08-11.",
+          "lisensi": "Data Sentinel Copernicus, bebas pakai dengan atribusi",
+          "tahun": "2026-08-11",
           "resolusi": "±10 m",
           "datum": "WGS84"
-        },
-        {
-          "sumber": "Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
-          "lisensi": "Copernicus DEM GLO-30 Public (bebas pakai dengan atribusi)",
-          "tahun": "akuisisi 2010–2015",
-          "resolusi": "±30 m",
-          "datum": "WGS84, tinggi EGM2008"
         },
         {
           "sumber": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
@@ -136,6 +155,32 @@
         }
       ],
       "kosong": "Batas desa tidak digambar karena belum ditinjau."
+    },
+    {
+      "id": "sumare-atap",
+      "jenis": "bangunan",
+      "desa": "Sumare",
+      "lod": null,
+      "file": "/geo/sumare-atap.svg",
+      "bytes": 28799,
+      "segitiga": null,
+      "kompresi": "SVG",
+      "bbox": [
+        118.736,
+        -2.66571,
+        118.86377,
+        -2.60584
+      ],
+      "asal": [
+        {
+          "sumber": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+          "lisensi": "ODbL 1.0",
+          "tahun": "2026-12-26",
+          "resolusi": "digitasi relawan, tidak seragam",
+          "datum": "WGS84"
+        }
+      ],
+      "kosong": "Tapak bangunan tanpa nama atau pemilik."
     },
     {
       "id": "sumare-bangunan",
@@ -164,6 +209,32 @@
       "kosong": "Letak, arah dan ukuran tapak dari OSM. Bentuk atap, tinggi dan warna ilustratif karena pustaka rumah dari survei belum ada."
     },
     {
+      "id": "sumare-citra",
+      "jenis": "citra satelit",
+      "desa": "Sumare",
+      "lod": null,
+      "file": "/geo/sumare-citra.webp",
+      "bytes": 41720,
+      "segitiga": null,
+      "kompresi": "WebP",
+      "bbox": [
+        118.736,
+        -2.66571,
+        118.86377,
+        -2.60584
+      ],
+      "asal": [
+        {
+          "sumber": "Contains modified Copernicus Sentinel data 2026. Citra Sentinel-2 L2A diambil 2026-08-11.",
+          "lisensi": "Data Sentinel Copernicus, bebas pakai dengan atribusi",
+          "tahun": "2026-08-11",
+          "resolusi": "±10 m",
+          "datum": "WGS84"
+        }
+      ],
+      "kosong": "Diterangkan dan warnanya disesuaikan untuk layar. Benda di bawah 10 m tidak terbaca."
+    },
+    {
       "id": "sumare-jalan",
       "jenis": "jalan",
       "desa": "Sumare",
@@ -188,6 +259,58 @@
         }
       ],
       "kosong": "Lebar jalan memakai kelas OSM, bukan pengukuran. Jalan setapak tidak digambar."
+    },
+    {
+      "id": "sumare-jaringan",
+      "jenis": "jalan",
+      "desa": "Sumare",
+      "lod": null,
+      "file": "/geo/sumare-jaringan.svg",
+      "bytes": 10088,
+      "segitiga": null,
+      "kompresi": "SVG",
+      "bbox": [
+        118.736,
+        -2.66571,
+        118.86377,
+        -2.60584
+      ],
+      "asal": [
+        {
+          "sumber": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+          "lisensi": "ODbL 1.0",
+          "tahun": "2026-12-26",
+          "resolusi": "digitasi relawan, tidak seragam",
+          "datum": "WGS84"
+        }
+      ],
+      "kosong": "Lebar garis bukan lebar jalan."
+    },
+    {
+      "id": "sumare-kontur",
+      "jenis": "kontur",
+      "desa": "Sumare",
+      "lod": null,
+      "file": "/geo/sumare-kontur.svg",
+      "bytes": 32947,
+      "segitiga": null,
+      "kompresi": "SVG",
+      "bbox": [
+        118.736,
+        -2.66571,
+        118.86377,
+        -2.60584
+      ],
+      "asal": [
+        {
+          "sumber": "Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+          "lisensi": "Copernicus DEM GLO-30 Public (bebas pakai dengan atribusi)",
+          "tahun": "akuisisi 2010–2015",
+          "resolusi": "±30 m",
+          "datum": "WGS84, tinggi EGM2008"
+        }
+      ],
+      "kosong": "Garis tiap 25 m dari model permukaan, tajuk pohon ikut terukur."
     },
     {
       "id": "sumare-medan-0",
@@ -261,7 +384,7 @@
       "desa": "Sumare",
       "lod": null,
       "file": "/geo/sumare-vegetasi.glb",
-      "bytes": 257932,
+      "bytes": 261336,
       "segitiga": 214422,
       "kompresi": "EXT_meshopt_compression",
       "bbox": [
@@ -277,9 +400,42 @@
           "tahun": "2021",
           "resolusi": "±10 m",
           "datum": "WGS84"
+        },
+        {
+          "sumber": "Contains modified Copernicus Sentinel data 2026. Citra Sentinel-2 L2A diambil 2026-08-11.",
+          "lisensi": "Data Sentinel Copernicus, bebas pakai dengan atribusi",
+          "tahun": "2026-08-11",
+          "resolusi": "±10 m",
+          "datum": "WGS84"
         }
       ],
       "kosong": "Hanya kelas pohon. Jenis, jumlah dan letak tiap pohon ilustratif."
+    },
+    {
+      "id": "tapandullu-atap",
+      "jenis": "bangunan",
+      "desa": "Tapandullu",
+      "lod": null,
+      "file": "/geo/tapandullu-atap.svg",
+      "bytes": 13631,
+      "segitiga": null,
+      "kompresi": "SVG",
+      "bbox": [
+        118.73611,
+        -2.74438,
+        118.86386,
+        -2.66552
+      ],
+      "asal": [
+        {
+          "sumber": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+          "lisensi": "ODbL 1.0",
+          "tahun": "2026-12-26",
+          "resolusi": "digitasi relawan, tidak seragam",
+          "datum": "WGS84"
+        }
+      ],
+      "kosong": "Tapak bangunan tanpa nama atau pemilik."
     },
     {
       "id": "tapandullu-bangunan",
@@ -308,6 +464,32 @@
       "kosong": "Letak, arah dan ukuran tapak dari OSM. Bentuk atap, tinggi dan warna ilustratif karena pustaka rumah dari survei belum ada."
     },
     {
+      "id": "tapandullu-citra",
+      "jenis": "citra satelit",
+      "desa": "Tapandullu",
+      "lod": null,
+      "file": "/geo/tapandullu-citra.webp",
+      "bytes": 39298,
+      "segitiga": null,
+      "kompresi": "WebP",
+      "bbox": [
+        118.73611,
+        -2.74438,
+        118.86386,
+        -2.66552
+      ],
+      "asal": [
+        {
+          "sumber": "Contains modified Copernicus Sentinel data 2026. Citra Sentinel-2 L2A diambil 2026-08-11.",
+          "lisensi": "Data Sentinel Copernicus, bebas pakai dengan atribusi",
+          "tahun": "2026-08-11",
+          "resolusi": "±10 m",
+          "datum": "WGS84"
+        }
+      ],
+      "kosong": "Diterangkan dan warnanya disesuaikan untuk layar. Benda di bawah 10 m tidak terbaca."
+    },
+    {
       "id": "tapandullu-jalan",
       "jenis": "jalan",
       "desa": "Tapandullu",
@@ -332,6 +514,58 @@
         }
       ],
       "kosong": "Lebar jalan memakai kelas OSM, bukan pengukuran. Jalan setapak tidak digambar."
+    },
+    {
+      "id": "tapandullu-jaringan",
+      "jenis": "jalan",
+      "desa": "Tapandullu",
+      "lod": null,
+      "file": "/geo/tapandullu-jaringan.svg",
+      "bytes": 7588,
+      "segitiga": null,
+      "kompresi": "SVG",
+      "bbox": [
+        118.73611,
+        -2.74438,
+        118.86386,
+        -2.66552
+      ],
+      "asal": [
+        {
+          "sumber": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+          "lisensi": "ODbL 1.0",
+          "tahun": "2026-12-26",
+          "resolusi": "digitasi relawan, tidak seragam",
+          "datum": "WGS84"
+        }
+      ],
+      "kosong": "Lebar garis bukan lebar jalan."
+    },
+    {
+      "id": "tapandullu-kontur",
+      "jenis": "kontur",
+      "desa": "Tapandullu",
+      "lod": null,
+      "file": "/geo/tapandullu-kontur.svg",
+      "bytes": 38613,
+      "segitiga": null,
+      "kompresi": "SVG",
+      "bbox": [
+        118.73611,
+        -2.74438,
+        118.86386,
+        -2.66552
+      ],
+      "asal": [
+        {
+          "sumber": "Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+          "lisensi": "Copernicus DEM GLO-30 Public (bebas pakai dengan atribusi)",
+          "tahun": "akuisisi 2010–2015",
+          "resolusi": "±30 m",
+          "datum": "WGS84, tinggi EGM2008"
+        }
+      ],
+      "kosong": "Garis tiap 25 m dari model permukaan, tajuk pohon ikut terukur."
     },
     {
       "id": "tapandullu-medan-0",
@@ -405,7 +639,7 @@
       "desa": "Tapandullu",
       "lod": null,
       "file": "/geo/tapandullu-vegetasi.glb",
-      "bytes": 262348,
+      "bytes": 265244,
       "segitiga": 214596,
       "kompresi": "EXT_meshopt_compression",
       "bbox": [
@@ -421,42 +655,16 @@
           "tahun": "2021",
           "resolusi": "±10 m",
           "datum": "WGS84"
+        },
+        {
+          "sumber": "Contains modified Copernicus Sentinel data 2026. Citra Sentinel-2 L2A diambil 2026-08-11.",
+          "lisensi": "Data Sentinel Copernicus, bebas pakai dengan atribusi",
+          "tahun": "2026-08-11",
+          "resolusi": "±10 m",
+          "datum": "WGS84"
         }
       ],
       "kosong": "Hanya kelas pohon. Jenis, jumlah dan letak tiap pohon ilustratif."
-    },
-    {
-      "id": "tutupan",
-      "jenis": "warna",
-      "desa": null,
-      "lod": null,
-      "file": "/geo/tutupan.webp",
-      "bytes": 79570,
-      "segitiga": null,
-      "kompresi": "WebP",
-      "bbox": [
-        118.73611,
-        -2.74438,
-        118.86377,
-        -2.60584
-      ],
-      "asal": [
-        {
-          "sumber": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-          "lisensi": "CC BY 4.0",
-          "tahun": "2021",
-          "resolusi": "±10 m",
-          "datum": "WGS84"
-        },
-        {
-          "sumber": "Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
-          "lisensi": "Copernicus DEM GLO-30 Public (bebas pakai dengan atribusi)",
-          "tahun": "akuisisi 2010–2015",
-          "resolusi": "±30 m",
-          "datum": "WGS84, tinggi EGM2008"
-        }
-      ],
-      "kosong": "Pewarnaan ilustratif dari kelas tutupan lahan."
     }
   ]
 }

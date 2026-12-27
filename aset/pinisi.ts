@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { MeshBVH } from 'three-mesh-bvh'
 import { writeGlb, type Part } from '../geo/glb.ts'
-import { random } from '../geo/medan.ts'
+import { occlude } from './bayang.ts'
 import { canvas, wood } from './tekstur.ts'
 
 type P = [number, number, number]
@@ -274,28 +274,6 @@ box([0.6, 0.03, 0.44], [table[0] - 0.05, table[1] + 0.875, table[2]], CREAM, gro
 box([0.34, 0.006, 0.2], [table[0] - 0.05, table[1] + 0.914, table[2]], CREAM, groups.meja, [0, 0.22, 0])
 box([0.05, 0.056, 0.47], [table[0] + 0.2, table[1] + 0.886, table[2] - 0.055], YELLOW, groups.meja, [0, 0.22, 0])
 
-/** Bayangan kontak: 40 sinar per titik, disimpan di warna titik supaya gratis saat dijalankan. */
-function occlude(list: Geo[], bvh: MeshBVH, floor: number) {
-  const r = random(3)
-  const rays = Array.from({ length: 40 }, () => { const [a, k] = [r() * Math.PI * 2, r()]; return new THREE.Vector3(Math.cos(a) * Math.sqrt(k), Math.sqrt(1 - k), Math.sin(a) * Math.sqrt(k)) })
-  const [ray, q, up] = [new THREE.Ray(), new THREE.Quaternion(), new THREE.Vector3(0, 1, 0)]
-  for (const g of list) {
-    const [p, n, c] = [g.attributes.position, g.attributes.normal, g.attributes.color]
-    for (let i = 0; i < p.count; i++) {
-      const normal = new THREE.Vector3().fromBufferAttribute(n, i)
-      q.setFromUnitVectors(up, normal)
-      ray.origin.fromBufferAttribute(p, i).addScaledVector(normal, 0.04)
-      let hit = 0
-      for (const d of rays) {
-        ray.direction.copy(d).applyQuaternion(q)
-        const h = bvh.raycastFirst(ray, THREE.DoubleSide)
-        if (h && h.distance < 3.2) hit += 1 - h.distance / 3.2
-      }
-      const k = lerp(1, floor, Math.min(1, (hit / rays.length) * 1.5))
-      c.setXYZ(i, c.getX(i) * k, c.getY(i) * k, c.getZ(i) * k)
-    }
-  }
-}
 const plain = (g: Geo) => { const c = g.clone(); for (const name of Object.keys(c.attributes)) if (name !== 'position') c.deleteAttribute(name); return c }
 const solid = mergeGeometries([...groups.kayu, ...groups.layar].map(plain))
 occlude([...groups.kayu, ...groups.meja], new MeshBVH(mergeGeometries([...groups.kayu, ...groups.meja].map(plain))), 0.28)

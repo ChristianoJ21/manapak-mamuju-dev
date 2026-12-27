@@ -17,7 +17,7 @@ export const shipUniforms = {
   uJejak: { value: [new THREE.Vector2(0, 1), new THREE.Vector2(0, 1)] }, // panjang jejak, skala
 }
 
-export function createSea(rings: number, sides: number, coast: THREE.Texture) {
+export function createSea(rings: number, sides: number, coast: THREE.Texture, satellite: THREE.Texture) {
   const g = new THREE.BufferGeometry()
   const position = [0, 0, 0]
   const index: number[] = []
@@ -41,6 +41,7 @@ export function createSea(rings: number, sides: number, coast: THREE.Texture) {
       ...shipUniforms,
       uPusat: { value: new THREE.Vector2() },
       uPantai: { value: coast },
+      uCitra: { value: satellite },
       uWilayah: { value: new THREE.Vector4(WORLD.minX, WORLD.minZ, 1 / (WORLD.maxX - WORLD.minX), 1 / (WORLD.maxZ - WORLD.minZ)) },
     },
     vertexShader: /* glsl */ `
@@ -62,7 +63,7 @@ export function createSea(rings: number, sides: number, coast: THREE.Texture) {
       ${AIR}
       uniform vec3 uDalam, uDangkal;
       uniform float uTerang;
-      uniform sampler2D uPantai;
+      uniform sampler2D uPantai, uCitra;
       uniform vec4 uWilayah;
       uniform vec4 uKapal[2];
       uniform vec2 uJejak[2];
@@ -102,6 +103,7 @@ export function createSea(rings: number, sides: number, coast: THREE.Texture) {
         vec2 uv = vec2((vDatar.x - uWilayah.x) * uWilayah.z, 1. - (vDatar.y - uWilayah.y) * uWilayah.w);
         // Diambil di luar cabang supaya turunan teksturnya utuh di tepi petak.
         float contoh = texture2D(uPantai, uv).r;
+        vec3 citra = texture2D(uCitra, uv).rgb;
         vec2 dalamPetak = smoothstep(vec2(0.), vec2(.012), uv) * smoothstep(vec2(1.), vec2(.988), uv);
         float dalam = mix(1., contoh, dalamPetak.x * dalamPetak.y);
         float pantai = dalam * dalam * 900.;
@@ -110,6 +112,9 @@ export function createSea(rings: number, sides: number, coast: THREE.Texture) {
         vec3 badan = mix(uDalam, uDangkal, clamp(dangkal + (r4.z - .5) * .12, 0., 1.));
         // Makin jauh dari pantai makin dalam dan gelap.
         badan *= uTerang * mix(1., .62, smoothstep(.35, 1., dalam)) * (1. + .16 * (r3.z - .5) + .16 * (r4.w - .5));
+        // Terumbu dan gosong pasir yang sebenarnya, dibaca dari citra.
+        float terumbu = smoothstep(.035, .2, citra.g) * dalamPetak.x * dalamPetak.y * smoothstep(1., .82, dalam);
+        badan = mix(badan, (citra * vec3(.62, .95, .95) + uDangkal * .16) * uTerang, terumbu * .8);
         badan += uDangkal * uTerang * clamp(tinggi * .32, 0., .3) * exp(-d / 500.);
 
         float muka = max(dot(n, v), 0.);
@@ -156,10 +161,14 @@ export function createSky() {
         void main() {
           vec3 d = normalize(vArah);
           vec3 c = langit(d);
-          vec2 q = d.xz / (max(d.y, 0.) + .16);
-          float awan = texture2D(uDerau, q * .07 + uWaktu * .0004).z * .62 + texture2D(uDerau, q.yx * .19 - uWaktu * .0005).w * .38;
-          awan = smoothstep(.5, .78, awan) * smoothstep(.015, .2, d.y);
-          c = mix(c, mix(uKaki, vec3(1.), .35) * mix(vec3(1.), uCahaya, .35), awan * .42);
+          // Gumpalan awan dengan sisi terang menghadap matahari dan dasar kelabu.
+          vec2 q = d.xz / (max(d.y, 0.) + .22) + uWaktu * .0009;
+          vec2 arah = normalize(uArah.xz + 1e-4) * .035;
+          float tebal = texture2D(uDerau, q * .055).z * .56 + texture2D(uDerau, q.yx * .16).w * .28 + texture2D(uDerau, q * .47).z * .16;
+          float sisi = texture2D(uDerau, (q + arah) * .055).z * .56 + texture2D(uDerau, (q + arah).yx * .16).w * .28 + texture2D(uDerau, (q + arah) * .47).z * .16;
+          float awan = smoothstep(.49, .61, tebal) * smoothstep(.02, .16, d.y);
+          vec3 kapas = mix(uKaki, vec3(1.), .55) * mix(vec3(1.), uCahaya, .4) * clamp(.93 + (tebal - sisi) * 3.2 - smoothstep(.6, .85, tebal) * .16, .6, 1.12);
+          c = mix(c, kapas, awan * .72);
           float m = max(dot(d, uArah), 0.);
           c += uCahaya * (pow(m, 26.) * .12 + pow(m, 260.) * .3 + smoothstep(.99984, .99991, m) * vec3(2.2, 1.9, 1.35));
           c = mix(c, langit(vec3(d.x, 0., d.z)), uTabir);

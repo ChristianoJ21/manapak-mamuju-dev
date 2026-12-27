@@ -223,7 +223,8 @@ export async function buildVillage(desa: Village) {
   // Vegetasi: hanya di kelas pohon, tidak di jalan, bangunan dan laut.
   const clear = (list: [number, number, number][], x: number, z: number, gap: number) => list.every(([a, b, r]) => (a - x) ** 2 + (b - z) ** 2 > (r + gap) ** 2)
   const trees: { kind: 'kelapa' | 'tajuk'; at: [number, number, number]; size: number[]; turn: number; tone: [number, number, number] }[] = []
-  const greens = ['#4f7f4a', '#5d8c4f', '#3f7048', '#6f9a56', '#47764f'].map(linear)
+  const { tone: photo } = await import('./citra.ts')
+  const toLinear = (v: number) => (v <= 10.3 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4)
   const candidates: [number, number][] = []
   const reach = 1700
   for (let x = cx - reach; x < cx + reach; x += 11) for (let z = cz - reach; z < cz + reach; z += 11) candidates.push([x + (rand() - 0.5) * 9, z + (rand() - 0.5) * 9])
@@ -242,8 +243,9 @@ export async function buildVillage(desa: Village) {
     const y = height(x, z)
     const kind = shore < 380 && y < 38 && rand() < 0.5 ? 'kelapa' : 'tajuk'
     const grow = 1 + d / 2600
+    const shade = 0.8 + rand() * 0.5 // warna dari citra: tajuk tersinar lebih terang daripada rata-rata piksel
     const [wide, tall] = (kind === 'kelapa' ? [13, 13] : [16, 10.5]).map((v) => v * grow * (0.75 + rand() * 0.55))
-    trees.push({ kind, at: [x, y - 0.3, z], size: [wide, tall, wide], turn: rand() * Math.PI, tone: greens[Math.floor(rand() * greens.length)] })
+    trees.push({ kind, at: [x, y - 0.3, z], size: [wide, tall, wide], turn: rand() * Math.PI, tone: photo(x, z).map((v) => Math.min(1, toLinear(v) * shade)) as [number, number, number] })
   }
   // Empat gelombang acak: perangkat ringan menggambar gelombang pertama saja tanpa meninggalkan celah.
   // Di dalam gelombang, pohon diurutkan menurut letak supaya berkasnya kecil.

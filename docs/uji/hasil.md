@@ -1,6 +1,6 @@
 # Hasil uji
 
-26 Desember 2026, memakai data contoh.
+27 Desember 2026, memakai data contoh.
 
 - **Jalur ringan lulus** semua kasus AT01–AT10 yang bisa diuji otomatis.
 - **3D belum layak dinyatakan lulus.** Titik kendali lapangan (AT07) dan kinerja di ponsel (AT08) belum diuji. Sampai keduanya selesai, tim memutuskan apakah rilis pertama memakai 3D atau menahannya. Caranya ada di [README](../../README.md#menerbitkan-memulihkan-dan-menarik-izin).
@@ -16,8 +16,8 @@ Semua uji dijalankan pengembang di satu laptop: Apple M3 8 GB, macOS 26.6.2, Nod
 | AT01 | Lulus | Tanpa WebGL, Sumare bisa dibuka dari peta hanya dengan papan ketik. Judul dan profil desa tetap ada. Bila berkas 3D diblokir, kedua tombol utama tetap bekerja. | 3 peramban, 3D | [cerita](../../tests/e2e/cerita.spec.ts), [3d](../../tests/e2e/3d.spec.ts) |
 | AT02 | Lulus | 24 judul, 47 pasangan, 23 di Tapandullu, 24 di Sumare. P01 kosong di Tapandullu, lalu satu di Sumare setelah filter dihapus. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [program](../../tests/e2e/program.spec.ts) |
 | AT03 | Lulus | Hasil dan album fiktif P03 hanya muncul di Tapandullu. Panel dibuka dan ditutup tiga kali berturut-turut lewat Escape, Kembali dan tombol. Posisi, filter dan fokus kembali. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [program](../../tests/e2e/program.spec.ts) |
-| AT04 | Lulus | Pencarian menemukan M15. Jumlah anggota berubah 29 → 30 → 29 dan formasi mengikuti. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [tim-galeri](../../tests/e2e/tim-galeri.spec.ts) |
-| AT05 | Lulus | Galeri tanpa foto, dengan satu foto dan dengan dua desa. Geser tidak keluar dari filter. Escape mengembalikan fokus dan filter. | 3 peramban | [tim-galeri](../../tests/e2e/tim-galeri.spec.ts) |
+| AT04 | Lulus | Anggota dikelompokkan menurut divisi, profil menyebut desa penempatan. Jumlah 30, 2 dan nol diikuti formasi. Pencarian anggota dihapus atas permintaan tim. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [tim-galeri](../../tests/e2e/tim-galeri.spec.ts) |
+| AT05 | Lulus | Galeri tanpa foto, dengan satu foto dan dengan dua desa. Geser tidak keluar dari filter. Panggung foto bisa dipindah dengan tombol, dan tiap baris mosaik sama tinggi. Menyaring di mode 3D tidak merusak halaman. Escape mengembalikan fokus dan filter. | Unit, 3 peramban, 3D | [tim-galeri](../../tests/e2e/tim-galeri.spec.ts) |
 | AT06 | Lulus | Calon mitra dan proposal kosong tidak tertaut. “Ulangi perjalanan” memindahkan fokus ke judul dan mengosongkan filter. | Unit, 3 peramban | [content](../../tests/unit/content.spec.ts), [cerita](../../tests/e2e/cerita.spec.ts) |
 | AT07 | **Sebagian** | Sumbu dan proyeksi benar, galat balik di bawah 0,1 m. Muka air bertemu garis pantai. Kapal tidak melintasi darat, kamera tidak menembus medan, lintasan maju dan mundur sama. Penanda kedua desa utuh di delapan bentuk layar. Batas desa tidak digambar. **Kendali lapangan belum diuji.** | Unit, 3D | [geo](../../tests/unit/geo.spec.ts), [path](../../tests/unit/path.spec.ts), [3d](../../tests/e2e/3d.spec.ts) |
 | AT08 | **Sebagian** | Empat lebar layar, orientasi, kontras, ukuran sentuh, papan ketik, hemat data dan minim gerak. Transfer dan laju bingkai ada di bawah. **Belum di ponsel sungguhan.** | 3 peramban, 3D | [akses](../../tests/e2e/akses.spec.ts), [3d](../../tests/e2e/3d.spec.ts), [kinerja.json](kinerja.json) |
@@ -26,18 +26,20 @@ Semua uji dijalankan pengembang di satu laptop: Apple M3 8 GB, macOS 26.6.2, Nod
 
 ## Kinerja
 
-Tiga kali muat dengan cache kosong, layar 390×844, jaringan “Slow 4G” (1,47 Mbps, latensi 562,5 ms), prosesor diperlambat empat kali. Diukur pada build `76yZfpCNXgNcaqL_LO4hv`.
+Tiga kali muat dengan cache kosong, layar 390×844, jaringan “Slow 4G” (1,47 Mbps, latensi 562,5 ms), prosesor diperlambat empat kali. Diukur pada build publik.
 
 | Halaman | Transfer | LCP tiap percobaan | LCP median | CLS | Hasil |
 | --- | --- | --- | --- | --- | --- |
-| `/` | 671 KB | 1.660, 1.656, 1.644 ms | 1.656 ms | 0 | Lulus |
-| `/program/P01` | 228 KB | 1.488, 1.504, 1.504 ms | 1.504 ms | 0 | Lulus |
-| `/tim/M01` | 224 KB | 1.464, 1.464, 1.464 ms | 1.464 ms | 0 | Lulus |
+| `/` | 878 KB | 1.648, 1.648, 1.652 ms | 1.648 ms | 0 | Lulus |
+| `/program/P01` | 235 KB | 1.540, 1.536, 1.536 ms | 1.536 ms | 0 | Lulus |
+| `/tim/M01` | 226 KB | 1.556, 1.552, 1.548 ms | 1.552 ms | 0 | Lulus |
 
 | Lintasan 20 detik, beranda sampai Sumare | Median | 5% bingkai paling lambat | Mode di akhir |
 | --- | --- | --- | --- |
-| 390×844, kerapatan piksel 3, prosesor diperlambat 4 kali | 120 fps | 109 fps | 3D tetap aktif |
-| 1440×900, kerapatan piksel 2 | 120 fps | 110 fps | 3D tetap aktif |
+| 390×844, kerapatan piksel 3, prosesor diperlambat 4 kali | 119 fps | 60 fps | 3D tetap aktif |
+| 1440×900, kerapatan piksel 2 | 64 fps | 40 fps | 3D tetap aktif |
+
+Saat pengukuran ini laptop sedang dibebani proses sistem lain. Situs contoh yang tidak memuat galeri mendapat 61 fps pada layar yang sama. Pada pengukuran sebelumnya hari itu, layar lebar mencapai 119 fps.
 
 Batasnya 1,5 MB, 2,5 detik, CLS 0,1 dan 30 fps. Laju bingkai di atas memakai GPU laptop, jadi **tidak mewakili ponsel**. Perlambatan prosesor hanya meniru sebagian beban.
 
@@ -72,9 +74,8 @@ npm test
 npm run build:pratinjau && npm run ukur -- dist/pratinjau
 ```
 
-Hasil terakhir, dari klon baru repositori ini tanpa data tim:
+Hasil terakhir:
 
-- Jalur ringan: 237 lulus, 0 gagal, 8 dilewati. Yang dilewati adalah uji teks 200% di Firefox dan WebKit, karena setelan itu hanya bisa diatur lewat Chromium.
+- Jalur ringan: 216 lulus, 0 gagal, 8 dilewati. Yang dilewati adalah uji teks 200% di Firefox dan WebKit, karena setelan itu hanya bisa diatur lewat Chromium.
 - 3D: 18 dari 18 lulus.
-
-Bila `content/private/` tersedia, enam uji tambahan memeriksa data asli. Keenamnya juga lulus.
+- Unit: 51 dari 51 lulus. Enam di antaranya memeriksa data asli dan hanya berjalan bila `content/private/` tersedia.

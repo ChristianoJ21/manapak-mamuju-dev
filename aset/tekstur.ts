@@ -2,7 +2,7 @@
 import sharp from 'sharp'
 import { random } from '../geo/medan.ts'
 
-const N = 512
+const N = 1024
 const wrap = (v: number, n: number) => ((v % n) + n) % n
 
 /** Derau nilai berkala: nx × ny sel mengisi seluruh tekstur. */

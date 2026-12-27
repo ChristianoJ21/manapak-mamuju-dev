@@ -5,7 +5,7 @@ import manifest from '@/public/geo/manifest.json'
 
 const [W, H] = [WORLD.maxX - WORLD.minX, WORLD.maxZ - WORLD.minZ]
 const percent = (n: number) => `${(n * 100).toFixed(2)}%`
-const kind: Record<string, string> = { medan: 'Medan', 'garis pantai': 'Garis pantai', jalan: 'Jalan', bangunan: 'Bangunan', vegetasi: 'Vegetasi', 'tutupan lahan': 'Tutupan lahan', 'peta ringkas': 'Peta ringkas' }
+const kind: Record<string, string> = { medan: 'Medan', 'garis pantai': 'Garis pantai', jalan: 'Jalan', bangunan: 'Bangunan', vegetasi: 'Vegetasi', 'tutupan lahan': 'Tutupan lahan', 'peta ringkas': 'Peta ringkas', 'citra satelit': 'Citra satelit', kontur: 'Kontur' }
 
 const sources = () => {
   const list = new Map<string, { sumber: string; lisensi: string; tahun: string; resolusi: string; untuk: Set<string> }>()
@@ -24,7 +24,7 @@ export const MapCredit = () => (
     <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">
       OpenStreetMap contributors
     </a>
-    , Copernicus DEM, ESA WorldCover.
+    , Copernicus DEM, ESA WorldCover. Contains modified Copernicus Sentinel data 2026.
   </p>
 )
 

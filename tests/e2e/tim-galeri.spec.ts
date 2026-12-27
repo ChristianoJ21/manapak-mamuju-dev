@@ -2,36 +2,39 @@ import { expect, test } from '@playwright/test'
 import { url } from '../bahan.ts'
 import { ready } from './alat.ts'
 
-test('AT04 cari anggota, saring subunit dan klaster, wajah membuka profil', async ({ page }) => {
+test('AT04 tim dikelompokkan menurut peran, wajah membuka profil dengan desa penempatannya', async ({ page }) => {
   await page.goto(url('lengkap', '/#tim'))
   await ready(page)
   await expect(page.locator('.tokoh')).toHaveCount(29)
   await expect(page.locator('#tim a[href^="/tim/"]')).toHaveCount(0) // tanpa tabel nama di bawah formasi
-  await page.locator('#cari-anggota').fill('  ANGGOTA 15 ')
-  await page.locator('#tim-desa').selectOption('Tapandullu')
-  await expect(page.locator('.tokoh')).toHaveCount(1)
-  const cluster = await page.locator('#wajah-M15').getAttribute('data-klaster')
-  await page.locator('#tim-klaster').selectOption(cluster!)
-  await expect(page.locator('.tokoh')).toHaveCount(1)
+  await expect(page.locator('#tim').locator('input, select')).toHaveCount(0) // tanpa pencarian
+  await expect(page.locator('.rombongan h3')).toHaveText(['Kormanit', 'Kormater', 'DDD', 'Humas & IT', 'Kormasit', 'Anggota'])
+  await expect(page.locator('#tim')).not.toContainText(/kapal|subunit/i)
+  await expect(page.locator('[data-peran="Humas & IT"] #wajah-M15')).toHaveAccessibleName(/Humas.*penempatan Tapandullu/)
   await page.locator('#wajah-M15').focus()
   await page.keyboard.press('Enter')
   const panel = page.locator('dialog.panel')
   await expect(panel).toContainText('Anggota 15')
-  await expect(panel.locator('dt')).toHaveText(['Bidang', 'Klaster', 'Subunit', 'Program'])
+  await expect(panel.locator('dt')).toHaveText(['Peran', 'Penempatan', 'Bidang', 'Klaster', 'Program'])
+  await expect(panel.locator('dd').nth(1)).toHaveText('Desa Tapandullu')
   await expect(page).toHaveURL(url('lengkap', '/tim/M15'))
   await page.keyboard.press('Escape')
   await expect(page.locator('#wajah-M15')).toBeFocused()
-  await expect(page.locator('#cari-anggota')).toHaveValue('  ANGGOTA 15 ')
-  await page.locator('#tim-desa').selectOption('Sumare')
-  await expect(page.getByText('Tidak ada anggota yang cocok')).toBeVisible()
-  await page.locator('#tim').getByRole('button', { name: 'Hapus filter' }).click()
-  await expect(page.locator('.tokoh')).toHaveCount(29)
+})
+
+test('tokoh ilustrasi berganti kalimat saat diketuk, dan tidak ada sebelum disetujui', async ({ page }) => {
+  await page.goto(url('lengkap', '/#tim'))
+  await ready(page)
+  await expect(page.locator('.maskot-kata')).toHaveText('Halo, selamat datang di geladak!')
+  await page.getByRole('button', { name: /ganti gaya/ }).click()
+  await expect(page.locator('.maskot-kata')).toHaveText('Ketuk lagi, gayaku masih banyak.')
+  await page.goto(url('kosong', '/#tim'))
+  await expect(page.locator('.maskot')).toHaveCount(0)
 })
 
 test('AT04 formasi mengikuti jumlah data: 30, 2, lalu kosong, tanpa kotak pengisi', async ({ page }) => {
   await page.goto(url('tigapuluh', '/#tim'))
   await expect(page.locator('.tokoh')).toHaveCount(30)
-  await expect(page.locator('[data-desa="Sumare"] .tokoh')).toHaveCount(15)
   await page.goto(url('terbit', '/#tim'))
   await expect(page.locator('.tokoh')).toHaveCount(2)
   await expect(page.locator('#wajah-M15 img')).toHaveAttribute('src', '/media/anggota-M15.webp')
@@ -70,7 +73,7 @@ test('AT05 satu foto bersama: sampul memakai foto asli, album tanpa tombol geser
 test('AT05 dua desa: geser tidak keluar dari filter, Escape memulihkan fokus dan filter', async ({ page }) => {
   await page.goto(url('lengkap', '/#dokumentasi'))
   await ready(page)
-  await page.locator('#galeri-desa').selectOption('Sumare')
+  await page.getByRole('group', { name: 'Desa', exact: true }).getByRole('button', { name: 'Sumare' }).click()
   await expect(page.locator('.galeri [role="status"]')).toHaveText('2 dokumentasi')
   await page.locator('#foto-F03').click()
   const box = page.locator('dialog.lightbox')
@@ -84,8 +87,8 @@ test('AT05 dua desa: geser tidak keluar dari filter, Escape memulihkan fokus dan
   await page.keyboard.press('Escape')
   await expect(box).toBeHidden()
   await expect(page.locator('#foto-F03')).toBeFocused()
-  await expect(page.locator('#galeri-desa')).toHaveValue('Sumare')
-  await page.locator('#galeri-jenis').selectOption('video')
+  await expect(page.locator('.keping').getByRole('button', { name: 'Sumare' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('group', { name: 'Jenis' }).getByRole('button', { name: 'Video' }).click()
   await expect(page.locator('.galeri')).toContainText('Belum ada dokumentasi untuk pilihan ini.')
 })
 
@@ -97,8 +100,45 @@ test('AT05 foto rusak diganti teks, video tidak diputar otomatis', async ({ page
   await page.locator('.album-kecil').scrollIntoViewIfNeeded() // foto dimuat saat hampir terlihat
   await expect(page.locator('.album-kecil')).toContainText('Foto tidak dapat dimuat. Teks alternatif F02')
   await page.goto(url('lengkap', '/#dokumentasi'))
-  await page.locator('#galeri-jenis').selectOption('video')
+  await page.getByRole('group', { name: 'Jenis' }).getByRole('button', { name: 'Video' }).click()
   await page.locator('#foto-V01').click()
   await expect(page.locator('dialog.lightbox video')).toHaveJSProperty('autoplay', false)
   expect(video).toBe(0)
+})
+
+test('panggung foto: tombol memindah foto, ketuk membuka, mosaik penuh dan bisa dibentangkan', async ({ page }) => {
+  await page.goto(url('tigapuluh', '/#dokumentasi'))
+  await ready(page)
+  const stage = page.getByRole('group', { name: 'Foto pilihan' })
+  await stage.scrollIntoViewIfNeeded()
+  await expect(stage.locator('li')).toHaveCount(10)
+  await stage.getByRole('button', { name: 'Foto berikutnya' }).click()
+  await expect(stage.locator('.sorot-alat')).toContainText('3 / 10')
+  await expect(stage.locator('.sorot-kata')).toContainText('Keterangan foto G03.')
+  await expect(stage.locator('#sorot-G03')).toBeInViewport({ ratio: 0.9 })
+  await stage.locator('#sorot-G03').click()
+  await expect(page.locator('dialog.lightbox img')).toHaveAttribute('alt', 'Teks alternatif G03')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#sorot-G03')).toBeFocused()
+
+  const tiles = page.locator('.galeri-isi li')
+  await expect(tiles).toHaveCount(12)
+  // Satu baris sama tinggi, dan tepi kanannya rata.
+  const rows = await tiles.evaluateAll((all) => {
+    const by = new Map<number, DOMRect[]>()
+    for (const li of all) {
+      const box = li.getBoundingClientRect()
+      by.set(Math.round(box.top), [...(by.get(Math.round(box.top)) ?? []), box])
+    }
+    return [...by.values()].map((row) => ({ right: Math.max(...row.map((b) => b.right)), spread: Math.max(...row.map((b) => b.height)) - Math.min(...row.map((b) => b.height)) }))
+  })
+  for (const row of rows) {
+    expect(row.spread).toBeLessThan(1.5)
+    expect(Math.abs(row.right - rows[0].right)).toBeLessThan(2)
+  }
+  const more = page.getByRole('button', { name: 'Tampilkan semua 14 dokumentasi' })
+  await more.focus()
+  await page.keyboard.press('Enter')
+  await expect(tiles).toHaveCount(14)
+  await expect(page.getByRole('button', { name: 'Tampilkan lebih sedikit' })).toBeFocused()
 })

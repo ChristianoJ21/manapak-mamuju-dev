@@ -1,8 +1,9 @@
 // Mengunduh potongan data terbuka ke geo/sumber. Jalankan: npm run geo:unduh
 import { fromUrl } from 'geotiff'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
-import { BBOX } from './konfigurasi.ts'
+import sharp from 'sharp'
+import { BBOX, ORIGIN, WORLD } from './konfigurasi.ts'
 
 const RASTERS = {
   dem: 'https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_E118_00_DEM/Copernicus_DSM_COG_10_S03_00_E118_00_DEM.tif',
@@ -65,6 +66,26 @@ async function horizon() {
   return { width: to - from, height: n, lon0: 118 + from / n, lat0: -2, dLon: 1 / n, dLat: -1 / n }
 }
 
-const [dem, tutupan, vector, jauh] = await Promise.all([raster('dem'), raster('tutupan'), osm(), horizon()])
-writeFileSync('geo/sumber/sumber.json', JSON.stringify({ diunduh: new Date().toISOString().slice(0, 10), dem, tutupan, osm: vector, horizon: jauh }, null, 2) + '\n')
-console.log(dem, tutupan, vector, jauh)
+/** Citra Sentinel-2 warna asli, adegan tanpa awan. Tautannya ditandatangani anonim oleh Planetary Computer. */
+const SCENE = 'S2C_MSIL2A_20260811T020651_R103_T50MPC_20260811T061217'
+async function imagery() {
+  const json = async (url: string) => (await fetch(`https://planetarycomputer.microsoft.com/api/${url}`)).json() as any
+  const [item, { token }] = await Promise.all([json(`stac/v1/collections/sentinel-2-l2a/items/${SCENE}`), json('sas/v1/token/sentinel-2-l2a')])
+  const image = await (await fromUrl(`${item.assets.visual.href}?${token}`)).getImage()
+  const [ox, oy] = image.getOrigin() // petak 50MPC memakai EPSG:32750, sama dengan dunia situs
+  const window = [ORIGIN.E0 + WORLD.minX - ox, oy - (ORIGIN.N0 - WORLD.minZ), ORIGIN.E0 + WORLD.maxX - ox, oy - (ORIGIN.N0 - WORLD.maxZ)].map((v) => Math.round(v / 10))
+  const data = (await image.readRasters({ window, interleave: true })) as unknown as Uint8Array
+  const [width, height] = [window[2] - window[0], window[3] - window[1]]
+  await sharp(data, { raw: { width, height, channels: 3 } }).webp({ quality: 92 }).toFile('geo/sumber/citra.webp')
+  return { url: `https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/${SCENE}`, tanggal: item.properties.datetime.slice(0, 10), width, height }
+}
+
+const only = process.argv[2] // `citra` memperbarui citra saja, lapisan lain tetap
+if (only === 'citra') {
+  const now = JSON.parse(readFileSync('geo/sumber/sumber.json', 'utf8'))
+  writeFileSync('geo/sumber/sumber.json', JSON.stringify({ ...now, citra: await imagery() }, null, 2) + '\n')
+  process.exit()
+}
+const [dem, tutupan, vector, jauh, citra] = await Promise.all([raster('dem'), raster('tutupan'), osm(), horizon(), imagery()])
+writeFileSync('geo/sumber/sumber.json', JSON.stringify({ diunduh: new Date().toISOString().slice(0, 10), dem, tutupan, osm: vector, horizon: jauh, citra }, null, 2) + '\n')
+console.log(dem, tutupan, vector, jauh, citra)
