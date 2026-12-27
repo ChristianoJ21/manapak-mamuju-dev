@@ -1,5 +1,5 @@
 import type { PublicContent } from '@/lib/content/public.ts'
-import { CloseMenu, RendererToggle } from './Kendali'
+import { CloseMenu } from './Kendali'
 
 const LINKS = [
   ['tentang', '/#tentang', 'Tentang'],
@@ -22,7 +22,9 @@ export function Header({ content }: { content: PublicContent }) {
       {content.mode === 'pratinjau' && <p className="pratinjau">Pratinjau • usulan</p>}
       <button type="button" className="tombol-menu" popoverTarget="menu">
         Menu
+        <span aria-hidden />
       </button>
+      <span className="haluan" aria-hidden />
       <CloseMenu>
         <ul>
           {LINKS.map(([id, href, label]) => (
@@ -38,7 +40,6 @@ export function Header({ content }: { content: PublicContent }) {
             </li>
           )}
         </ul>
-        <RendererToggle />
       </CloseMenu>
     </header>
   )

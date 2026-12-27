@@ -1267,15 +1267,6 @@
       "approved": false
     }
   ],
-  "mascot": {
-    "name": "Tokoh Contoh",
-    "lines": [
-      "Halo, selamat datang di geladak!",
-      "Ketuk lagi, gayaku masih banyak.",
-      "Siap berlayar?"
-    ],
-    "approved": false
-  },
   "plan": {
     "activities": [
       {

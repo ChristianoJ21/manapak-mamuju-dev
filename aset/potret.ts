@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import sharp from 'sharp'
 
 /** [berkas, tokoh, putaran dalam derajat]. 180 berarti terlihat dari belakang. */
-const SHOTS: [file: string, name: string, turn: number][] = [['orang-kamera', 'kamera', 205], ['orang-gaya', 'gaya', -14]]
+const SHOTS: [file: string, name: string, turn: number][] = [['orang-kamera', 'kamera', 205]]
 const HOST = 'http://potret.local'
 const PAGE = `<!doctype html><canvas></canvas><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module">

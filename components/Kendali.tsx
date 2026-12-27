@@ -7,18 +7,19 @@ export function RendererToggle() {
   const { renderer, canUse3D } = useRendererStatus()
   usePreference()
   const light = renderer === 'ringan'
-  if (light && !canUse3D) return <span className="tampilan tampilan--tetap">Mode ringan</span>
+  if (!canUse3D) return null
   return (
-    <button type="button" className="tampilan" aria-pressed={light} onClick={() => setPreference(light ? 'penuh' : 'ringan')}>
-      Mode ringan
+    <button type="button" className="tombol-teks" onClick={() => setPreference(light ? 'penuh' : 'ringan')}>
+      {light ? 'Nyalakan animasi 3D' : 'Matikan animasi 3D'}
     </button>
   )
 }
 
 export function CloseMenu({ children }: { children: React.ReactNode }) {
-  // Di beranda penanda ini mengikuti bab; di katalog dan rinciannya selalu Program.
+  // Di beranda penanda ini mengikuti bab; di halaman lain mengikuti alamatnya.
   useEffect(() => {
-    if (location.pathname.startsWith('/program')) document.querySelector('[data-nav="program"]')?.setAttribute('aria-current', 'page')
+    const page = location.pathname.match(/^\/(program|kalender|tim)\b/)?.[1]
+    if (page) document.querySelector(`[data-nav="${page}"]`)?.setAttribute('aria-current', 'page')
   }, [])
   return (
     <nav id="menu" popover="auto" aria-label="Utama" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.matches(':popover-open') && e.currentTarget.hidePopover()}>

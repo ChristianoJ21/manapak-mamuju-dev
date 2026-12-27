@@ -91,7 +91,6 @@ const contentSchema = z.strictObject({
   socials: z.array(z.strictObject({ id, kind: z.enum(SOCIALS), label: text, value: text, approved })).default([]),
   plan: z.strictObject({ activities: z.array(z.strictObject({ title: text, weeks: z.array(z.int().min(1).max(12)).min(1) })), approved }).nullable().default(null),
   events: z.array(z.strictObject({ id, title: text, start: z.iso.date(), end: z.iso.date().nullable().default(null), village: z.enum(VILLAGES).nullable().default(null), note: optional, sample: z.boolean(), approved })).default([]),
-  mascot: z.strictObject({ name: text, lines: z.array(text).min(1), approved }).nullable().default(null),
 })
 
 const registerSchema = z.strictObject({
@@ -178,7 +177,6 @@ export function validateContent(raw: unknown, rawRegister: unknown): { data: Con
     checkApproval(`events/${e.id}`, e)
     if (e.end && e.end < e.start) errors.push(`events/${e.id}: tanggal selesai mendahului tanggal mulai`)
   }
-  if (data.mascot) checkApproval('mascot', data.mascot)
   for (const p of data.partners) {
     checkApproval(`partners/${p.id}`, p)
     if (p.logo) checkApproval(`partners/${p.id}/logo`, p.logo)
@@ -318,6 +316,5 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
       .map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end ?? e.start, village: e.village, note: e.note, sample: e.sample }))
       .sort((a, b) => a.start.localeCompare(b.start)),
     plan: data.plan && (preview || data.plan.approved) ? data.plan.activities : [],
-    mascot: data.mascot && (preview || data.mascot.approved) ? { name: data.mascot.name, lines: data.mascot.lines } : null,
   }
 }

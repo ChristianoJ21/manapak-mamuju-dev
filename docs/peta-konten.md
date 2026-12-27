@@ -11,7 +11,7 @@ Persentase adalah letak bab di lintasan cerita. Teks tetap berada di `components
 | Peta | `/#peta` | 23–34% | Satu pesisir, dua desa | Pilih desa | Jumlah program per desa, `manifest.json` |
 | Tapandullu | `/#tapandullu` | 34–48% | Letak, gambaran, hal menarik, dan peta berlapis | Semua program Tapandullu | `PROFILE` di `components/Story.tsx` (monografi IPB 2022), `public/geo/tapandullu-*`, `media` desa itu |
 | Sumare | `/#sumare` | 48–62% | Letak, gambaran, hal menarik, dan peta berlapis | Semua program Sumare | `PROFILE` di `components/Story.tsx` (monografi IPB 2022), `public/geo/sumare-*`, `media` desa itu |
-| Tim | `/#tim` | 62–78% | Kelompok menurut divisi | Buka anggota | `members`, `mascot` |
+| Tim | `/#tim` | 62–78% | Kelompok menurut divisi | Buka anggota | `members` |
 | Dokumentasi | `/#dokumentasi` | 78–89% | Catatan perjalanan | Buka foto, atau lihat rencana program | `media` |
 | Mitra | `/#mitra` | 89–96% | Mari bekerja sama | Unduh proposal, atau hubungi tim | `supports`, `partners`, `proposalUrl`, `contactUrl`, `socials` |
 | Senja | `/#senja` | 96–100% | Terima kasih | Ulangi perjalanan | Kredit peta, `contactUrl`, `socials` |

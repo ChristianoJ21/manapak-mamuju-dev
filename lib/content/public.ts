@@ -55,7 +55,6 @@ export type Social = { id: string; kind: (typeof SOCIALS)[number]; label: string
 export type Event = { id: string; title: string; start: string; end: string; village: Village | null; note: string | null; sample: boolean }
 /** Rencana per minggu dari proposal. `weeks` berisi nomor minggu, sebab tanggalnya belum ada. */
 export type Activity = { title: string; weeks: number[] }
-export type Mascot = { name: string; lines: string[] }
 export type PublicContent = {
   mode: Mode
   brand: string
@@ -71,7 +70,6 @@ export type PublicContent = {
   socials: Social[]
   events: Event[]
   plan: Activity[]
-  mascot: Mascot | null
 }
 
 export type ProgramFilters = { q: string; desa: Village | null; tema: Topic | null; klaster: Cluster | null; status: Status | null }

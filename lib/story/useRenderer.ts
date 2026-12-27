@@ -67,12 +67,12 @@ export function useRenderer() {
   const ready = useCallback(() => setRenderer((r) => (r === 'memuat' ? 'interaktif' : r)), [])
   const fail = useCallback(() => {
     setFailed(true)
-    setMessage('Adegan 3D tidak dapat ditampilkan. Semua isi tetap bisa dibuka lewat mode ringan.')
+    setMessage('Adegan 3D tidak dapat ditampilkan. Semua isi tetap bisa dibuka dengan gambar diam.')
   }, [])
   const slow = useCallback(() => {
     if (quality === 'tinggi') return setQuality('rendah')
     setFailed(true)
-    setMessage('Mode ringan dipakai supaya halaman tetap lancar di perangkat ini.')
+    setMessage('Animasi 3D dimatikan supaya halaman tetap lancar di perangkat ini.')
   }, [quality])
 
   return { renderer, quality, message, ready, fail, slow }

@@ -76,7 +76,7 @@ test('aset 3D gagal dimuat: kedua tombol utama tetap bekerja lewat jalur ringan'
   await page.route('**/*.glb', (route) => route.abort())
   await page.goto(url('lengkap'))
   await ready(page)
-  await expect(page.locator('.kabar')).toContainText('mode ringan')
+  await expect(page.locator('.kabar')).toContainText('gambar diam')
   await page.getByRole('link', { name: 'Mulai pelayaran' }).click()
   await expect(page.locator('#judul-tentang')).toBeInViewport()
   await page.goBack()
@@ -92,7 +92,7 @@ test('3D ditahan saat build: jalur ringan tanpa aset 3D, tombol pilihan tidak di
   await page.waitForLoadState('networkidle')
   expect(heavy).toEqual([])
   await expect(page.locator('canvas')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Mode ringan' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /animasi 3D/ })).toHaveCount(0)
   await expect(page.locator('#judul-sumare')).toBeInViewport()
 })
 
@@ -106,14 +106,14 @@ test('konteks GPU hilang: beralih ke jalur ringan di bab dan alamat yang sama', 
   await expect(page.locator('#sumare .latar img')).toBeInViewport()
 })
 
-test('Mode ringan melepas kanvas, menekan lagi memasang tepat satu', async ({ page }) => {
+test('Matikan animasi 3D melepas kanvas, menyalakannya lagi memasang tepat satu', async ({ page }) => {
   await open(page, '/#peta')
-  const toggle = page.getByRole('button', { name: 'Mode ringan' })
-  await toggle.click()
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  // Tombolnya di kaki halaman; ditekan tanpa menggulir supaya bab yang sama tetap diuji.
+  const press = (name: string) => page.getByRole('button', { name }).evaluate((el: HTMLElement) => el.click())
+  await press('Matikan animasi 3D')
   await expect(page.locator('canvas')).toHaveCount(0)
   await expect(page).toHaveURL(/#peta$/)
-  await toggle.click()
+  await press('Nyalakan animasi 3D')
   await expect(page.locator('.cerita')).toHaveAttribute('data-renderer', 'interaktif', { timeout: 20_000 })
   await expect(page.locator('canvas')).toHaveCount(1)
   await expect(page).toHaveURL(/#peta$/)

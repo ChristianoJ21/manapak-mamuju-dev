@@ -76,6 +76,6 @@ npm run build:pratinjau && npm run ukur -- dist/pratinjau
 
 Hasil terakhir:
 
-- Jalur ringan: 216 lulus, 0 gagal, 8 dilewati. Yang dilewati adalah uji teks 200% di Firefox dan WebKit, karena setelan itu hanya bisa diatur lewat Chromium.
-- 3D: 18 dari 18 lulus.
-- Unit: 51 dari 51 lulus. Enam di antaranya memeriksa data asli dan hanya berjalan bila `content/private/` tersedia.
+- Jalur ringan: 219 lulus, 0 gagal, 8 dilewati. Yang dilewati adalah uji teks 200% di Firefox dan WebKit, karena setelan itu hanya bisa diatur lewat Chromium.
+- 3D: 20 dari 20 lulus.
+- Unit: 53 dari 53 lulus. Enam di antaranya memeriksa data asli dan hanya berjalan bila `content/private/` tersedia.

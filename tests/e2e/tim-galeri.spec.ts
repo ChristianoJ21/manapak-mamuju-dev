@@ -22,16 +22,6 @@ test('AT04 tim dikelompokkan menurut peran, wajah membuka profil dengan desa pen
   await expect(page.locator('#wajah-M15')).toBeFocused()
 })
 
-test('tokoh ilustrasi berganti kalimat saat diketuk, dan tidak ada sebelum disetujui', async ({ page }) => {
-  await page.goto(url('lengkap', '/#tim'))
-  await ready(page)
-  await expect(page.locator('.maskot-kata')).toHaveText('Halo, selamat datang di geladak!')
-  await page.getByRole('button', { name: /ganti gaya/ }).click()
-  await expect(page.locator('.maskot-kata')).toHaveText('Ketuk lagi, gayaku masih banyak.')
-  await page.goto(url('kosong', '/#tim'))
-  await expect(page.locator('.maskot')).toHaveCount(0)
-})
-
 test('AT04 formasi mengikuti jumlah data: 30, 2, lalu kosong, tanpa kotak pengisi', async ({ page }) => {
   await page.goto(url('tigapuluh', '/#tim'))
   await expect(page.locator('.tokoh')).toHaveCount(30)

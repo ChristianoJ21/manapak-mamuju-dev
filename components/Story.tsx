@@ -12,7 +12,7 @@ import { Album } from './Album'
 import { Contacts } from './Contacts'
 import { Gallery } from './Gallery'
 import { MapCredit, MapInfo } from './MapInfo'
-import { Mascot } from './Mascot'
+import { RendererToggle } from './Kendali'
 import { PanelHost } from './Panel'
 import { Partners } from './Partners'
 import { Poster } from './Poster'
@@ -217,13 +217,8 @@ export function Story({ content }: { content: PublicContent }) {
             <div className="jendela" aria-hidden />
             <div className="layar-kain" data-menutup>
               <div className="lebar">
-                <div className="tim-kepala">
-                  <div>
-                    <Title id="tim">{members.length > 0 ? `Kenali ${count(members.length, 'anggota')} tim` : 'Tim kami'}</Title>
-                    <p className="kalimat">Ketuk wajah atau nama untuk melihat peran, bidang dan desa penempatannya.</p>
-                  </div>
-                  {content.mascot && <Mascot mascot={content.mascot} />}
-                </div>
+                <Title id="tim">{members.length > 0 ? `Kenali ${count(members.length, 'anggota')} tim` : 'Tim kami'}</Title>
+                <p className="kalimat">Ketuk wajah atau nama untuk melihat peran, bidang dan desa penempatannya.</p>
                 <TeamPortraits key={run} members={members} animated={renderer === 'interaktif'} />
               </div>
             </div>
@@ -289,6 +284,7 @@ export function Story({ content }: { content: PublicContent }) {
               <dd>Ilustrasi, kapal dan adegan 3D dibuat untuk situs ini. Foto dan video tetap milik pembuatnya dan tampil dengan izin.</dd>
             </div>
           </dl>
+          <RendererToggle />
         </div>
       </footer>
 

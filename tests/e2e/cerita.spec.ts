@@ -145,10 +145,10 @@ test('AT06 ulangi perjalanan: fokus di judul, progres nol, filter bersih, piliha
   await expect(page).toHaveURL(url('lengkap'))
   await expect(page.locator('.keping').getByRole('button', { name: 'Semua desa' })).toHaveAttribute('aria-pressed', 'true')
   await ready(page)
-  await expect(page.getByRole('button', { name: 'Mode ringan' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Nyalakan animasi 3D' })).toBeVisible()
 })
 
-test('Mode ringan yang tersimpan berlaku walau halaman lama selesai dimuat', async ({ page }) => {
+test('Pilihan tanpa 3D yang tersimpan berlaku walau halaman lama selesai dimuat', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.addInitScript(() => localStorage.setItem('manapak-tampilan', 'ringan'))
   // Satu gambar menahan peristiwa load sampai setelah pilihan terbaca.

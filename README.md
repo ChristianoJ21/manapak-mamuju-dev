@@ -87,7 +87,6 @@ Perlu dua hal: `approved: true` di `data.json` dan satu baris bukti di `register
 | Media sosial, surel atau narahubung | `socials/S1` |
 | Acara di kalender | `events/E01` |
 | Rencana per minggu | `plan` |
-| Tokoh ilustrasi dan kalimatnya | `mascot` |
 | Tautan kontak khusus dan proposal | `config/contactUrl`, `config/proposalUrl` |
 
 Program tampil di versi publik setelah **program** dan sedikitnya satu **pelaksanaan** disetujui. Program dengan `needsReview: true` (sekarang P19) tetap ditahan walaupun sudah disetujui.
@@ -162,7 +161,7 @@ Bangun ulang commit lama dengan **data terbaru**. Jangan mengunggah ulang folder
 | Foto anggota | Isi `portrait.src` dengan PNG tanpa latar, kepala di tengah, minimal 512×512. Sebelum ada foto, inisial yang tampil. |
 | Foto bersama | Tambahkan media berkategori `bersama`. Yang pertama di daftar menjadi sampul. |
 | Kapal pinisi | Ganti `public/aset/pinisi.glb`, atau ubah `aset/pinisi.ts` lalu `npm run aset:pinisi`. Haluan di +X, permukaan air di Y = 0, satuan meter. |
-| Tokoh di dek dan di bab Tim | Ubah `aset/orang.ts`, lalu `npm run aset:orang` dan `npm run aset:potret`. |
+| Tokoh di dek dan di geladak Mitra | Ubah `aset/orang.ts`, lalu `npm run aset:orang` dan `npm run aset:potret`. |
 | Poster tiap bab | Jalankan `npm run dev`, lalu di terminal lain `npm run aset:poster`. Lakukan setiap kali kapal, kamera atau peta berubah. |
 | Medan, jalan, rumah, pohon | Lihat [docs/geodata.md](docs/geodata.md). |
 | Logo mitra | Simpan logo di `content/private/media/`, tambahkan mitra ke `partners` dengan `confirmed: true`, lalu setujui `partners/X1` dan `partners/X1/logo`. Logo mengisi ruang bergaris putus lebih dahulu; jumlah ruangnya `SLOTS` di `components/Partners.tsx`. |
@@ -200,7 +199,7 @@ skrip/          build, media, pemeriksaan kebocoran, peladen, poster, pengukuran
 tests/          uji unit, peramban dan 3D
 ```
 
-HTML memuat semua isi publik. Kanvas 3D dimuat sesudahnya dan hanya membaca posisi cerita. Bila WebGL gagal, pengguna memilih **Mode ringan**, hemat data aktif atau gerak dikurangi, poster menggantikan kanvas tanpa mengubah alamat.
+HTML memuat semua isi publik. Kanvas 3D dimuat sesudahnya dan hanya membaca posisi cerita. Bila WebGL gagal, pengguna menekan **Matikan animasi 3D** di kaki halaman, hemat data aktif atau gerak dikurangi, poster menggantikan kanvas tanpa mengubah alamat.
 
 ## Kredit
 

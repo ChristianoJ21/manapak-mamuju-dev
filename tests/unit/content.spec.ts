@@ -61,7 +61,7 @@ for (const dir of ['content/contoh', 'content/private'].filter((d) => existsSync
       const f = load(dir)
       f.data = JSON.parse(JSON.stringify(f.data), (key, value) => (key === 'approved' ? false : value)) // data asli bisa saja sudah disetujui
       const out = publish(f, 'publik')
-      expect([out.members, out.programs, out.media, out.partners, out.supports, out.socials, out.events, out.mascot]).toEqual([[], [], [], [], [], [], [], null])
+      expect([out.members, out.programs, out.media, out.partners, out.supports, out.socials, out.events]).toEqual([[], [], [], [], [], [], []])
       const json = JSON.stringify(out)
       for (const r of [...f.data.members, ...f.data.programs, ...f.data.supports]) expect(json).not.toContain(`"${r.name}"`)
     })

@@ -33,7 +33,7 @@ export const usePreference = () =>
 
 type Status = { renderer: 'poster' | 'memuat' | 'interaktif' | 'ringan'; canUse3D: boolean }
 let status: Status = { renderer: 'poster', canUse3D: true }
-/** Keadaan perender cerita, dibaca tombol di navigasi. */
+/** Keadaan perender cerita, dibaca tombol di kaki halaman. */
 export const publishRenderer = (next: Status) => {
   status = next
   listeners.forEach((fn) => fn())
