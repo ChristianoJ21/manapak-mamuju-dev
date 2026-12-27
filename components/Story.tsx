@@ -149,7 +149,8 @@ export function Story({ content }: { content: PublicContent }) {
         <Chapter id="beranda" on="langit">
           <div>
             <Title id="beranda" top>
-              {content.brand}
+              <img src="/aset/logo-gelap.svg" alt="" width={1812} height={482} fetchPriority="high" />
+              <span className="khusus-pembaca">{content.brand}</span>
             </Title>
             <p className="anak-judul">Dua desa, satu perjalanan.</p>
             <p className="lokasi">
@@ -265,7 +266,9 @@ export function Story({ content }: { content: PublicContent }) {
 
       <footer className="kaki">
         <div className="lebar">
-          <p className="kaki-merek">{content.brand}</p>
+          <p className="kaki-merek">
+            <img src="/aset/logo.svg" alt={content.brand} width={1812} height={482} loading="lazy" />
+          </p>
           <dl>
             <div>
               <dt>Ikuti dan hubungi kami</dt>

@@ -245,3 +245,14 @@ test('galeri bergerak: menyaring sampai panggung foto dilepas tidak merusak hala
   await expect(page.locator('#foto-G02')).toBeFocused()
   expect(errors).toEqual([])
 })
+
+test('sampul Dokumentasi yang membesar tidak menutupi tim atau judul', async ({ page }) => {
+  await open(page)
+  for (const at of [0.9, 0.6, 0.3]) {
+    await page.evaluate((k) => scrollTo({ top: document.querySelector('#dokumentasi')!.getBoundingClientRect().top + scrollY - innerHeight * k, behavior: 'instant' }), at)
+    await page.waitForTimeout(300)
+    const [cover, chapter, title] = await page.evaluate(() => ['.sampul', '#dokumentasi', '#judul-dokumentasi'].map((q) => document.querySelector(q)!.getBoundingClientRect().toJSON()))
+    expect(cover.top, `bab di ${at} tinggi layar`).toBeGreaterThanOrEqual(chapter.top)
+    expect(cover.right <= title.left || cover.bottom <= title.top, `judul tertutup di ${at}`).toBe(true)
+  }
+})

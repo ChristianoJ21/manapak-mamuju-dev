@@ -1,7 +1,7 @@
 {
-  "tanggal": "2026-12-27T16:30:27.134Z",
+  "tanggal": "2026-12-27T18:08:48.746Z",
   "situs": "dist/publik",
-  "versi_build": "fvwPc2TInDcjTvSvO9m4T",
+  "versi_build": "r0rFScafe4s-Tz9iZjXPf",
   "perangkat": "Apple M3, 8 GB, Darwin 25.6.0 arm64",
   "peramban": "Chromium 149.0.7827.55 tanpa jendela, GPU aktif",
   "jaringan": {
@@ -21,30 +21,30 @@
     {
       "halaman": "/",
       "median": {
-        "transfer_kb": 878,
-        "lcp_ms": 1648,
+        "transfer_kb": 614,
+        "lcp_ms": 1656,
         "cls": 0
       },
       "percobaan": [
         {
-          "transfer_kb": 878,
+          "transfer_kb": 614,
           "berkas": 20,
-          "lcp_ms": 1648,
-          "unsur_lcp": "p#",
+          "lcp_ms": 1656,
+          "unsur_lcp": "img#",
           "cls": 0
         },
         {
-          "transfer_kb": 878,
+          "transfer_kb": 614,
           "berkas": 20,
-          "lcp_ms": 1648,
-          "unsur_lcp": "p#",
+          "lcp_ms": 1644,
+          "unsur_lcp": "img#",
           "cls": 0
         },
         {
-          "transfer_kb": 878,
+          "transfer_kb": 614,
           "berkas": 20,
-          "lcp_ms": 1652,
-          "unsur_lcp": "p#",
+          "lcp_ms": 1672,
+          "unsur_lcp": "img#",
           "cls": 0
         }
       ]
@@ -52,29 +52,29 @@
     {
       "halaman": "/program/P01",
       "median": {
-        "transfer_kb": 235,
-        "lcp_ms": 1536,
+        "transfer_kb": 239,
+        "lcp_ms": 1540,
         "cls": 0
       },
       "percobaan": [
         {
-          "transfer_kb": 235,
-          "berkas": 11,
+          "transfer_kb": 239,
+          "berkas": 12,
+          "lcp_ms": 1536,
+          "unsur_lcp": "dd#",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 239,
+          "berkas": 12,
           "lcp_ms": 1540,
           "unsur_lcp": "dd#",
           "cls": 0
         },
         {
-          "transfer_kb": 235,
-          "berkas": 11,
-          "lcp_ms": 1536,
-          "unsur_lcp": "dd#",
-          "cls": 0
-        },
-        {
-          "transfer_kb": 235,
-          "berkas": 11,
-          "lcp_ms": 1536,
+          "transfer_kb": 239,
+          "berkas": 12,
+          "lcp_ms": 1540,
           "unsur_lcp": "dd#",
           "cls": 0
         }
@@ -83,30 +83,30 @@
     {
       "halaman": "/tim/M01",
       "median": {
-        "transfer_kb": 226,
-        "lcp_ms": 1552,
+        "transfer_kb": 240,
+        "lcp_ms": 1548,
         "cls": 0
       },
       "percobaan": [
         {
-          "transfer_kb": 226,
-          "berkas": 11,
-          "lcp_ms": 1556,
-          "unsur_lcp": "a#",
-          "cls": 0
-        },
-        {
-          "transfer_kb": 226,
-          "berkas": 11,
-          "lcp_ms": 1552,
-          "unsur_lcp": "a#",
-          "cls": 0
-        },
-        {
-          "transfer_kb": 226,
-          "berkas": 11,
+          "transfer_kb": 240,
+          "berkas": 13,
           "lcp_ms": 1548,
-          "unsur_lcp": "a#",
+          "unsur_lcp": "img#",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 240,
+          "berkas": 13,
+          "lcp_ms": 1552,
+          "unsur_lcp": "img#",
+          "cls": 0
+        },
+        {
+          "transfer_kb": 240,
+          "berkas": 13,
+          "lcp_ms": 1548,
+          "unsur_lcp": "img#",
           "cls": 0
         }
       ]
@@ -120,7 +120,7 @@
         "perlambatan_cpu": 4,
         "median_fps": 119,
         "persen_5_terlambat_fps": 59.5,
-        "bingkai": 2119,
+        "bingkai": 2085,
         "lebih_dari_50_ms": 0,
         "akhir": "interaktif",
         "kepadatan_piksel": 2.5
@@ -128,10 +128,10 @@
       {
         "nama": "1440×900 @2",
         "perlambatan_cpu": 1,
-        "median_fps": 64.1,
-        "persen_5_terlambat_fps": 40.2,
-        "bingkai": 1487,
-        "lebih_dari_50_ms": 3,
+        "median_fps": 63.3,
+        "persen_5_terlambat_fps": 41.2,
+        "bingkai": 1499,
+        "lebih_dari_50_ms": 2,
         "akhir": "interaktif",
         "kepadatan_piksel": 1.78
       }

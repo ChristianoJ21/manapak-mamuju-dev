@@ -18,7 +18,8 @@ export function Album({ together, animated }: { together?: Media; animated: bool
         // Selesai tepat sebelum bab tiba di tepi atas, supaya tautan langsung tidak berhenti di tengah larutan.
         .timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root.current!.closest('section'), start: 'top bottom', end: 'top 3%', scrub: true } })
         .from('.fotografer', { yPercent: 60, duration: 0.45 }, 0)
-        .from('.sampul', { scale: () => Math.max(1.12, (window.innerWidth * 0.96) / root.current!.offsetWidth), duration: 0.8 }, 0.1)
+        // Membesar hanya sampai jarak ke judul di sampingnya, ke kanan dan ke bawah, supaya tidak menutupi tim atau teks.
+        .from('.sampul', { transformOrigin: '0 0', scale: 1.12, duration: 0.8 }, 0.1)
         // Larutnya singkat, supaya gulir yang berhenti di tengah jarang memperlihatkan dua gambar bertumpuk.
         .to('.fotografer', { autoAlpha: 0, yPercent: 20, duration: 0.1 }, 0.8)
         .to('.bidikan', { autoAlpha: 0, duration: 0.1 }, 0.9)

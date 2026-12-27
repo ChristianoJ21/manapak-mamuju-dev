@@ -30,16 +30,16 @@ Tiga kali muat dengan cache kosong, layar 390×844, jaringan “Slow 4G” (1,47
 
 | Halaman | Transfer | LCP tiap percobaan | LCP median | CLS | Hasil |
 | --- | --- | --- | --- | --- | --- |
-| `/` | 878 KB | 1.648, 1.648, 1.652 ms | 1.648 ms | 0 | Lulus |
-| `/program/P01` | 235 KB | 1.540, 1.536, 1.536 ms | 1.536 ms | 0 | Lulus |
-| `/tim/M01` | 226 KB | 1.556, 1.552, 1.548 ms | 1.552 ms | 0 | Lulus |
+| `/` | 614 KB | 1.656, 1.644, 1.672 ms | 1.656 ms | 0 | Lulus |
+| `/program/P01` | 239 KB | 1.536, 1.540, 1.540 ms | 1.540 ms | 0 | Lulus |
+| `/tim/M01` | 240 KB | 1.548, 1.552, 1.548 ms | 1.548 ms | 0 | Lulus |
 
 | Lintasan 20 detik, beranda sampai Sumare | Median | 5% bingkai paling lambat | Mode di akhir |
 | --- | --- | --- | --- |
 | 390×844, kerapatan piksel 3, prosesor diperlambat 4 kali | 119 fps | 60 fps | 3D tetap aktif |
-| 1440×900, kerapatan piksel 2 | 64 fps | 40 fps | 3D tetap aktif |
+| 1440×900, kerapatan piksel 2 | 63 fps | 41 fps | 3D tetap aktif |
 
-Saat pengukuran ini laptop sedang dibebani proses sistem lain. Situs contoh yang tidak memuat galeri mendapat 61 fps pada layar yang sama. Pada pengukuran sebelumnya hari itu, layar lebar mencapai 119 fps.
+Layar lebar pernah mencapai 119 fps. Saat angkanya turun, laptop sedang dibebani proses sistem lain, dan situs contoh yang tidak memuat galeri juga mendapat 61 fps. Transfer beranda berkisar 610 sampai 880 KB, tergantung berkas yang sempat dimuat selama pengukuran.
 
 Batasnya 1,5 MB, 2,5 detik, CLS 0,1 dan 30 fps. Laju bingkai di atas memakai GPU laptop, jadi **tidak mewakili ponsel**. Perlambatan prosesor hanya meniru sebagian beban.
 

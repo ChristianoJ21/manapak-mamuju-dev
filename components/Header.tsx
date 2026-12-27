@@ -17,7 +17,7 @@ export function Header({ content }: { content: PublicContent }) {
   return (
     <header className="kepala">
       <a className="merek" href="/" data-nav="beranda">
-        {content.brand}
+        <img src="/aset/logo-gelap.svg" alt={content.brand} width={1812} height={482} />
       </a>
       {content.mode === 'pratinjau' && <p className="pratinjau">Pratinjau • usulan</p>}
       <button type="button" className="tombol-menu" popoverTarget="menu">
