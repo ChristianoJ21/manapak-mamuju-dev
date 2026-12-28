@@ -14,8 +14,13 @@ export const LINKS = [
   ['mitra', '/#mitra', 'Mitra'],
 ] as const
 
-/** Bar atas hanya memuat yang utama. Daftar lengkapnya ada di kaki halaman. */
-const MAIN = ['tentang', 'program', 'tim', 'dokumentasi']
+const VILLAGE_LINKS = LINKS.filter(([id]) => id === 'tapandullu' || id === 'sumare')
+
+const NavLink = ({ link: [id, href, label] }: { link: (typeof LINKS)[number] }) => (
+  <a href={href} data-nav={id}>
+    {label}
+  </a>
+)
 
 /** Lambang penyelenggara, di bar atas dan kaki halaman. */
 export const Institutions = () => (
@@ -42,11 +47,20 @@ export function Header({ content }: { content: PublicContent }) {
       <span className="haluan" aria-hidden />
       <CloseMenu>
         <ul>
-          {LINKS.filter(([id]) => MAIN.includes(id)).map(([id, href, label]) => (
-            <li key={id}>
-              <a href={href} data-nav={id}>
-                {label}
-              </a>
+          {LINKS.filter(([id]) => id !== 'sumare').map((link) => (
+            <li key={link[0]}>
+              {link[0] === 'tapandullu' ? (
+                <details>
+                  <summary>Desa</summary>
+                  <div>
+                    {VILLAGE_LINKS.map((v) => (
+                      <NavLink key={v[0]} link={v} />
+                    ))}
+                  </div>
+                </details>
+              ) : (
+                <NavLink link={link} />
+              )}
             </li>
           ))}
           <li>

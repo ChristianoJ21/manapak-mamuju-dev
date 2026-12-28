@@ -18,8 +18,25 @@ export function RendererToggle() {
 export function CloseMenu({ children }: { children: React.ReactNode }) {
   // Di beranda penanda ini mengikuti bab; di halaman lain mengikuti alamatnya.
   useEffect(() => {
-    const page = location.pathname.match(/^\/(program|tim)\b/)?.[1]
+    const page = location.pathname.match(/^\/(program|kalender|tim)\b/)?.[1]
     if (page) document.querySelector(`[data-nav="${page}"]`)?.setAttribute('aria-current', 'page')
+
+    // Pilihan desa menutup saat dipilih, ditinggalkan, atau dengan Escape.
+    const close = (e: Event) => {
+      const box = document.querySelector<HTMLDetailsElement>('#menu details[open]')
+      if (!box) return
+      const inside = box.contains(e.type === 'click' ? (e.target as Element) : document.activeElement)
+      const key = (e as KeyboardEvent).key
+      if (e.type === 'click' ? inside && !(e.target as Element).closest('a') : key !== 'Escape' && (key !== 'Tab' || inside)) return
+      if (key === 'Escape' && inside) box.querySelector('summary')?.focus()
+      box.open = false
+    }
+    document.addEventListener('click', close)
+    document.addEventListener('keyup', close)
+    return () => {
+      document.removeEventListener('click', close)
+      document.removeEventListener('keyup', close)
+    }
   }, [])
   return (
     <nav id="menu" popover="auto" aria-label="Utama" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.matches(':popover-open') && e.currentTarget.hidePopover()}>

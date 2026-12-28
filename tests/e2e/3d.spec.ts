@@ -227,6 +227,31 @@ test('AT08 perangkat lambat: kualitas turun dahulu, lalu jalur ringan', async ({
   await expect(page).toHaveURL(url('lengkap'))
 })
 
+test('perangkat pas-pasan: ketajaman turun bertahap saat menggulir, animasi tetap menyala', async ({ browser }) => {
+  const page = await (await browser.newContext({ deviceScaleFactor: 2 })).newPage()
+  // Sekitar 30 bingkai per detik: di atas batas 24, di bawah 50.
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = (fn) => window.setTimeout(() => fn(performance.now()), 32)
+    window.cancelAnimationFrame = (id) => clearTimeout(id)
+  })
+  await open(page)
+  const density = () => page.locator('canvas').evaluate((c: HTMLCanvasElement) => c.width / c.clientWidth)
+  const before = await density()
+  await expect
+    .poll(async () => {
+      await page.mouse.wheel(0, 120)
+      return density()
+    }, { timeout: 15_000, intervals: [60] })
+    .toBeLessThan(before * 0.85)
+  await expect(page.locator('.cerita')).toHaveAttribute('data-renderer', 'interaktif')
+})
+
+test('halaman tidak bisa digeser ke samping saat 3D aktif', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+})
+
 test('galeri bergerak: menyaring sampai panggung foto dilepas tidak merusak halaman, foto terbuka dari ubin', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))

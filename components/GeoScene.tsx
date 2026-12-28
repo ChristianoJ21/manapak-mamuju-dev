@@ -1,7 +1,7 @@
 'use client'
 // Kanvas persisten di belakang HTML: medan, laut, langit, dua kapal. Dimuat dinamis di klien.
 import { Canvas, useLoader, useThree } from '@react-three/fiber'
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -32,10 +32,17 @@ const needed = (chapter: number) =>
 function Layer({ id, stage, materials, quality }: { id: string; stage: Stage; materials: Materials; quality: Quality }) {
   const { scene } = useLoader(GLTFLoader, fileOf(id)!, meshopt)
   const object = useMemo(() => dressLayer(id, scene.clone(), materials, quality), [id, scene, materials, quality])
+  const { gl, scene: world, camera } = useThree()
   useEffect(() => {
-    stage.layers.set(id, object)
-    return () => void stage.layers.delete(id)
-  }, [id, object, stage])
+    // Shader disusun di latar belakang; tanpa ini gulir membeku saat zona pertama kali digambar.
+    let alive = true
+    object.visible = false
+    gl.compileAsync(object, camera, world).then(() => alive && stage.layers.set(id, object))
+    return () => {
+      alive = false
+      stage.layers.delete(id)
+    }
+  }, [id, object, stage, gl, world, camera])
   return <primitive object={object} />
 }
 
@@ -59,7 +66,7 @@ function Ships({ stage }: { stage: Stage }) {
 }
 
 type WorldProps = { chapter: number; quality: Quality; onReady: () => void; onSlow: () => void }
-function World({ chapter, quality, onReady, onSlow }: WorldProps) {
+function World({ chapter, quality, onReady, onSlow, onBusy }: WorldProps & { onBusy: () => void }) {
   const [coast, satellite] = useLoader(THREE.TextureLoader, COVER)
   const stage = useMemo<Stage>(() => ({ layers: new Map(), ships: [], crew: [] }), [])
   const sky = useMemo(createSky, [])
@@ -76,7 +83,7 @@ function World({ chapter, quality, onReady, onSlow }: WorldProps) {
     sun.shadow.mapSize.set(2048, 2048)
     return { sun, hemi: new THREE.HemisphereLight() }
   }, [quality])
-  const { gl, scene } = useThree()
+  const { gl, scene, camera } = useThree()
   useEffect(() => {
     setAir(0.12)
     const light = skyLight(gl, sky)
@@ -86,6 +93,21 @@ function World({ chapter, quality, onReady, onSlow }: WorldProps) {
       light.dispose()
     }
   }, [gl, scene, sky])
+  // Shader rumah, pohon dan jalan disusun selagi pembaca masih di beranda, sebelum berkas zonanya diunduh.
+  useEffect(() => {
+    const shape = new THREE.PlaneGeometry()
+    shape.deleteAttribute('uv')
+    const painted = shape.clone().setAttribute('color', shape.attributes.normal)
+    const many = (m: THREE.Material) => {
+      const mesh = new THREE.InstancedMesh(shape, m, 1)
+      mesh.setColorAt(0, new THREE.Color())
+      return mesh
+    }
+    const samples = new THREE.Group().add(new THREE.Mesh(painted, materials.plain), many(materials.flat), many(materials.thin), many(materials.leaf))
+    samples.traverse((o) => void (o.receiveShadow = true))
+    const timer = setTimeout(() => gl.compileAsync(samples, camera, scene), 300)
+    return () => clearTimeout(timer)
+  }, [gl, scene, camera, materials, lights])
   // Kualitas berganti: ombak dan lampu lama dilepas dari GPU.
   useEffect(() => () => (sea.mesh.geometry.dispose(), (sea.mesh.material as THREE.Material).dispose()), [sea])
   useEffect(() => () => lights.sun.dispose(), [lights])
@@ -106,7 +128,7 @@ function World({ chapter, quality, onReady, onSlow }: WorldProps) {
         const layer = <Layer key={id} id={id} stage={stage} materials={materials} quality={quality} />
         return first.includes(id) ? layer : <Suspense key={id} fallback={null}>{layer}</Suspense>
       })}
-      <SceneDirector stage={stage} sea={sea} {...lights} centres={centres} quality={quality} onSlow={onSlow} />
+      <SceneDirector stage={stage} sea={sea} {...lights} centres={centres} quality={quality} onSlow={onSlow} onBusy={onBusy} />
       <Ready onReady={onReady} />
     </>
   )
@@ -146,18 +168,21 @@ const BUDGET: Record<Quality, number> = { tinggi: 4.1e6, rendah: 1.5e6 }
 const density = (quality: Quality) => Math.max(1, Math.min(devicePixelRatio, 2.5, Math.sqrt(BUDGET[quality] / (innerWidth * innerHeight))))
 
 export default function GeoScene({ paused, onLost, ...world }: WorldProps & { paused: boolean; onLost: () => void }) {
+  const [sharpness, setSharpness] = useState(1)
+  const soften = useCallback(() => setSharpness((s) => s * 0.8), [])
   return (
     <Canvas
       aria-hidden
       frameloop={paused ? 'never' : 'always'}
-      dpr={density(world.quality)}
+      dpr={Math.max(1, density(world.quality) * sharpness)}
       shadows={{ type: THREE.PCFShadowMap, autoUpdate: false }}
+      onCreated={({ gl }) => void (gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production')}
       gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping }}
       camera={{ manual: true } as never}
     >
       <Cleanup onLost={onLost} />
       <Suspense fallback={null}>
-        <World {...world} />
+        <World {...world} onBusy={soften} />
       </Suspense>
     </Canvas>
   )

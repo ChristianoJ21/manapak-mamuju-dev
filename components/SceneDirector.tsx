@@ -11,20 +11,21 @@ import { clamp } from '@/lib/story/chapters.ts'
 import { journey } from '@/lib/story/journey.ts'
 import { cameraPose, LAYERS, NEAR_TERRAIN, ramp, SHIP_CUT, ships, splitAt, splitPose, WIDE, type Pose, type Vec3 } from '@/lib/story/path.ts'
 
-type Props = { stage: Stage; sea: ReturnType<typeof createSea>; sun: THREE.DirectionalLight; hemi: THREE.HemisphereLight; centres: Record<Village, Vec3>; quality: Quality; onSlow: () => void }
+type Props = { stage: Stage; sea: ReturnType<typeof createSea>; sun: THREE.DirectionalLight; hemi: THREE.HemisphereLight; centres: Record<Village, Vec3>; quality: Quality; onSlow: () => void; onBusy: () => void }
 const RAD = Math.PI / 180
 const v = new THREE.Vector3()
 
-export function SceneDirector({ stage, sea, sun, hemi, centres, quality, onSlow }: Props) {
+export function SceneDirector({ stage, sea, sun, hemi, centres, quality, onSlow, onBusy }: Props) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const frames = useRef<number[]>([])
   const lastShadow = useRef(-1)
+  const busy = useRef({ time: 0, count: 0, p: 0 })
   const wide = useMemo(() => matchMedia(WIDE), [])
   useEffect(() => {
     frames.current = []
   }, [quality])
 
-  useFrame(({ gl, scene, size }, delta) => {
+  useFrame(({ gl, scene, size, viewport }, delta) => {
     // Median di bawah 24 bingkai per detik selama tiga detik berarti perangkat kewalahan (NFR02).
     const list = frames.current
     if (delta < 1) list.push(delta)
@@ -35,6 +36,16 @@ export function SceneDirector({ stage, sea, sun, hemi, centres, quality, onSlow 
     }
 
     const p = journey.p
+    // Selama bergerak, rata-rata di bawah 50 bingkai per detik menurunkan ketajaman setingkat, bukan mematikan animasi.
+    const b = busy.current
+    if (p !== b.p && delta < 0.1) {
+      b.time += delta
+      if (++b.count === 40) {
+        if (b.time / 40 > 1 / 50 && viewport.dpr > 1) onBusy()
+        b.time = b.count = 0
+      }
+    }
+    b.p = p
     air.uWaktu.value += Math.min(delta, 0.1)
     const time = air.uWaktu.value
     setAir(p)

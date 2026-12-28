@@ -131,7 +131,7 @@ test('sitemap dan metadata berbagi hanya memuat rekaman publik', async ({ reques
 })
 
 test('bar atas menandai halaman yang sedang dibuka', async ({ page }) => {
-  for (const [path, id] of [['/program', 'program'], ['/tim/M15', 'tim']]) {
+  for (const [path, id] of [['/program', 'program'], ['/kalender', 'kalender'], ['/tim/M15', 'tim']]) {
     await page.goto(url('lengkap', path))
     await expect(page.locator('#menu [aria-current="page"]')).toHaveCount(1)
     await expect(page.locator(`#menu a[data-nav="${id}"]`)).toHaveAttribute('aria-current', 'page')

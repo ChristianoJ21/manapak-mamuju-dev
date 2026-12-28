@@ -60,11 +60,15 @@ test('kaki halaman: media sosial, surel dan narahubung yang disetujui', async ({
 })
 
 for (const width of [390, 1440])
-  test(`bar atas berisi empat tautan dan tombol Kontak yang membuka WhatsApp, lebar ${width}`, async ({ page }) => {
+  test(`bar atas memuat pilihan Desa dan tombol Kontak yang membuka WhatsApp, lebar ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 })
     await page.goto(url('lengkap', '/program'))
     if (width < 1280) await page.locator('.tombol-menu').click()
-    await expect(page.locator('#menu li')).toHaveText(['Tentang', 'Program', 'Tim', 'Dokumentasi', 'Kontak'])
+    await expect(page.locator('#menu li')).toHaveText(['Tentang', 'Peta desa', /^Desa/, 'Program', 'Kalender', 'Tim', 'Dokumentasi', 'Mitra', 'Kontak'])
+    const village = page.locator('#menu a[data-nav="sumare"]')
+    await expect(village).toBeHidden()
+    await page.locator('#menu summary').click()
+    await expect(village).toBeVisible()
     const dialog = page.getByRole('dialog', { name: 'Hubungi kami' })
     await expect(dialog).toBeHidden()
     await page.locator('#menu').getByRole('button', { name: 'Kontak' }).click()
@@ -74,6 +78,11 @@ for (const width of [390, 1440])
     expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0)
     await dialog.getByRole('button', { name: 'Tutup' }).click()
     await expect(dialog).toBeHidden()
+    await expect(village).toBeHidden()
+    await page.locator('#menu summary').press('Enter')
+    await village.click()
+    await expect(page.locator('#judul-sumare')).toBeFocused()
+    await expect(village).toBeHidden()
   })
 
 test('kalender: satu bulan sekali tampil, rincian acara muncul setelah diketuk', async ({ page }) => {

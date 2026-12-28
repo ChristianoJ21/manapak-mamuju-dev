@@ -44,16 +44,19 @@ export function useJourney(root: React.RefObject<HTMLElement | null>, animated: 
     const over = new Map<HTMLElement, number>() // tinggi teks yang melebihi layar
     let nav = 0
     const dissolve = () => {
-      for (const text of floating) {
+      const fading = wide.matches && motion.current
+      // Semua posisi dibaca sebelum ada gaya yang ditulis, supaya tata letak dihitung sekali saja.
+      const at = fading ? floating.map((text) => text.getBoundingClientRect().top) : []
+      floating.forEach((text, i) => {
         let shown = 1
-        if (wide.matches && motion.current) {
-          const { top } = text.getBoundingClientRect()
+        if (fading) {
+          const top = at[i]
           const [coming, going] = [top - nav, nav - over.get(text)! - top].map((px) => px / window.innerHeight)
           shown = coming > 0 ? 1 - ramp(coming, 0.08, 0.42) : 1 - ramp(going, 0.02, 0.2)
         }
         text.style.opacity = shown < 1 ? shown.toFixed(3) : ''
         text.style.pointerEvents = shown < 0.05 ? 'none' : ''
-      }
+      })
     }
 
     const measure = () => {
@@ -76,8 +79,8 @@ export function useJourney(root: React.RefObject<HTMLElement | null>, animated: 
       } else follow(target)
       const next = chapterAt(target)
       if (next !== current) setChapter((current = next))
-      dissolve()
       setCovered(sail.getBoundingClientRect().top <= -60 && paper.getBoundingClientRect().bottom >= window.innerHeight)
+      dissolve()
     }
     const scrollTo = (y: number, smooth = false) => window.scrollTo({ top: y, behavior: smooth && motion.current ? 'smooth' : 'instant' })
     let landing = 0
