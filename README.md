@@ -84,7 +84,7 @@ Perlu dua hal: `approved: true` di `data.json` dan satu baris bukti di `register
 | Foto atau video | `media/F01` |
 | Mitra dan logonya | `partners/X1`, `partners/X1/logo` |
 | Bentuk dukungan di bab Mitra | `supports/D1` |
-| Media sosial, surel atau narahubung | `socials/S1` |
+| Media sosial, surel atau narahubung (nomor `telepon` membuka WhatsApp) | `socials/S1` |
 | Acara di kalender | `events/E01` |
 | Tautan kontak khusus dan proposal | `config/contactUrl`, `config/proposalUrl` |
 

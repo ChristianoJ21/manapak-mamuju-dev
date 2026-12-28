@@ -11,7 +11,10 @@ test('AT01 tanpa WebGL: beranda → peta → Sumare hanya dengan papan ketik', a
   })
   await page.goto(url('lengkap'))
   await ready(page)
-  await tabTo(page, '#menu a[data-nav="peta"]')
+  await tabTo(page, '#menu a[data-nav="tentang"]')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#judul-tentang')).toBeFocused()
+  await tabTo(page, '#tentang a[href="/#peta"]')
   await page.keyboard.press('Enter')
   await expect(page.locator('#judul-peta')).toBeFocused()
   await expect(page).toHaveURL(url('lengkap', '/#peta'))
@@ -49,12 +52,29 @@ test('peta berlapis: keempat lapisan desa itu sendiri, foto hanya dari desa yang
 
 test('kaki halaman: media sosial, surel dan narahubung yang disetujui', async ({ page }) => {
   await page.goto(url('lengkap'))
-  expect(await page.locator('.kontak a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['https://www.instagram.com/contoh', 'https://www.tiktok.com/@contoh', 'mailto:tim@contoh.example', 'tel:+6280000000001'])
+  expect(await page.locator('.kaki .kontak a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['https://www.instagram.com/contoh', 'https://www.tiktok.com/@contoh', 'mailto:tim@contoh.example', 'https://wa.me/6280000000001'])
   await page.goto(url('kosong'))
   await expect(page.locator('.kontak')).toHaveCount(0)
   await expect(page.locator('.kaki')).toContainText('Kontak resmi ditampilkan setelah disahkan.')
   await expect(page.locator('#mitra a.tombol')).toHaveAttribute('href', '/program')
 })
+
+for (const width of [390, 1440])
+  test(`bar atas berisi empat tautan dan tombol Kontak yang membuka WhatsApp, lebar ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto(url('lengkap', '/program'))
+    if (width < 1280) await page.locator('.tombol-menu').click()
+    await expect(page.locator('#menu li')).toHaveText(['Tentang', 'Program', 'Tim', 'Dokumentasi', 'Kontak'])
+    const dialog = page.getByRole('dialog', { name: 'Hubungi kami' })
+    await expect(dialog).toBeHidden()
+    await page.locator('#menu').getByRole('button', { name: 'Kontak' }).click()
+    await expect(dialog.getByRole('link', { name: 'Narahubung 01 +62 800-0000-0001 lewat WhatsApp' })).toHaveAttribute('href', 'https://wa.me/6280000000001')
+    await expect(dialog.getByRole('link')).toHaveCount(4)
+    await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
+    expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0)
+    await dialog.getByRole('button', { name: 'Tutup' }).click()
+    await expect(dialog).toBeHidden()
+  })
 
 test('kalender: satu bulan sekali tampil, rincian acara muncul setelah diketuk', async ({ page }) => {
   await page.goto(url('lengkap', '/kalender'))
@@ -93,8 +113,8 @@ test('AT01 peta datar: titik desa dan daftar menuju bab yang sama, sumber dan ke
 test('riwayat: memilih bab menambah satu entri, menggulir tidak menambah, Kembali memulihkan bab', async ({ page }) => {
   await page.goto(url('lengkap'))
   await ready(page)
-  await page.locator('#menu a[data-nav="tapandullu"]').click()
-  await expect(page.locator('#judul-tapandullu')).toBeFocused()
+  await page.locator('#menu a[data-nav="tentang"]').click()
+  await expect(page.locator('#judul-tentang')).toBeFocused()
   const before = await page.evaluate(() => history.length)
   const place = await scrollY(page)
   await page.locator('#menu a[data-nav="tim"]').click()
@@ -104,16 +124,16 @@ test('riwayat: memilih bab menambah satu entri, menggulir tidak menambah, Kembal
   await page.waitForTimeout(400)
   expect(await page.evaluate(() => history.length)).toBe(before + 1)
   await page.goBack()
-  await expect(page).toHaveURL(/#tapandullu$/)
+  await expect(page).toHaveURL(/#tentang$/)
   await expect.poll(async () => Math.abs((await scrollY(page)) - place)).toBeLessThan(3)
 })
 
 test('penanda pasif: alamat dan menu mengikuti bab yang sedang dibaca', async ({ page }) => {
   await page.goto(url('lengkap'))
   await ready(page)
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('sumare')!.getBoundingClientRect().top + window.scrollY + 40))
-  await expect(page.locator('#menu a[data-nav="sumare"]')).toHaveAttribute('aria-current', 'true')
-  await expect(page).toHaveURL(/#sumare$/)
+  await page.evaluate(() => window.scrollTo(0, document.getElementById('dokumentasi')!.getBoundingClientRect().top + window.scrollY + 40))
+  await expect(page.locator('#menu a[data-nav="dokumentasi"]')).toHaveAttribute('aria-current', 'true')
+  await expect(page).toHaveURL(/#dokumentasi$/)
 })
 
 test('AT06 calon mitra dan proposal kosong tidak tertaut', async ({ page }) => {

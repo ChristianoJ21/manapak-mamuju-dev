@@ -16,6 +16,9 @@ export default function Page() {
       </a>
       <h1>Program</h1>
       <p className="kalimat">Rencana kegiatan bersama warga Tapandullu dan Sumare. Pilih desa untuk melihat yang ada di sana.</p>
+      <a className="tautan" href="/kalender">
+        Lihat kalender kegiatan
+      </a>
       <ProgramExplorer content={loadContent()} />
     </main>
   )

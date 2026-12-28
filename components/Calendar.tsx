@@ -92,7 +92,7 @@ export function Calendar({ events }: { events: Event[] }) {
           .filter((e) => e.start.slice(0, 7) <= key && e.end.slice(0, 7) >= key)
           .map((e) => (
             <div key={e.id} id={`acara-${e.id}`} popover="auto" role="dialog" aria-labelledby={`judul-${e.id}`} className="acara" data-desa={e.village ?? undefined}>
-              <button type="button" className="acara-tutup" popoverTarget={`acara-${e.id}`} popoverTargetAction="hide" aria-label="Tutup">
+              <button type="button" className="tutup-bulat" popoverTarget={`acara-${e.id}`} popoverTargetAction="hide" aria-label="Tutup">
                 ×
               </button>
               <h3 id={`judul-${e.id}`}>{e.title}</h3>

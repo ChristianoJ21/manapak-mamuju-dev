@@ -58,8 +58,8 @@ test('AT10 hash asing diabaikan dan navigasi tetap berfungsi', async ({ page }) 
   await page.goto(url('lengkap', '/#rangas'))
   await ready(page)
   expect(await scrollY(page)).toBe(0)
-  await page.locator('#menu a[data-nav="sumare"]').click()
-  await expect(page.locator('#judul-sumare')).toBeFocused()
+  await page.locator('#menu a[data-nav="tim"]').click()
+  await expect(page.locator('#judul-tim')).toBeFocused()
 })
 
 test('AT10 halaman program mandiri: tanpa desa menawarkan pilihan, desa yang salah tidak dialihkan', async ({ page }) => {
@@ -131,7 +131,7 @@ test('sitemap dan metadata berbagi hanya memuat rekaman publik', async ({ reques
 })
 
 test('bar atas menandai halaman yang sedang dibuka', async ({ page }) => {
-  for (const [path, id] of [['/program', 'program'], ['/kalender', 'kalender'], ['/tim/M15', 'tim']]) {
+  for (const [path, id] of [['/program', 'program'], ['/tim/M15', 'tim']]) {
     await page.goto(url('lengkap', path))
     await expect(page.locator('#menu [aria-current="page"]')).toHaveCount(1)
     await expect(page.locator(`#menu a[data-nav="${id}"]`)).toHaveAttribute('aria-current', 'page')

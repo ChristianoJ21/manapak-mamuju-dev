@@ -311,7 +311,7 @@ export function toPublic(data: Content, mode: Mode): PublicContent {
       kind: s.kind,
       label: s.label,
       value: s.value,
-      href: s.kind === 'surel' ? `mailto:${s.value}` : s.kind === 'telepon' ? `tel:${s.value.replace(/[ -]/g, '')}` : s.value,
+      href: s.kind === 'surel' ? `mailto:${s.value}` : s.kind === 'telepon' ? `https://wa.me/${s.value.replace(/\D/g, '')}` : s.value,
     })),
     events: visible(data.events)
       .map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end ?? e.start, village: e.village, note: e.note, sample: e.sample }))

@@ -1,4 +1,5 @@
 import type { PublicContent } from '@/lib/content/public.ts'
+import { Contacts } from './Contacts'
 import { CloseMenu } from './Kendali'
 
 export const LINKS = [
@@ -13,6 +14,9 @@ export const LINKS = [
   ['mitra', '/#mitra', 'Mitra'],
 ] as const
 
+/** Bar atas hanya memuat yang utama. Daftar lengkapnya ada di kaki halaman. */
+const MAIN = ['tentang', 'program', 'tim', 'dokumentasi']
+
 /** Lambang penyelenggara, di bar atas dan kaki halaman. */
 export const Institutions = () => (
   <p className="lembaga">
@@ -22,6 +26,8 @@ export const Institutions = () => (
 )
 
 export function Header({ content }: { content: PublicContent }) {
+  const people = content.socials.filter((s) => s.kind === 'telepon')
+  const others = content.socials.filter((s) => s.kind !== 'telepon')
   return (
     <header className="kepala">
       <a className="merek" href="/" data-nav="beranda">
@@ -36,20 +42,39 @@ export function Header({ content }: { content: PublicContent }) {
       <span className="haluan" aria-hidden />
       <CloseMenu>
         <ul>
-          {LINKS.map(([id, href, label]) => (
+          {LINKS.filter(([id]) => MAIN.includes(id)).map(([id, href, label]) => (
             <li key={id}>
               <a href={href} data-nav={id}>
                 {label}
               </a>
             </li>
           ))}
-          {content.documentUrl && (
-            <li>
-              <a href={content.documentUrl}>{content.releasePhase === 'pasca' ? 'Laporan' : 'Proposal'}</a>
-            </li>
-          )}
+          <li>
+            <button type="button" className="tombol-kontak" popoverTarget="kontak">
+              Kontak
+            </button>
+          </li>
         </ul>
       </CloseMenu>
+      <div id="kontak" popover="auto" role="dialog" aria-labelledby="judul-kontak">
+        <button type="button" className="tutup-bulat" popoverTarget="kontak" popoverTargetAction="hide" aria-label="Tutup">
+          ×
+        </button>
+        <h2 id="judul-kontak">Hubungi kami</h2>
+        {people.length > 0 && (
+          <>
+            <p>Ketuk nama untuk mengobrol lewat WhatsApp.</p>
+            <Contacts socials={people} />
+          </>
+        )}
+        {others.length > 0 && <Contacts socials={others} />}
+        {content.contactUrl && (
+          <a className="tautan" href={content.contactUrl}>
+            Hubungi tim
+          </a>
+        )}
+        {!content.contactUrl && content.socials.length === 0 && <p>Kontak resmi ditampilkan setelah disahkan.</p>}
+      </div>
     </header>
   )
 }

@@ -187,8 +187,8 @@ test('mosaik: tiap baris penuh dan urutannya tetap, satu foto tidak ditarik sele
 test('kontak: tautan dibentuk dari jenisnya, hanya yang disetujui yang terbit', () => {
   const f = load('content/contoh')
   approve(f, f.data.socials[3], 'socials/S4')
-  expect(publish(f, 'publik').socials.map((s) => s.href)).toEqual(['tel:+6280000000001'])
-  expect(publish(f, 'pratinjau').socials.map((s) => s.href)).toEqual(['https://www.instagram.com/contoh', 'https://www.tiktok.com/@contoh', 'mailto:tim@contoh.example', 'tel:+6280000000001'])
+  expect(publish(f, 'publik').socials.map((s) => s.href)).toEqual(['https://wa.me/6280000000001'])
+  expect(publish(f, 'pratinjau').socials.map((s) => s.href)).toEqual(['https://www.instagram.com/contoh', 'https://www.tiktok.com/@contoh', 'mailto:tim@contoh.example', 'https://wa.me/6280000000001'])
 })
 
 test('kisi kalender: Senin lebih dahulu, bulan tanpa acara di tengah tetap ada', () => {

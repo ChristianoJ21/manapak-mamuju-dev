@@ -71,8 +71,9 @@ export async function findLeaks(out: string, mode: 'publik' | 'pratinjau', dir =
   for (const s of data.socials ?? []) {
     const shown = preview || s.approved
     const digits = s.value.replace(/[ -]/g, '')
-    sort(`socials/${s.id}`, shown, s.label, s.value, digits)
-    if (shown) contacts.push(s.value, digits)
+    const bare = digits.replace('+', '') // bentuk di tautan WhatsApp
+    sort(`socials/${s.id}`, shown, s.label, s.value, digits, bare)
+    if (shown) contacts.push(s.value, digits, bare)
   }
   for (const e of data.events ?? []) sort(`events/${e.id}`, preview || e.approved, e.title, e.note)
   for (const key of ['contactUrl', 'proposalUrl']) sort(key, approvedBy(`config/${key}`), data[key])

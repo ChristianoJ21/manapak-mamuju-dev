@@ -18,7 +18,7 @@ export function RendererToggle() {
 export function CloseMenu({ children }: { children: React.ReactNode }) {
   // Di beranda penanda ini mengikuti bab; di halaman lain mengikuti alamatnya.
   useEffect(() => {
-    const page = location.pathname.match(/^\/(program|kalender|tim)\b/)?.[1]
+    const page = location.pathname.match(/^\/(program|tim)\b/)?.[1]
     if (page) document.querySelector(`[data-nav="${page}"]`)?.setAttribute('aria-current', 'page')
   }, [])
   return (

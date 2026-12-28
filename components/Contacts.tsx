@@ -10,7 +10,12 @@ const ICON: Record<Social['kind'], React.ReactNode> = {
   ),
   tiktok: <path d="M13.500 3v12.200a3.700 3.700 0 1 1-3.700-3.700M13.500 3c.3 3 2.200 4.900 5.200 5.200" />,
   surel: <path d="M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7" />,
-  telepon: <path d="M6 3.500h3.500l1.700 4.500-2.200 1.600a11 11 0 0 0 5.400 5.400l1.600-2.200 4.500 1.700V18a2.500 2.500 0 0 1-2.700 2.500A15.500 15.500 0 0 1 3.500 6.200 2.500 2.500 0 0 1 6 3.500z" />,
+  telepon: (
+    <>
+      <path d="M3.200 20.800l1.300-4.500a8.900 8.900 0 1 1 3.300 3.200z" />
+      <path d="M9.300 7.800l1.200 2.100-.9 1.200a6 6 0 0 0 3.300 3.300l1.200-.9 2.100 1.200c-.3 1.500-1.600 2-2.800 1.700a8 8 0 0 1-5.800-5.800c-.3-1.200.200-2.500 1.700-2.800z" />
+    </>
+  ),
 }
 
 export const Contacts = ({ socials }: { socials: Social[] }) => (
@@ -23,6 +28,7 @@ export const Contacts = ({ socials }: { socials: Social[] }) => (
           </svg>
           <span>
             {s.kind === 'surel' ? s.value : s.kind === 'telepon' ? `${s.label} ${s.value}` : s.label}
+            {s.kind === 'telepon' && <span className="khusus-pembaca"> lewat WhatsApp</span>}
           </span>
         </a>
       </li>
