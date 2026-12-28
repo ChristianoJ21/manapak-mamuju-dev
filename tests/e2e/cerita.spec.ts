@@ -171,11 +171,9 @@ test('Pilihan tanpa 3D yang tersimpan berlaku walau halaman lama selesai dimuat'
   await ready(page)
 })
 
-test('angka di bab Tentang dan judul tim mengikuti data', async ({ page }) => {
+test('judul tim mengikuti data', async ({ page }) => {
   await page.goto(url('tigapuluh'))
   await expect(page.locator('#judul-tim')).toHaveText('Kenali 30 anggota tim')
-  const counts = await page.locator('.klaster li').evaluateAll((rows) => rows.map((r) => parseInt(r.querySelector('span')!.textContent!)))
-  expect(counts.reduce((a, b) => a + b)).toBe(30)
   await page.goto(url('kosong'))
   await expect(page.locator('#judul-tim')).toHaveText('Tim kami')
   await expect(page.locator('.klaster span')).toHaveCount(0)

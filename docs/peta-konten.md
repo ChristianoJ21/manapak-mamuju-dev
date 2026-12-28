@@ -7,7 +7,7 @@ Persentase adalah letak bab di lintasan cerita. Teks tetap berada di `components
 | Bab | Alamat | Bagian cerita | Pesan | Tindakan utama | Data yang dipakai |
 | --- | --- | --- | --- | --- | --- |
 | Beranda | `/` | 0–12% | Siapa kami dan di mana | Mulai pelayaran, Lihat program | `brand`, `period` |
-| Tentang | `/#tentang` | 12–23% | Dua Desa, Satu Perjalanan | Lanjut ke peta | Jumlah anggota dan program per klaster |
+| Tentang | `/#tentang` | 12–23% | Bahari Terjaga, Masyarakat Berdaya, Pesisir Sejahtera | Lanjut ke peta | Tetap: tema utama dan penjelasan KKN-PPM UGM |
 | Peta | `/#peta` | 23–34% | Satu pesisir, dua desa | Pilih desa | Jumlah program per desa, `manifest.json` |
 | Tapandullu | `/#tapandullu` | 34–48% | Letak, gambaran, hal menarik, dan peta berlapis | Semua program Tapandullu | `PROFILE` di `components/Story.tsx` (monografi IPB 2022), `public/geo/tapandullu-*`, `media` desa itu |
 | Sumare | `/#sumare` | 48–62% | Letak, gambaran, hal menarik, dan peta berlapis | Semua program Sumare | `PROFILE` di `components/Story.tsx` (monografi IPB 2022), `public/geo/sumare-*`, `media` desa itu |

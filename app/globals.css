@@ -157,10 +157,10 @@ main { position: relative; z-index: 1; }
 #beranda h1 img { width: min(100%, 42rem, max(56svh, 110svh - 23rem)); height: auto; }
 .anak-judul { margin-top: 0.85rem; font: italic 500 clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem) / 1.15 var(--serif), serif; }
 .lokasi { margin-top: 0.75rem; max-width: 34ch; }
-.tema { margin-top: 1.25rem; font: italic 500 1.25rem / 1.35 var(--serif), serif; }
-.klaster { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(9.2rem, 40%), 1fr)); gap: 0 1.5rem; margin-top: 1.25rem; max-width: 34rem; }
-.klaster li { display: flex; flex-wrap: wrap; gap: 0 0.75rem; padding: 0.6rem 0; border-top: 1px solid currentColor; }
-.klaster strong { flex-basis: 100%; font: 500 1.375rem / 1.25 var(--serif), serif; }
+#judul-tentang { font-size: min(11vw, clamp(2.25rem, 1.6rem + 1.7vw, 3.25rem)); line-height: 1.05; }
+.tema { margin-top: 1rem; font: italic 500 1.1875rem / 1.4 var(--serif), serif; }
+#tentang h3 { margin: 1.1rem 0 0.5rem; padding-top: 1.1rem; border-top: 1px solid var(--garis); }
+#tentang h3 ~ p + p:not(.aksi) { margin-top: 0.6rem; }
 .pilihan-desa { margin-top: 1.5rem; }
 .pilihan-desa a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: 0.7rem 0; border-top: 1px solid currentColor; text-decoration: none; }
 .pilihan-desa li:last-child a { border-bottom: 1px solid currentColor; }

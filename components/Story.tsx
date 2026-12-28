@@ -2,7 +2,7 @@
 // Sembilan bab sebagai HTML biasa. Poster dan kanvas hanya latar di belakangnya.
 import dynamic from 'next/dynamic'
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
-import { CLUSTERS, VILLAGES, type Media, type PublicContent, type Village } from '@/lib/content/public.ts'
+import { VILLAGES, type Media, type PublicContent, type Village } from '@/lib/content/public.ts'
 import { usePanelAddress } from '@/lib/riwayat.ts'
 import type { ChapterId } from '@/lib/story/chapters.ts'
 import { journey } from '@/lib/story/journey.ts'
@@ -169,18 +169,22 @@ export function Story({ content }: { content: PublicContent }) {
         </Chapter>
 
         <Chapter id="tentang" on="layar">
-          <Title id="tentang">Dua Desa, Satu Perjalanan</Title>
-          <p className="kalimat">Bersama warga Tapandullu dan Sumare, kami merancang kegiatan untuk memperkuat ekonomi lokal, kualitas hidup, dan kesiapsiagaan pesisir.</p>
-          <p className="tema">Bahari Terjaga, Masyarakat Berdaya, Pesisir Sejahtera</p>
-          <ul className="klaster">
-            {CLUSTERS.map((c) => (
-              <li key={c}>
-                <strong>{c}</strong>
-                {members.length > 0 && <span>{count(members.filter((m) => m.cluster === c).length, 'anggota')}</span>}
-                {programs.length > 0 && <span>{count(programs.filter((p) => p.clusters.includes(c)).length, 'program')}</span>}
-              </li>
-            ))}
-          </ul>
+          <Title id="tentang">Bahari Terjaga, Masyarakat Berdaya, Pesisir Sejahtera</Title>
+          <p className="tema">
+            Pemberdayaan Masyarakat Pesisir Berbasis Potensi Lokal melalui Penguatan Ekonomi, Peningkatan Kualitas Hidup, dan Mitigasi Bencana di Desa Sumare dan Desa Tapandullu, Kecamatan Simboro, Kabupaten Mamuju,
+            Provinsi Sulawesi Barat
+          </p>
+          <h3>Apa itu KKN-PPM UGM?</h3>
+          <p>
+            Kuliah Kerja Nyata Pembelajaran Pemberdayaan Masyarakat dijalani setiap mahasiswa UGM. Mahasiswa tinggal dan bekerja bersama warga di berbagai daerah, dari Sabang sampai Merauke, dengan kegiatan yang disusun menurut
+            kebutuhan warga dan mitra setempat.
+          </p>
+          <p>
+            Asasnya tiga: pemberdayaan kepribadian, pengembangan kelembagaan, dan pemberdayaan masyarakat. Pada Periode II 2027, tim Manapak Mamuju menjalankannya di Tapandullu dan Sumare.
+          </p>
+          <p className="sumber-desa">
+            Sumber: <a href="https://scs-cel.kkn.ugm.ac.id/frontpage/about-ugm-scs-cel/">SCS-CEL, Universitas Gadjah Mada</a>
+          </p>
           <p className="aksi">
             <a className="tombol" href="/#peta" data-halus>
               Lanjut ke peta
