@@ -43,7 +43,7 @@ export function complete() {
 export function thirtyMembers() {
   const f = load()
   f.data.members.push({ ...f.data.members.at(-1), id: 'M30', name: 'Anggota 30', village: 'Sumare' })
-  f.data.media = Array.from({ length: 14 }, (_, i) => photo(`G${String(i + 1).padStart(2, '0')}`, { ratio: [2.2, 3.1, 1.8, 2.6][i % 4], village: i % 2 ? 'Sumare' : 'Tapandullu' }))
+  f.data.media = Array.from({ length: 14 }, (_, i) => photo(`G${String(i + 1).padStart(2, '0')}`, { category: i < 2 ? 'bersama' : 'kegiatan', ratio: [2.2, 3.1, 1.8, 2.6][i % 4], village: i % 2 ? 'Sumare' : 'Tapandullu' }))
   return f
 }
 /** Rilis publik sebagian: sebagian disetujui, sisanya harus tidak terlihat di mana pun. */

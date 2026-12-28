@@ -159,6 +159,9 @@ main { position: relative; z-index: 1; }
 .lokasi { margin-top: 0.75rem; max-width: 34ch; }
 #judul-tentang { font-size: min(11vw, clamp(2.25rem, 1.6rem + 1.7vw, 3.25rem)); line-height: 1.05; }
 .tema { margin-top: 1rem; font: italic 500 1.1875rem / 1.4 var(--serif), serif; }
+.foto-tentang { margin-top: 1.25rem; padding: 0.5rem 0.5rem 0.6rem; background: #fff; box-shadow: 0 0.9rem 1.75rem -0.75rem rgb(5 40 51 / 0.55); }
+.foto-tentang img { width: 100%; object-fit: cover; }
+.foto-tentang figcaption { margin-top: 0.5rem; font-size: 1rem; line-height: 1.35; }
 #tentang h3 { margin: 1.1rem 0 0.5rem; padding-top: 1.1rem; border-top: 1px solid var(--garis); }
 #tentang h3 ~ p + p:not(.aksi) { margin-top: 0.6rem; }
 .pilihan-desa { margin-top: 1.5rem; }
@@ -529,6 +532,8 @@ dialog::backdrop { background: rgb(5 40 51 / 0.42); }
   .bab[data-latar='laut'] :focus-visible { outline-color: var(--kertas); box-shadow: 0 0 0 3px var(--tinta); }
   /* Laut lepas di balik teks digelapkan sedikit. Berhenti sebelum garis pantai; tepi atasnya tersembunyi di balik navigasi. */
   .bab[data-latar='laut'] .isi::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--nav)) -5vw 0 calc(-1 * var(--tepi)); background: linear-gradient(90deg, rgb(6 46 60 / 0.68), rgb(6 46 60 / 0.62) 84%, transparent); mask-image: linear-gradient(transparent, #000 var(--nav) 94%, transparent); }
+  /* Tergantung di antara layar kapal, di atas kepala para tokoh. */
+  .foto-tentang { position: absolute; top: calc(var(--lebih, 0px) + min(2rem, 3svh)); left: calc(100% + 7vw); width: min(32vw, 56svh); margin: 0; rotate: 2deg; }
   .bab[data-latar='layar'] .isi { width: min(47vw, 43rem); margin-left: 0; padding: 1.5rem clamp(2.5rem, 5vw, 5rem) 1.5rem var(--tepi); border-right: 7px solid #b79a6c; border-radius: 0 4rem 4rem 0 / 0 50% 50% 0; box-shadow: 1.25rem 0 2.5rem -1rem rgb(5 40 51 / 0.45);
     --bidang: 14rem; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--bidang) - 10px), rgb(122 96 54 / 0.15) 0 calc(var(--bidang) - 9px), transparent 0 calc(var(--bidang) - 1px), rgb(122 96 54 / 0.15) 0 var(--bidang)), linear-gradient(90deg, #fbf3e2 60%, #efe1c3); }
 }

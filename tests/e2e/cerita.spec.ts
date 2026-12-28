@@ -171,6 +171,15 @@ test('Pilihan tanpa 3D yang tersimpan berlaku walau halaman lama selesai dimuat'
   await ready(page)
 })
 
+test('Tentang memakai foto bersama kedua, sampul Dokumentasi yang pertama', async ({ page }) => {
+  await page.goto(url('tigapuluh', '/#tentang'))
+  await expect(page.locator('.foto-tentang img')).toHaveAttribute('alt', 'Teks alternatif G02')
+  await expect(page.locator('.foto-tentang')).toContainText('Foto: Kredit G02')
+  await expect(page.locator('.sampul img')).toHaveAttribute('alt', 'Teks alternatif G01')
+  await page.goto(url('lengkap', '/#tentang'))
+  await expect(page.locator('.foto-tentang')).toHaveCount(0)
+})
+
 test('judul tim mengikuti data', async ({ page }) => {
   await page.goto(url('tigapuluh'))
   await expect(page.locator('#judul-tim')).toHaveText('Kenali 30 anggota tim')

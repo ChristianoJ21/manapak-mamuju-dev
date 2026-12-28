@@ -6,6 +6,7 @@ import { VILLAGES, type Media, type PublicContent, type Village } from '@/lib/co
 import { usePanelAddress } from '@/lib/riwayat.ts'
 import type { ChapterId } from '@/lib/story/chapters.ts'
 import { journey } from '@/lib/story/journey.ts'
+import { span } from '@/lib/teks.ts'
 import { useJourney } from '@/lib/story/useJourney.ts'
 import { useRenderer } from '@/lib/story/useRenderer.ts'
 import { Album } from './Album'
@@ -120,7 +121,8 @@ export function Story({ content }: { content: PublicContent }) {
   }, [])
 
   const { members, programs, media } = content
-  const together = media.find((m) => m.kind === 'foto' && m.category === 'bersama')
+  // Foto bersama pertama menjadi sampul Dokumentasi, yang kedua tampil di Tentang.
+  const [together, crew] = media.filter((m) => m.kind === 'foto' && m.category === 'bersama')
   const inVillage = (v: Village) => programs.filter((p) => p.implementations.some((i) => i.village === v)).length
   const replay = () => {
     setRun((n) => n + 1) // memasang ulang tim dan galeri: filter galeri kembali kosong
@@ -174,6 +176,14 @@ export function Story({ content }: { content: PublicContent }) {
             Pemberdayaan Masyarakat Pesisir Berbasis Potensi Lokal melalui Penguatan Ekonomi, Peningkatan Kualitas Hidup, dan Mitigasi Bencana di Desa Sumare dan Desa Tapandullu, Kecamatan Simboro, Kabupaten Mamuju,
             Provinsi Sulawesi Barat
           </p>
+          {crew && (
+            <figure className="foto-tentang">
+              <img src={crew.src} alt={crew.alt} style={{ aspectRatio: crew.ratio ?? undefined }} loading="lazy" decoding="async" />
+              <figcaption>
+                {crew.caption} {span(crew.date, crew.until)}. Foto: {crew.credit}.
+              </figcaption>
+            </figure>
+          )}
           <h3>Apa itu KKN-PPM UGM?</h3>
           <p>
             Kuliah Kerja Nyata Pembelajaran Pemberdayaan Masyarakat dijalani setiap mahasiswa UGM. Mahasiswa tinggal dan bekerja bersama warga di berbagai daerah, dari Sabang sampai Merauke, dengan kegiatan yang disusun menurut
