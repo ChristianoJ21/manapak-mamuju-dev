@@ -23,3 +23,7 @@ node_modules/
 .env.*
 !.env.example
 .DS_Store
+
+# Hasil mentah dan pratinjau Blender
+/aset/blender/keluaran/
+__pycache__/

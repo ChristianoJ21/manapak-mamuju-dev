@@ -46,7 +46,7 @@ export function Album({ together, animated }: { together?: Media; animated: bool
           </div>
         )}
       </figure>
-      {animated && <img className="fotografer" src="/aset/orang-kamera.webp" alt="" width={628} height={1787} loading="lazy" decoding="async" />}
+      {animated && <img className="fotografer" src="/aset/orang-kamera.webp" alt="" width={581} height={1780} loading="lazy" decoding="async" />}
     </div>
   )
 }

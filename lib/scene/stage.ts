@@ -73,9 +73,7 @@ export function dressShip(root: THREE.Object3D) {
     if (done.has(material)) return
     done.add(material)
     if (material.map) material.map.anisotropy = 16
-    // Serat dan sela papan yang sama ikut menonjol.
-    material.bumpMap = material.map
-    material.bumpScale = material.name === 'layar' ? 0.6 : 2.4
+    if (material.normalMap) material.normalMap.anisotropy = 8
     material.envMapIntensity = material.name === 'layar' ? 0.35 : 0.6
     if (material.name !== 'layar') return void haze(material)
     material.side = THREE.DoubleSide

@@ -19,8 +19,8 @@
     "ukur": "node skrip/ukur.ts",
     "geo:unduh": "node geo/unduh.ts",
     "geo:bangun": "node geo/bangun.ts",
-    "aset:pinisi": "node aset/pinisi.ts",
-    "aset:orang": "node aset/orang.ts",
+    "aset:pinisi": "blender -b --factory-startup --python-exit-code 1 -P aset/blender/pinisi.py && node aset/padat.ts pinisi",
+    "aset:orang": "blender -b --factory-startup --python-exit-code 1 -P aset/blender/orang.py && node aset/padat.ts orang",
     "aset:potret": "node aset/potret.ts",
     "aset:poster": "node skrip/poster.ts"
   },
@@ -46,7 +46,6 @@
     "geotiff": "3.0.5",
     "meshoptimizer": "1.3.0",
     "sharp": "0.35.6",
-    "three-mesh-bvh": "0.10.1",
     "typescript": "5.9.3"
   },
   "overrides": {
